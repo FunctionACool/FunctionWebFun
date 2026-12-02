@@ -12,7 +12,7 @@ R=[('<html lang="fr">','<html lang="en">'),
 ('<a href="/" hreflang="fr" aria-current="page">FR</a><a href="/en/" hreflang="en">EN</a>','<a href="/" hreflang="fr">FR</a><a href="/en/" hreflang="en" aria-current="page">EN</a>')]
 for a,b in R:
     assert a in s,a[:60]; s=s.replace(a,b)
-for a,b in [('href="/massotherapie-sportive/"','href="/en/sports-massage/"'),('href="/posturologie/"','href="/en/posturology/"'),('href="/entrainement-personnel/"','href="/en/personal-training/"'),('href="/blog/"','href="/en/blog/"')]:
+for a,b in [('href="/massotherapie-sportive/"','href="/en/sports-massage/"'),('href="/posturologie/"','href="/en/posturology/"'),('href="/entrainement-personnel/"','href="/en/personal-training/"'),('href="/blog/"','href="/en/blog/"'),('href="/parcours-postural/"','href="/en/postural-program/"')]:
     s=s.replace(a,b)
 s=s.replace('src="img/','src="../img/').replace('href="img/','href="../img/').replace('"logo-mark','"../logo-mark')
 os.makedirs('en',exist_ok=True); open('en/index.html','w').write(s); print('en ok')

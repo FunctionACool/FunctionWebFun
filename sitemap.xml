@@ -72,4 +72,16 @@
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.functionalbodymethod.com/blog/douleur-cou-ordinateur/"/>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.functionalbodymethod.com/en/blog/neck-pain-computer/"/>
   </url>
+  <url>
+    <loc>https://www.functionalbodymethod.com/parcours-postural/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.functionalbodymethod.com/parcours-postural/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.functionalbodymethod.com/en/postural-program/"/>
+  </url>
+  <url>
+    <loc>https://www.functionalbodymethod.com/en/postural-program/</loc>
+    <lastmod>2026-12-02</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.functionalbodymethod.com/parcours-postural/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.functionalbodymethod.com/en/postural-program/"/>
+  </url>
 </urlset>

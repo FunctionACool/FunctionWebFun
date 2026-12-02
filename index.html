@@ -91,6 +91,9 @@ header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.9);backdrop
 .mnav .lang{margin-top:14px;width:max-content}
 .mnav .btn{margin-top:16px;width:100%;display:flex}
 header.open .mnav{display:block}
+.links>a.promo,.mnav>a.promo{color:var(--blue);font-weight:600;display:inline-flex;align-items:center;gap:7px}
+.mnav>a.promo{display:flex}
+a.promo::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 3px rgba(20,106,251,.18)}
 .nav .btn{min-height:42px;padding:0 20px;font-size:14px}
 
 /* hero: full-bleed session photograph */
@@ -324,6 +327,7 @@ footer{background:var(--ink);color:var(--muteD);padding:44px 0;font-size:14px}
    </div>
    <a href="#methode"><span lang="fr">La méthode</span><span lang="en">The method</span></a>
    <a href="/blog/">Blog</a>
+   <a class="promo" href="/parcours-postural/">Promotion</a>
    <a href="#infos">Contact</a>
    <div class="lang" aria-label="Langue / Language"><a href="/" hreflang="fr" aria-current="page">FR</a><a href="/en/" hreflang="en">EN</a></div>
   </nav>
@@ -334,6 +338,7 @@ footer{background:var(--ink);color:var(--muteD);padding:44px 0;font-size:14px}
   <details class="msvc"><summary>Services</summary><a class="sub" href="/massotherapie-sportive/"><span lang="fr">Massothérapie sportive</span><span lang="en">Sports massage</span></a><a class="sub" href="/posturologie/"><span lang="fr">Posturologie</span><span lang="en">Posturology</span></a><a class="sub" href="/entrainement-personnel/"><span lang="fr">Entraînement personnel</span><span lang="en">Personal training</span></a></details>
   <a href="#methode"><span lang="fr">La méthode</span><span lang="en">The method</span></a>
   <a href="/blog/">Blog</a>
+  <a class="promo" href="/parcours-postural/">Promotion</a>
   <a href="#infos">Contact</a>
   <div class="lang" aria-label="Langue / Language"><a href="/" hreflang="fr" aria-current="page">FR</a><a href="/en/" hreflang="en">EN</a></div>
   <a class="btn main" href="https://andresromeromtl.setmore.com/"><span lang="fr">Réserver</span><span lang="en">Book</span></a>

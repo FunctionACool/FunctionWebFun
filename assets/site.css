@@ -181,3 +181,6 @@ footer{background:var(--ink);color:var(--muteD);padding:56px 0 40px;font-size:14
 .ahead .lede{margin-top:18px}
 .objs .tile{grid-template-columns:52px 1fr}
 .objs .tile .ic{width:52px;height:52px;padding:12px}
+.links>a.promo,.mnav>a.promo{color:var(--blue);font-weight:600;display:inline-flex;align-items:center;gap:7px}
+.mnav>a.promo{display:flex}
+a.promo::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 3px rgba(20,106,251,.18)}

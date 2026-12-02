@@ -24,6 +24,7 @@ URL = {
     "training": {"fr": "/entrainement-personnel/", "en": "/en/personal-training/"},
     "blog": {"fr": "/blog/", "en": "/en/blog/"},
     "neck": {"fr": "/blog/douleur-cou-ordinateur/", "en": "/en/blog/neck-pain-computer/"},
+    "promo": {"fr": "/parcours-postural/", "en": "/en/postural-program/"},
 }
 
 SPRITE = '''<svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -135,6 +136,7 @@ def header(lang, key):
     menu = "".join(f'<a href="{URL[k][lang]}"{" aria-current=\"page\"" if k == key else ""}><svg class="ic"><use href="#{ic}"/></svg><span><b>{t["n_" + k]}</b><small>{t["d_" + k]}</small></span></a>' for k, ic in items)
     msub = "".join(f'<a class="sub" href="{URL[k][lang]}">{t["n_" + k]}</a>' for k, _ in items)
     blog_cur = ' aria-current="page"' if key in ("blog", "neck") else ""
+    promo_cur = ' aria-current="page"' if key == "promo" else ""
     return f'''<header id="hdr">
  <div class="wrap nav">
   <a class="logo" href="{home}" aria-label="Functional Body Method"><img src="/logo-mark.png" alt="" width="38" height="34"><span><span class="b">Functional</span> Body <span class="b">Method</span></span></a>
@@ -144,6 +146,7 @@ def header(lang, key):
    </div>
    <a href="{home}#methode">{t["method"]}</a>
    <a href="{URL["blog"][lang]}"{blog_cur}>{t["blog"]}</a>
+   <a class="promo" href="{URL["promo"][lang]}"{promo_cur}>Promotion</a>
    <a href="{home}#infos">{t["contact"]}</a>
    {lang_sw}
   </nav>
@@ -154,6 +157,7 @@ def header(lang, key):
   <details class="msvc"><summary>{t["services"]}</summary>{msub}</details>
   <a href="{home}#methode">{t["method"]}</a>
   <a href="{URL["blog"][lang]}">{t["blog"]}</a>
+  <a class="promo" href="{URL["promo"][lang]}">Promotion</a>
   <a href="{home}#infos">{t["contact"]}</a>
   {lang_sw}
   <a class="btn main" href="{BK}">{t["book"]}</a>
@@ -566,7 +570,7 @@ def write(path, html):
 
 
 def sitemap():
-    keys = ["home", "massage", "posture", "training", "blog", "neck"]
+    keys = list(URL)
     rows = []
     for k in keys:
         for lang in ("fr", "en"):
