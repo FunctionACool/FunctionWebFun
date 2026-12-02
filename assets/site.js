@@ -1,0 +1,36 @@
+{
+  const hdr = document.getElementById('hdr');
+  const burger = hdr && hdr.querySelector('.burger');
+  if (burger) {
+    burger.addEventListener('click', () => {
+      const open = hdr.classList.toggle('open');
+      burger.setAttribute('aria-expanded', open);
+    });
+  }
+
+  const dd = document.querySelector('.dd');
+  if (dd) {
+    const btn = dd.querySelector('button');
+    const close = () => { dd.classList.remove('open'); btn.setAttribute('aria-expanded', 'false'); };
+    btn.addEventListener('click', e => {
+      e.stopPropagation();
+      const open = dd.classList.toggle('open');
+      btn.setAttribute('aria-expanded', open);
+    });
+    document.addEventListener('click', e => { if (!dd.contains(e.target)) close(); });
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && dd.classList.contains('open')) { close(); btn.focus(); } });
+  }
+
+  const tabs = [...document.querySelectorAll('.seg button')];
+  const big = document.getElementById('pbig');
+  const note = document.getElementById('pnote');
+  tabs.forEach(t => t.addEventListener('click', () => {
+    tabs.forEach(x => {
+      const on = x === t;
+      x.setAttribute('aria-selected', on);
+      document.getElementById(x.getAttribute('aria-controls')).hidden = !on;
+    });
+    if (big && t.dataset.price) big.textContent = t.dataset.price;
+    if (note && t.dataset.note) note.textContent = t.dataset.note;
+  }));
+}
