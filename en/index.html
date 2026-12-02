@@ -135,16 +135,27 @@ header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.9);backdrop
 .extra p{margin:0;font-size:14.5px}
 
 
-/* method: sticky chapter title */
-.method{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,7vw,120px);align-items:start}
-.method .side{position:sticky;top:120px}
-.method .side h2{margin-bottom:22px}
-.steps{display:grid;gap:clamp(56px,7vw,96px)}
-.step img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:2px;margin-bottom:26px}
-.step .t{display:grid;grid-template-columns:72px minmax(0,1fr);gap:16px}
-.step .n{font:500 40px/1 Saira,sans-serif;color:var(--blue)}
-.step h3{margin-bottom:10px}
-.step p{color:var(--mute);margin:0}
+/* method: three-step timeline */
+.flow{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;position:relative}
+.flow::before{content:"";position:absolute;top:21px;left:22px;right:calc(33.33% - 22px);height:2px;background:linear-gradient(90deg,var(--blue),var(--ink))}
+.node{position:relative;z-index:1;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font:600 18px/1 Saira,sans-serif;background:var(--ink);color:#fff;box-shadow:0 0 0 6px #fff;margin-bottom:22px}
+.fstep:first-child .node{background:var(--blue)}
+.fstep{display:flex;flex-direction:column}
+.fcard{background:var(--wall);border-radius:4px;overflow:hidden;flex:1;display:flex;flex-direction:column}
+.fcard img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.fbody{padding:24px 24px 26px;display:flex;flex-direction:column;gap:10px;flex:1}
+.fbody h3{font-size:clamp(26px,2.4vw,32px)}
+.fbody p{margin:0;color:var(--mute);font-size:15.5px;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:8px}
+.chips span{background:#fff;border-radius:999px;padding:5px 11px;font-size:12.5px;font-weight:500}
+.mfoot{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;margin-top:clamp(32px,4vw,48px);padding-top:28px;border-top:1px solid var(--line)}
+.mfoot p{margin:0;color:var(--mute)}
+@media(max-width:860px){
+ .flow{grid-template-columns:minmax(0,1fr);gap:28px}
+ .flow::before{top:22px;bottom:22px;left:21px;right:auto;width:2px;height:auto;background:linear-gradient(180deg,var(--blue),var(--ink))}
+ .fstep{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;align-items:start}
+ .node{margin:0}
+}
 
 /* mosaic */
 .wallband{background:var(--wall)}
@@ -219,10 +230,9 @@ footer{background:var(--ink);color:var(--muteD);padding:44px 0;font-size:14px}
 @media(max-width:1000px){.links{display:none}.ptiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.locs{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){
- .method,.about,.final .wrap{grid-template-columns:minmax(0,1fr)}
+ .about,.final .wrap{grid-template-columns:minmax(0,1fr)}
  .cards{grid-template-columns:minmax(0,1fr)}
  .ptiles{grid-template-columns:repeat(2,minmax(0,1fr))}
- .method .side{position:static}
  .extra{grid-template-columns:minmax(0,1fr)}
  .about figure{max-width:420px}
  .mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px}
@@ -242,7 +252,6 @@ footer{background:var(--ink);color:var(--muteD);padding:44px 0;font-size:14px}
  .plumb{display:none}
  .hero h1,.hero .lede,.hero .cta{padding-left:0}
  .prac{grid-template-columns:minmax(0,1fr)}
- .step .t{grid-template-columns:48px minmax(0,1fr)}.step .n{font-size:32px}
 }
 @media(prefers-reduced-motion:reduce){.plumb,.hero>img,.ptile:hover .halo{animation:none}html{scroll-behavior:auto}}
 </style>
@@ -400,16 +409,19 @@ footer{background:var(--ink);color:var(--muteD);padding:44px 0;font-size:14px}
  </section>
 
  <section class="band" id="methode">
-  <div class="wrap method">
-   <div class="side">
+  <div class="wrap">
+   <div class="phead">
     <h2><span lang="fr">La méthode, en trois temps</span><span lang="en">The method, in three stages</span></h2>
-    <p class="lede"><span lang="fr">Chaque séance suit le même ordre : comprendre, libérer, puis ancrer le changement sous la charge.</span><span lang="en">Every session follows the same order: understand, release, then anchor the change under load.</span></p>
-    <a class="btn ghost" href="https://andresromeromtl.setmore.com/"><span lang="fr">Commencer par une évaluation</span><span lang="en">Start with an assessment</span></a>
+    <p class="lede"><span lang="fr">Chaque séance suit le même ordre : comprendre, libérer, puis renforcer.</span><span lang="en">Every session follows the same order: understand, release, then strengthen.</span></p>
    </div>
-   <div class="steps">
-    <div class="step"><img src="../img/evaluer.webp" width="1000" height="667" loading="lazy" alt="Évaluation posturale au mur"><div class="t"><div class="n">i</div><div><h3><span lang="fr">Évaluer</span><span lang="en">Assess</span></h3><p><span lang="fr">Lecture de la posture, des appuis et du mouvement pour trouver ce qui compense, et pourquoi.</span><span lang="en">A reading of posture, footing and movement to find what is compensating, and why.</span></p></div></div></div>
-    <div class="step"><img src="../img/retablir.webp" width="1200" height="800" loading="lazy" alt="Thérapie manuelle de l’épaule en massothérapie sportive"><div class="t"><div class="n">ii</div><div><h3><span lang="fr">Rétablir</span><span lang="en">Restore</span></h3><p><span lang="fr">Thérapie manuelle ciblée pour libérer les tissus et rendre l’amplitude perdue.</span><span lang="en">Targeted manual therapy to free tissue and return lost range of motion.</span></p></div></div></div>
-    <div class="step"><img src="../img/renforcer.webp" width="1000" height="667" loading="lazy" alt="Poussée de traîneau supervisée"><div class="t"><div class="n">iii</div><div><h3><span lang="fr">Renforcer</span><span lang="en">Strengthen</span></h3><p><span lang="fr">Un entraînement qui ancre le nouvel alignement pour qu’il tienne sous la charge.</span><span lang="en">Training that anchors the new alignment so it holds under load.</span></p></div></div></div>
+   <ol class="flow">
+    <li class="fstep"><div class="node" aria-hidden="true">1</div><div class="fcard"><img src="../img/evaluer.webp" width="1000" height="667" loading="lazy" alt="Évaluation posturale au mur"><div class="fbody"><h3><span lang="fr">Évaluer</span><span lang="en">Assess</span></h3><p><span lang="fr">On observe la posture, les appuis et le mouvement pour trouver ce qui compense, et pourquoi.</span><span lang="en">We look at posture, footing and movement to find what is compensating, and why.</span></p><div class="chips"><span><span lang="fr">Posture</span><span lang="en">Posture</span></span><span><span lang="fr">Appuis</span><span lang="en">Footing</span></span><span><span lang="fr">Mouvement</span><span lang="en">Movement</span></span></div></div></div></li>
+    <li class="fstep"><div class="node" aria-hidden="true">2</div><div class="fcard"><img src="../img/retablir.webp" width="1200" height="800" loading="lazy" alt="Thérapie manuelle de l’épaule en massothérapie sportive"><div class="fbody"><h3><span lang="fr">Rétablir</span><span lang="en">Restore</span></h3><p><span lang="fr">Une thérapie manuelle ciblée libère les tissus et rend l’amplitude perdue.</span><span lang="en">Targeted manual therapy frees tissue and returns lost range of motion.</span></p><div class="chips"><span><span lang="fr">Thérapie manuelle</span><span lang="en">Manual therapy</span></span><span><span lang="fr">Tissus profonds</span><span lang="en">Deep tissue</span></span><span><span lang="fr">Amplitude</span><span lang="en">Range of motion</span></span></div></div></div></li>
+    <li class="fstep"><div class="node" aria-hidden="true">3</div><div class="fcard"><img src="../img/renforcer.webp" width="1000" height="667" loading="lazy" alt="Poussée de traîneau supervisée"><div class="fbody"><h3><span lang="fr">Renforcer</span><span lang="en">Strengthen</span></h3><p><span lang="fr">Un entraînement qui ancre le nouvel alignement pour qu’il tienne sous la charge.</span><span lang="en">Training that anchors the new alignment so it holds under load.</span></p><div class="chips"><span><span lang="fr">Force</span><span lang="en">Strength</span></span><span><span lang="fr">Mobilité</span><span lang="en">Mobility</span></span><span><span lang="fr">Contrôle</span><span lang="en">Control</span></span></div></div></div></li>
+   </ol>
+   <div class="mfoot">
+    <a class="btn main" href="https://andresromeromtl.setmore.com/"><span lang="fr">Commencer par une évaluation</span><span lang="en">Start with an assessment</span></a>
+    <p><span lang="fr">Votre première séance commence toujours par l’étape 1.</span><span lang="en">Your first session always starts with step 1.</span></p>
    </div>
   </div>
  </section>
