@@ -32,6 +32,7 @@ CSS = '''<style>
 .price .tx{font-size:16px}
 .price .was{color:var(--mute);font-size:15px}
 .price .save{background:var(--blue);color:#fff;border-radius:999px;padding:7px 14px;font-size:14px;font-weight:600;white-space:nowrap}
+.deadline{margin:-14px 0 26px;font-size:14px;color:var(--mute);max-width:46ch}
 .trust{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:22px;font-size:14px;color:var(--mute)}
 .trust b{color:var(--ink)}
 .journey{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;position:relative}
@@ -107,6 +108,7 @@ T = {
         kicker="Parcours postural", h1a="Votre corps,", h1b="votre première collection.",
         lede="Quatre séances pour trouver la cause de votre douleur, la traiter et apprendre à la garder loin.",
         tx="+ taxes", was_txt="à la séance", save=f"Économisez {SAVE} $", money=lambda v: f"{v} $",
+        dl="Offre valable jusqu’au 21 décembre 2026. Séances à compléter d’ici le 31 janvier 2027.",
         cta="Réserver mon parcours", gift_cta="Offrir en cadeau",
         trust=[("5,0 ★", "25 avis Google"), ("Reçus", "RMPQ pour les massages"), ("2 studios", "ou à domicile")],
         j_h="Le parcours, en quatre séances", j_p="À votre rythme, avec le même thérapeute du début à la fin.",
@@ -134,7 +136,8 @@ T = {
         g_cta="Demander une carte-cadeau", g_text="Bonjour Andrés, j’aimerais offrir le Parcours postural en cadeau.",
         faq_h="Questions fréquentes",
         faq=[("Est-ce remboursé par les assurances ?", "Je remets des reçus RMPQ pour les massages. Vérifiez votre couverture annuelle auprès de votre assureur."),
-             ("En combien de temps se fait le parcours ?", "À votre rythme. On planifie les quatre séances ensemble après l’évaluation."),
+             ("Jusqu’à quand est valable l’offre ?", "Réservez avant le 21 décembre 2026. Les quatre séances se font ensuite d’ici le 31 janvier 2027. Je suis absent du 22 au 30 décembre : on reprend dès le 31."),
+             ("En combien de temps se fait le parcours ?", "À votre rythme, sur quelques semaines. On planifie les quatre séances ensemble après l’évaluation."),
              ("Où se passent les séances ?", "Chez X-Fit Saint-Laurent (3863, boul. Saint-Laurent, studio 201) ou au 6666, rue Saint-Urbain. Pour le parcours à domicile, écrivez-moi."),
              ("Puis-je l’offrir en cadeau ?", "Oui. Écrivez-moi sur WhatsApp et je prépare la carte-cadeau.")],
         bar_book="Réserver mon parcours", crumb="Parcours postural"),
@@ -144,6 +147,7 @@ T = {
         kicker="Postural Program", h1a="Your body,", h1b="your first collection.",
         lede="Four sessions to find the cause of your pain, treat it and learn to keep it away.",
         tx="+ tax", was_txt="per session", save=f"Save ${SAVE}", money=lambda v: f"${v}",
+        dl="Offer valid until December 21, 2026. Sessions to be completed by January 31, 2027.",
         cta="Book my program", gift_cta="Give it as a gift",
         trust=[("5.0 ★", "25 Google reviews"), ("RMPQ", "receipts for massages"), ("2 studios", "or at home")],
         j_h="The program, in four sessions", j_p="At your own pace, with the same therapist from start to finish.",
@@ -171,7 +175,8 @@ T = {
         g_cta="Request a gift card", g_text="Hi Andrés, I would like to give the Postural Program as a gift.",
         faq_h="Common questions",
         faq=[("Is it covered by insurance?", "I provide RMPQ receipts for the massages. Check your yearly coverage with your insurer."),
-             ("How long does the program take?", "At your own pace. We schedule the four sessions together after the assessment."),
+             ("How long is the offer valid?", "Book before December 21, 2026. The four sessions are then completed by January 31, 2027. I’m away December 22 to 30 and back on the 31st."),
+             ("How long does the program take?", "At your own pace, over a few weeks. We schedule the four sessions together after the assessment."),
              ("Where do sessions take place?", "At X-Fit Saint-Laurent (3863 Saint-Laurent Blvd, Studio 201) or at 6666 Saint-Urbain Street. For the program at home, message me."),
              ("Can I give it as a gift?", "Yes. Message me on WhatsApp and I will prepare the gift card.")],
         bar_book="Book my program", crumb="Postural Program"),
@@ -185,7 +190,7 @@ def page(lang):
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Service", "name": t["kicker"], "description": t["desc"], "provider": {"@id": P.SITE + "/#business"},
          "areaServed": ["Montréal", "Laval", "Blainville"],
-         "offers": {"@type": "Offer", "price": PRICE, "priceCurrency": "CAD", "url": url, "availability": "https://schema.org/InStock"}},
+         "offers": {"@type": "Offer", "price": PRICE, "priceCurrency": "CAD", "url": url, "availability": "https://schema.org/InStock", "validThrough": "2026-12-21"}},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": P.T[lang]["home"], "item": P.SITE + P.URL["home"][lang]},
             {"@type": "ListItem", "position": 2, "name": t["crumb"], "item": url}]},
@@ -211,6 +216,7 @@ def page(lang):
     <h1>{t["h1a"]} <em>{t["h1b"]}</em></h1>
     <p class="lede">{t["lede"]}</p>
     <div class="price"><b>{m(PRICE)}</b><span class="tx">{t["tx"]}</span><span class="was"><s>{m(FULL)}</s> {t["was_txt"]}</span><span class="save">{t["save"]}</span></div>
+    <p class="deadline">{t["dl"]}</p>
     <div class="cta"><a class="btn main" href="#reserver">{t["cta"]}</a><a class="btn ghost" href="#cadeau">{t["gift_cta"]}</a></div>
     <div class="trust">{trust}</div>
    </div>
