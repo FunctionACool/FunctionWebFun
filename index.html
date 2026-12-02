@@ -89,33 +89,51 @@ header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.9);backdrop
 .proof{display:flex;flex-wrap:wrap;gap:10px 44px;padding:20px 0 22px;font-size:14px;color:rgba(255,255,255,.72);border-top:1px solid var(--lineD)}
 .proof b{color:#fff;font-weight:600}
 
-/* intro */
-.intro{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,6vw,96px)}
-.intro .statement{font:400 clamp(24px,2.4vw,32px)/1.3 Saira,sans-serif;letter-spacing:-.01em;color:var(--ink);max-width:28ch}
-.who{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:8px}
-.who div{border-top:1px solid var(--ink);padding-top:18px}
-.who h3{font-size:21px;margin-bottom:8px;font-weight:600}
-.who p{font-size:15px;color:var(--mute);margin:0}
+/* pain finder */
+.phead{display:flex;justify-content:space-between;align-items:end;gap:20px 48px;flex-wrap:wrap;margin-bottom:clamp(32px,4vw,52px)}
+.phead p{margin:0;max-width:40ch}
+.ptiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.ptile{display:grid;grid-template-columns:64px minmax(0,1fr);gap:22px;align-items:center;background:var(--wall);padding:26px 26px 26px 22px;border-radius:4px;text-decoration:none;color:var(--ink);transition:background .25s,color .25s}
+.ptile .fig{width:64px;height:106px;color:var(--ink);opacity:.9;transition:color .25s}
+.ptile .halo{fill:var(--blue);opacity:.22;transform-box:fill-box;transform-origin:center}
+.ptile .dot{fill:var(--blue)}
+.ptile.perf .fig{color:var(--blue)}
+.pt{display:flex;flex-direction:column;gap:6px}
+.ph{font:600 21px/1.15 Saira,sans-serif;letter-spacing:-.01em}
+.pd{font-size:15px;color:var(--mute);line-height:1.45;transition:color .25s}
+.pg{font-size:13px;font-weight:600;color:var(--blue);margin-top:8px}
+.pg i{font-style:normal;display:inline-block;transition:transform .25s}
+.ptile:hover{background:var(--ink);color:#fff}
+.ptile:hover .fig{color:#fff}.ptile:hover .pd{color:var(--muteD)}.ptile:hover .pg{color:var(--blue2)}
+.ptile:hover .pg i{transform:translateX(4px)}
+.ptile:hover .halo{animation:pulse 1.4s ease-out infinite}
+@keyframes pulse{from{transform:scale(.6);opacity:.5}to{transform:scale(1.6);opacity:0}}
+.forwho{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:28px}
+.fl{font-size:14px;color:var(--mute);margin-right:6px}
+.pill{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:500}
+/* services */
+.shead{display:flex;justify-content:space-between;align-items:end;gap:20px 48px;flex-wrap:wrap;margin-bottom:clamp(32px,4vw,52px)}
+.shead p{margin:0}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.card{background:var(--ink2);border:1px solid var(--lineD);border-radius:4px;overflow:hidden;display:flex;flex-direction:column}
+.card figure{position:relative}
+.card img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:50% 30%}
+.badge{position:absolute;left:16px;bottom:16px;background:#fff;color:var(--ink);border-radius:999px;padding:8px 16px 8px 14px;display:flex;align-items:baseline;gap:8px;font-size:13px;color:var(--mute)}
+.badge b{font:600 24px/1 Saira,sans-serif;color:var(--ink);white-space:nowrap}
+.cbody{padding:clamp(24px,3vw,36px);display:flex;flex-direction:column;flex:1}
+.cbody .kicker{margin-bottom:10px}
+.cbody h3{font-size:clamp(28px,2.8vw,38px);margin-bottom:10px}
+.cbody p{margin:0 0 22px}
+.feats{list-style:none;padding:0;margin:0 0 28px;display:grid;gap:12px;flex:1;align-content:start}
+.feats li{display:flex;align-items:center;gap:14px;font-size:15.5px;color:#fff}
+.ic{width:40px;height:40px;flex:none;padding:8px;border-radius:50%;background:rgba(90,149,255,.14);color:var(--blue2)}
+.cbody .btn{align-self:flex-start}
+.extra{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
+.extra div{border:1px solid var(--lineD);border-radius:4px;padding:22px;display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:14px;align-items:start}
+.extra .ic{grid-row:span 2}
+.extra h4{margin:2px 0 4px;font-size:16px;font-weight:600;color:#fff}
+.extra p{margin:0;font-size:14.5px}
 
-/* services: alternating split rows */
-.svc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(32px,7vw,120px);align-items:center}
-.svc+.svc{margin-top:clamp(72px,9vw,140px)}
-.svc.rev{grid-template-columns:minmax(0,6fr) minmax(0,6fr)}
-.svc.rev figure{order:2}
-.svc figure img{width:100%;height:auto;border-radius:2px}
-.svc .v img{aspect-ratio:4/5;object-fit:cover}
-.svc .h img{aspect-ratio:4/3;object-fit:cover}
-.svc h3{font-size:clamp(34px,3.6vw,48px);margin-bottom:18px}
-.svc ul{list-style:none;padding:0;margin:24px 0 32px;font-size:16px;color:var(--muteD)}
-.svc li{padding:12px 0;border-top:1px solid var(--lineD)}
-.svc li:last-child{border-bottom:1px solid var(--lineD)}
-.price{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:28px}
-.price strong{font:500 clamp(40px,4vw,56px)/1 Saira,sans-serif;letter-spacing:-.02em;white-space:nowrap;color:#fff}
-.price span{color:var(--muteD);font-size:14px}
-.extra{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:clamp(72px,9vw,128px)}
-.extra div{border-top:1px solid var(--lineD);padding-top:18px}
-.extra h4{margin:0 0 6px;font-size:16px;font-weight:600;color:#fff}
-.extra p{margin:0;font-size:15px}
 
 /* method: sticky chapter title */
 .method{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(32px,7vw,120px);align-items:start}
@@ -198,19 +216,21 @@ footer{background:var(--ink);color:var(--muteD);padding:44px 0;font-size:14px}
 .foot a{text-decoration:none}.foot a:hover{color:#fff}
 .foot nav{display:flex;flex-wrap:wrap;gap:22px}
 
-@media(max-width:1000px){.links{display:none}}
+@media(max-width:1000px){.links{display:none}.ptiles{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.locs{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:860px){
- .intro,.svc,.svc.rev,.method,.about,.final .wrap{grid-template-columns:minmax(0,1fr)}
- .svc.rev figure{order:0}
+ .method,.about,.final .wrap{grid-template-columns:minmax(0,1fr)}
+ .cards{grid-template-columns:minmax(0,1fr)}
+ .ptiles{grid-template-columns:repeat(2,minmax(0,1fr))}
  .method .side{position:static}
- .who,.extra{grid-template-columns:minmax(0,1fr)}
+ .extra{grid-template-columns:minmax(0,1fr)}
  .about figure{max-width:420px}
  .mosaic{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px}
  .mosaic>*{grid-column:auto;grid-row:auto}
  .ma{grid-row:span 2}.mb,.me{grid-column:1/-1;grid-row:span 1}
 }
 @media(max-width:600px){
+ .ptiles{grid-template-columns:minmax(0,1fr)}.ptile{grid-template-columns:44px minmax(0,1fr);padding:18px;gap:16px}.ptile .fig{width:44px;height:74px}
  body{font-size:16px}.nav{gap:12px}.nav .btn{display:none}.logo{font-size:16px}.logo img{width:32px}
  .cta .btn{flex:1 1 100%}
  .hero{min-height:0;display:block}
@@ -224,7 +244,7 @@ footer{background:var(--ink);color:var(--muteD);padding:44px 0;font-size:14px}
  .prac{grid-template-columns:minmax(0,1fr)}
  .step .t{grid-template-columns:48px minmax(0,1fr)}.step .n{font-size:32px}
 }
-@media(prefers-reduced-motion:reduce){.plumb,.hero>img{animation:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.plumb,.hero>img,.ptile:hover .halo{animation:none}html{scroll-behavior:auto}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -248,10 +268,21 @@ footer{background:var(--ink);color:var(--muteD);padding:44px 0;font-size:14px}
 </script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <symbol id="body" viewBox="0 0 60 100"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="30" cy="9" r="6.5"/><path d="M30 16v38M17 22h26M17 22l-4 20-2 14M43 22l4 20 2 14M23 54h14M24 54l-1 22-1 20M36 54l1 22 1 20"/></g></symbol>
+ <symbol id="i-hand" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M8 12V5.5a1.5 1.5 0 0 1 3 0V11m0-6.5a1.5 1.5 0 0 1 3 0V11m0-5a1.5 1.5 0 0 1 3 0V12m0-3a1.5 1.5 0 0 1 3 0v5c0 4-3 7-7 7h-1.5c-2.5 0-4-1.3-5.2-3.3L3.6 14.5A1.5 1.5 0 0 1 6.2 13L8 15"/></symbol>
+ <symbol id="i-scan" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M12 7v9"/><path fill="currentColor" d="M10 16h4l-2 3z"/></symbol>
+ <symbol id="i-receipt" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" d="M6 3h12v18l-3-2-3 2-3-2-3 2zM9 8h6M9 12h6M9 16h3"/></symbol>
+ <symbol id="i-dumbbell" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" d="M6.5 8v8M3.5 10v4M17.5 8v8M20.5 10v4M6.5 12h11"/></symbol>
+ <symbol id="i-plan" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5" width="16" height="15" rx="1.5"/><path d="M4 10h16M9 3v4M15 3v4M9.5 15l2 2 3.5-3.5"/></g></symbol>
+ <symbol id="i-home" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M4 11l8-7 8 7M6 9.5V20h12V9.5M10 20v-5h4v5"/></symbol>
+ <symbol id="i-phone" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="7" y="3" width="10" height="18" rx="2"/><path d="M11 18h2"/></g></symbol>
+</svg>
 <header>
  <div class="wrap nav">
   <a class="logo" href="#top" aria-label="Functional Body Method"><img src="logo-mark.png" alt="" width="38" height="34"><span><span class="b">Functional</span> Body <span class="b">Method</span></span></a>
   <nav class="links" aria-label="Principal">
+   <a href="#douleurs"><span lang="fr">Douleurs</span><span lang="en">Pain</span></a>
    <a href="#services">Services</a>
    <a href="#methode"><span lang="fr">La méthode</span><span lang="en">The method</span></a>
    <a href="#avis"><span lang="fr">Avis</span><span lang="en">Reviews</span></a>
@@ -288,53 +319,82 @@ footer{background:var(--ink);color:var(--muteD);padding:44px 0;font-size:14px}
   </div>
  </section>
 
- <section class="band">
-  <div class="wrap intro">
-   <p class="statement"><span lang="fr">Pour les corps soumis au stress et à la charge répétitive, qui veulent une solution durable plutôt qu’un soulagement temporaire.</span><span lang="en">For bodies under stress and repetitive load that want a lasting solution rather than temporary relief.</span></p>
-   <div class="who">
-    <div><h3><span lang="fr">Salles de marché</span><span lang="en">Trading floors</span></h3><p><span lang="fr">Longues heures assises, nuque et épaules sous tension.</span><span lang="en">Long hours seated, neck and shoulders under strain.</span></p></div>
-    <div><h3><span lang="fr">Développeurs</span><span lang="en">Developers</span></h3><p><span lang="fr">Charge répétitive au clavier : poignets, dos, posture d’écran.</span><span lang="en">Repetitive keyboard load: wrists, back, screen posture.</span></p></div>
-    <div><h3><span lang="fr">Athlètes d’endurance</span><span lang="en">Endurance athletes</span></h3><p><span lang="fr">Volume élevé, récupération exigeante, performance sans blessure.</span><span lang="en">High volume, demanding recovery, performance without injury.</span></p></div>
+ <section class="band pain" id="douleurs">
+  <div class="wrap">
+   <div class="phead">
+    <h2><span lang="fr">Où avez-vous mal ?</span><span lang="en">Where does it hurt?</span></h2>
+    <p class="lede"><span lang="fr">Choisissez votre situation. On trouve la cause, puis on la traite.</span><span lang="en">Pick your situation. We find the cause, then treat it.</span></p>
    </div>
+   <div class="ptiles">
+    <a class="ptile" href="https://andresromeromtl.setmore.com/">
+     <svg class="fig" viewBox="0 0 60 100" aria-hidden="true"><use href="#body"/><circle class="halo" cx="30" cy="21" r="8"/><circle class="dot" cx="30" cy="21" r="3.2"/></svg>
+     <span class="pt"><span class="ph"><span lang="fr">Nuque et épaules</span><span lang="en">Neck and shoulders</span></span><span class="pd"><span lang="fr">Tensions des longues heures assises et du stress.</span><span lang="en">Tension from long hours seated and stress.</span></span><span class="pg"><span lang="fr">Rétablissement clinique, dès 120 $</span><span lang="en">Clinical recovery, from $120</span> <i aria-hidden="true">→</i></span></span>
+    </a>
+    <a class="ptile" href="https://andresromeromtl.setmore.com/">
+     <svg class="fig" viewBox="0 0 60 100" aria-hidden="true"><use href="#body"/><circle class="halo" cx="30" cy="42" r="8"/><circle class="dot" cx="30" cy="42" r="3.2"/></svg>
+     <span class="pt"><span class="ph"><span lang="fr">Dos et lombaires</span><span lang="en">Back and lower back</span></span><span class="pd"><span lang="fr">Raideur au lever, douleur après l’effort.</span><span lang="en">Morning stiffness, pain after effort.</span></span><span class="pg"><span lang="fr">Rétablissement clinique, dès 120 $</span><span lang="en">Clinical recovery, from $120</span> <i aria-hidden="true">→</i></span></span>
+    </a>
+    <a class="ptile" href="https://andresromeromtl.setmore.com/">
+     <svg class="fig" viewBox="0 0 60 100" aria-hidden="true"><use href="#body"/><circle class="halo" cx="12" cy="44" r="8"/><circle class="dot" cx="12" cy="44" r="3.2"/></svg>
+     <span class="pt"><span class="ph"><span lang="fr">Coude et poignet</span><span lang="en">Elbow and wrist</span></span><span class="pd"><span lang="fr">Clavier, tennis, charges répétitives.</span><span lang="en">Keyboard, tennis, repetitive load.</span></span><span class="pg"><span lang="fr">Rétablissement clinique, dès 120 $</span><span lang="en">Clinical recovery, from $120</span> <i aria-hidden="true">→</i></span></span>
+    </a>
+    <a class="ptile" href="https://andresromeromtl.setmore.com/">
+     <svg class="fig" viewBox="0 0 60 100" aria-hidden="true"><use href="#body"/><circle class="halo" cx="24" cy="58" r="8"/><circle class="dot" cx="24" cy="58" r="3.2"/><circle class="halo" cx="37" cy="77" r="8"/><circle class="dot" cx="37" cy="77" r="3.2"/></svg>
+     <span class="pt"><span class="ph"><span lang="fr">Hanches et genoux</span><span lang="en">Hips and knees</span></span><span class="pd"><span lang="fr">Mobilité limitée, douleur au squat ou à la course.</span><span lang="en">Limited mobility, pain when squatting or running.</span></span><span class="pg"><span lang="fr">Rétablissement clinique, dès 120 $</span><span lang="en">Clinical recovery, from $120</span> <i aria-hidden="true">→</i></span></span>
+    </a>
+    <a class="ptile" href="https://andresromeromtl.setmore.com/">
+     <svg class="fig" viewBox="0 0 60 100" aria-hidden="true"><use href="#body"/><circle class="halo" cx="23" cy="84" r="8"/><circle class="dot" cx="23" cy="84" r="3.2"/><circle class="halo" cx="37" cy="84" r="8"/><circle class="dot" cx="37" cy="84" r="3.2"/></svg>
+     <span class="pt"><span class="ph"><span lang="fr">Récupération sportive</span><span lang="en">Sports recovery</span></span><span class="pd"><span lang="fr">Jambes lourdes, gros volume, prévention des blessures.</span><span lang="en">Heavy legs, high volume, injury prevention.</span></span><span class="pg"><span lang="fr">Rétablissement clinique, dès 120 $</span><span lang="en">Clinical recovery, from $120</span> <i aria-hidden="true">→</i></span></span>
+    </a>
+    <a class="ptile perf" href="https://andresromeromtl.setmore.com/functional?step=time-slot&amp;products=ae071813-7721-48e3-a676-77eee9c08a48&amp;type=service&amp;staff=5fbf9d15-8b77-48ee-878e-b87bf0342685&amp;staffSelected=false">
+     <svg class="fig" viewBox="0 0 60 100" aria-hidden="true"><use href="#body"/></svg>
+     <span class="pt"><span class="ph"><span lang="fr">Force et performance</span><span lang="en">Strength and performance</span></span><span class="pd"><span lang="fr">Plus de force, de mobilité et de contrôle.</span><span lang="en">More strength, mobility and control.</span></span><span class="pg"><span lang="fr">Performance d’élite, dès 75 $</span><span lang="en">Elite performance, from $75</span> <i aria-hidden="true">→</i></span></span>
+    </a>
+   </div>
+   <div class="forwho"><span class="fl"><span lang="fr">Conçu pour</span><span lang="en">Built for</span></span><span class="pill"><span lang="fr">Salles de marché</span><span lang="en">Trading floors</span></span><span class="pill"><span lang="fr">Développeurs</span><span lang="en">Developers</span></span><span class="pill"><span lang="fr">Athlètes d’endurance</span><span lang="en">Endurance athletes</span></span><span class="pill"><span lang="fr">Professionnels pressés</span><span lang="en">Busy professionals</span></span></div>
   </div>
  </section>
 
  <section class="dark band" id="services">
   <div class="wrap">
-   <article class="svc">
-    <figure class="v"><img src="img/clinique-v.webp" width="1000" height="1500" loading="lazy" alt="Andrés Romero évalue un client allongé avant une séance de massothérapie sportive"></figure>
-    <div>
-     <div class="kicker"><span lang="fr">Massothérapie sportive et posturologie</span><span lang="en">Sports massage and posturology</span></div>
-     <h3><span lang="fr">Rétablissement clinique</span><span lang="en">Clinical recovery</span></h3>
-     <p class="lede"><span lang="fr">Libérer les fascias, restaurer l’amplitude de mouvement et soulager la douleur de façon durable.</span><span lang="en">Release fascia, restore range of motion and relieve pain for the long term.</span></p>
-     <ul>
-      <li><span lang="fr">Thérapie manuelle stratégique : tissus profonds et massage sportif</span><span lang="en">Strategic manual therapy: deep tissue and sports massage</span></li>
-      <li><span lang="fr">Évaluation posturale et biomécanique</span><span lang="en">Postural and biomechanical assessment</span></li>
-      <li><span lang="fr">Reçus pour assurances (RMPQ)</span><span lang="en">Insurance receipts (RMPQ)</span></li>
-     </ul>
-     <div class="price"><strong><span lang="fr">120 $</span><span lang="en">$120</span></strong><span><span lang="fr">à partir de, + taxes</span><span lang="en">starting at, + tax</span></span></div>
-     <a class="btn main" href="https://andresromeromtl.setmore.com/"><span lang="fr">Réserver un traitement</span><span lang="en">Book a treatment</span></a>
-    </div>
-   </article>
-   <article class="svc rev">
-    <figure class="h"><img src="img/performance.webp" width="1400" height="933" loading="lazy" alt="Andrés corrige la position d’un soulevé de terre"></figure>
-    <div>
-     <div class="kicker"><span lang="fr">Entraînement fonctionnel</span><span lang="en">Functional training</span></div>
-     <h3><span lang="fr">Performance d’élite</span><span lang="en">Elite performance</span></h3>
-     <p class="lede"><span lang="fr">La maîtrise de votre propre corps, par la gymnastique suédoise, l’haltérophilie et la force fonctionnelle.</span><span lang="en">Mastery of your own body through Swedish gymnastics, weightlifting and functional strength.</span></p>
-     <ul>
-      <li><span lang="fr">Entraînement personnel : callisthénie et haltérophilie olympique</span><span lang="en">Personal training: calisthenics and Olympic weightlifting</span></li>
-      <li><span lang="fr">Programmation sur mesure, ajustée à chaque séance</span><span lang="en">Custom programming, adjusted every session</span></li>
-      <li><span lang="fr">En studio ou à domicile</span><span lang="en">In studio or at home</span></li>
-     </ul>
-     <div class="price"><strong><span lang="fr">75 $</span><span lang="en">$75</span></strong><span><span lang="fr">à partir de, + taxes</span><span lang="en">starting at, + tax</span></span></div>
-     <a class="btn main" href="https://andresromeromtl.setmore.com/functional?step=time-slot&amp;products=ae071813-7721-48e3-a676-77eee9c08a48&amp;type=service&amp;staff=5fbf9d15-8b77-48ee-878e-b87bf0342685&amp;staffSelected=false"><span lang="fr">Réserver un entraînement</span><span lang="en">Book a training</span></a>
-    </div>
-   </article>
+   <div class="shead">
+    <h2><span lang="fr">Deux façons de travailler ensemble</span><span lang="en">Two ways to work together</span></h2>
+    <p class="lede"><span lang="fr">Soulager d’abord, renforcer ensuite. Ou les deux.</span><span lang="en">Relieve first, then strengthen. Or both.</span></p>
+   </div>
+   <div class="cards">
+    <article class="card">
+     <figure><img src="img/clinique-v.webp" width="1000" height="1500" loading="lazy" alt="Andrés Romero évalue un client allongé avant une séance de massothérapie sportive"><figcaption class="badge"><b><span lang="fr">120 $</span><span lang="en">$120</span></b><span lang="fr">dès, + taxes</span><span lang="en">from, + tax</span></figcaption></figure>
+     <div class="cbody">
+      <div class="kicker"><span lang="fr">Massothérapie sportive et posturologie</span><span lang="en">Sports massage and posturology</span></div>
+      <h3><span lang="fr">Rétablissement clinique</span><span lang="en">Clinical recovery</span></h3>
+      <p><span lang="fr">Soulager la douleur de façon durable et retrouver votre amplitude.</span><span lang="en">Lasting pain relief and your range of motion back.</span></p>
+      <ul class="feats">
+       <li><svg class="ic" aria-hidden="true"><use href="#i-hand"/></svg><span lang="fr">Thérapie manuelle et tissus profonds</span><span lang="en">Manual therapy and deep tissue</span></li>
+       <li><svg class="ic" aria-hidden="true"><use href="#i-scan"/></svg><span lang="fr">Évaluation posturale et biomécanique</span><span lang="en">Postural and biomechanical assessment</span></li>
+       <li><svg class="ic" aria-hidden="true"><use href="#i-receipt"/></svg><span lang="fr">Reçus pour assurances (RMPQ)</span><span lang="en">Insurance receipts (RMPQ)</span></li>
+      </ul>
+      <a class="btn main" href="https://andresromeromtl.setmore.com/"><span lang="fr">Réserver un traitement</span><span lang="en">Book a treatment</span></a>
+     </div>
+    </article>
+    <article class="card">
+     <figure><img src="img/performance.webp" width="1400" height="933" loading="lazy" alt="Andrés corrige la position d’un soulevé de terre"><figcaption class="badge"><b><span lang="fr">75 $</span><span lang="en">$75</span></b><span lang="fr">dès, + taxes</span><span lang="en">from, + tax</span></figcaption></figure>
+     <div class="cbody">
+      <div class="kicker"><span lang="fr">Entraînement fonctionnel</span><span lang="en">Functional training</span></div>
+      <h3><span lang="fr">Performance d’élite</span><span lang="en">Elite performance</span></h3>
+      <p><span lang="fr">Gagner en force et en contrôle, sans vous blesser.</span><span lang="en">Build strength and control, without injury.</span></p>
+      <ul class="feats">
+       <li><svg class="ic" aria-hidden="true"><use href="#i-dumbbell"/></svg><span lang="fr">Callisthénie et haltérophilie olympique</span><span lang="en">Calisthenics and Olympic weightlifting</span></li>
+       <li><svg class="ic" aria-hidden="true"><use href="#i-plan"/></svg><span lang="fr">Programme sur mesure, ajusté chaque séance</span><span lang="en">Custom plan, adjusted every session</span></li>
+       <li><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span lang="fr">En studio ou à domicile</span><span lang="en">In studio or at home</span></li>
+      </ul>
+      <a class="btn main" href="https://andresromeromtl.setmore.com/functional?step=time-slot&amp;products=ae071813-7721-48e3-a676-77eee9c08a48&amp;type=service&amp;staff=5fbf9d15-8b77-48ee-878e-b87bf0342685&amp;staffSelected=false"><span lang="fr">Réserver un entraînement</span><span lang="en">Book a training</span></a>
+     </div>
+    </article>
+   </div>
    <div class="extra">
-    <div><h4><span lang="fr">Optimisation biomécanique</span><span lang="en">Biomechanical optimization</span></h4><p><span lang="fr">Une évaluation du mouvement qui remonte à la cause.</span><span lang="en">A movement assessment that traces the root cause.</span></p></div>
-    <div><h4><span lang="fr">Programmation à distance</span><span lang="en">Remote programming</span></h4><p><span lang="fr">Un coaching numérique, où que vous soyez.</span><span lang="en">Digital coaching, wherever you are.</span></p></div>
-    <div><h4><span lang="fr">Service à domicile</span><span lang="en">At-home service</span></h4><p><span lang="fr">Montréal, Laval et Blainville, chez vous ou au bureau.</span><span lang="en">Montreal, Laval and Blainville, at home or at the office.</span></p></div>
+    <div><svg class="ic" aria-hidden="true"><use href="#i-scan"/></svg><h4><span lang="fr">Optimisation biomécanique</span><span lang="en">Biomechanical optimization</span></h4><p><span lang="fr">Une évaluation qui remonte à la cause.</span><span lang="en">An assessment that traces the root cause.</span></p></div>
+    <div><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg><h4><span lang="fr">Programmation à distance</span><span lang="en">Remote programming</span></h4><p><span lang="fr">Un coaching numérique, où que vous soyez.</span><span lang="en">Digital coaching, wherever you are.</span></p></div>
+    <div><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><h4><span lang="fr">Service à domicile</span><span lang="en">At-home service</span></h4><p><span lang="fr">Montréal, Laval et Blainville.</span><span lang="en">Montreal, Laval and Blainville.</span></p></div>
    </div>
   </div>
  </section>
