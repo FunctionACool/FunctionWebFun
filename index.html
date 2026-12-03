@@ -285,6 +285,22 @@ footer{background:var(--ink);color:var(--muteD);padding:44px 0;font-size:14px}
  .prac{grid-template-columns:minmax(0,1fr)}
 }
 @media(prefers-reduced-motion:reduce){.plumb,.hero>img,.ptile:hover .halo{animation:none}html{scroll-behavior:auto}}
+
+.social .shead p{max-width:44ch;color:var(--mute)}
+.ihandle{display:inline-flex;align-items:center;gap:10px;font:500 15px Figtree,sans-serif;color:var(--blue);text-decoration:none;margin-bottom:18px}
+.ihandle svg{width:18px;height:18px}
+.igrid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.ipost{position:relative;display:block;aspect-ratio:4/5;overflow:hidden;border-radius:4px;background:var(--wall);color:#fff;text-decoration:none}
+.ipost img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.ipost::after{content:"";position:absolute;inset:0;background:rgba(9,11,24,0);transition:background .3s}
+.ipost .ov{position:absolute;left:14px;right:14px;bottom:12px;z-index:1;font-size:14px;font-weight:600;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
+.ipost .reel{position:absolute;top:10px;right:10px;z-index:1;width:28px;height:28px;border-radius:50%;background:rgba(9,11,24,.55);display:grid;place-items:center}
+.ipost .reel svg{width:11px;height:11px;margin-left:2px}
+.ipost:hover img{transform:scale(1.04)}.ipost:hover::after{background:rgba(9,11,24,.45)}.ipost:hover .ov{opacity:1;transform:none}
+.sfoot{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px;align-items:center}
+.sfoot .btn{display:inline-flex;align-items:center;gap:10px}.sfoot .btn svg{width:18px;height:18px}
+@media(max-width:900px){.igrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.ipost img,.ipost .ov,.ipost::after{transition:none}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -501,6 +517,21 @@ footer{background:var(--ink);color:var(--muteD);padding:44px 0;font-size:14px}
     <figure><span class="stars" aria-label="5 étoiles sur 5">★★★★★</span><p class="rtag"><span lang="fr">Course à pied, récupération</span><span lang="en">Running and recovery</span></p><blockquote>“As both my coach and therapist, Andrés is incredible. […] I run a lot, and his deep tissue work keeps my legs fresh, aligned, and injury-free. He pinpoints tight spots instantly.”</blockquote><figcaption>Benoît G.</figcaption></figure>
    </div>
    <a class="btn ghost" href="https://share.google/nDDtc9L9DSdjVKrZt" style="margin-top:40px"><span lang="fr">Lire les 25 avis sur Google</span><span lang="en">Read all 25 reviews on Google</span></a>
+  </div>
+ </section>
+
+ <section class="band social" id="reseaux">
+  <div class="wrap">
+   <div class="shead">
+    <div><a class="ihandle" href="https://www.instagram.com/functionalbodymethod" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@functionalbodymethod</a>
+    <h2><span lang="fr">Suivez la méthode</span><span lang="en">Follow the method</span></h2></div>
+    <p><span lang="fr">Exercices correctifs, conseils posturaux et coulisses du studio, chaque semaine.</span><span lang="en">Corrective exercises, posture tips and behind-the-scenes from the studio, every week.</span></p>
+   </div>
+   <div class="igrid"><a class="ipost" href="https://www.instagram.com/functionalbodymethod/p/Dd5AqxjnJi5/" target="_blank" rel="noopener"><img src="img/ig/ig-1.webp" width="479" height="599" loading="lazy" alt="Mobilisation de l’épaule sur la table"><span class="ov"><span lang="fr">Voir la publication</span><span lang="en">View the post</span></span></a><a class="ipost" href="https://www.instagram.com/functionalbodymethod/reel/DYMmsQyoNCr/" target="_blank" rel="noopener"><img src="img/ig/ig-2.webp" width="479" height="599" loading="lazy" alt="Exercice sur ballon avec des clients"><span class="reel" aria-hidden="true"><svg viewBox="0 0 10 12" fill="#fff"><path d="M0 0l10 6-10 6z"/></svg></span><span class="ov"><span lang="fr">Voir le Reel</span><span lang="en">Watch the Reel</span></span></a><a class="ipost" href="https://www.instagram.com/functionalbodymethod/reel/DXcvWgXCkDs/" target="_blank" rel="noopener"><img src="img/ig/ig-3.webp" width="479" height="599" loading="lazy" alt="Étirement assisté du bras"><span class="reel" aria-hidden="true"><svg viewBox="0 0 10 12" fill="#fff"><path d="M0 0l10 6-10 6z"/></svg></span><span class="ov"><span lang="fr">Voir le Reel</span><span lang="en">Watch the Reel</span></span></a><a class="ipost" href="https://www.instagram.com/functionalbodymethod/p/DduLIUNnDzr/" target="_blank" rel="noopener"><img src="img/ig/ig-4.webp" width="479" height="599" loading="lazy" alt="Cours de mobilité en groupe"><span class="ov"><span lang="fr">Voir la publication</span><span lang="en">View the post</span></span></a><a class="ipost" href="https://www.instagram.com/functionalbodymethod/reel/DSOfKsXiJ0l/" target="_blank" rel="noopener"><img src="img/ig/ig-5.webp" width="479" height="599" loading="lazy" alt="Massage sportif en gros plan"><span class="reel" aria-hidden="true"><svg viewBox="0 0 10 12" fill="#fff"><path d="M0 0l10 6-10 6z"/></svg></span><span class="ov"><span lang="fr">Voir le Reel</span><span lang="en">Watch the Reel</span></span></a><a class="ipost" href="https://www.instagram.com/functionalbodymethod/reel/DUeMtt6iP18/" target="_blank" rel="noopener"><img src="img/ig/ig-6.webp" width="479" height="599" loading="lazy" alt="Étirement des ischio-jambiers"><span class="reel" aria-hidden="true"><svg viewBox="0 0 10 12" fill="#fff"><path d="M0 0l10 6-10 6z"/></svg></span><span class="ov"><span lang="fr">Voir le Reel</span><span lang="en">Watch the Reel</span></span></a></div>
+   <div class="sfoot">
+    <a class="btn main" href="https://www.instagram.com/functionalbodymethod" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg><span lang="fr">Suivre sur Instagram</span><span lang="en">Follow on Instagram</span></a>
+    <a class="btn ghost" href="https://www.youtube.com/@functionalbodymethod" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.6 2.6 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.6 2.6 0 0 0 2.4 7.2 27 27 0 0 0 2 12a27 27 0 0 0 .4 4.8 2.6 2.6 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.6 2.6 0 0 0 1.8-1.8A27 27 0 0 0 22 12a27 27 0 0 0-.4-4.8ZM10 15V9l5.2 3Z"/></svg><span lang="fr">Vidéos sur YouTube</span><span lang="en">Videos on YouTube</span></a>
+   </div>
   </div>
  </section>
 
