@@ -14,7 +14,7 @@ BK = "https://andresromeromtl.setmore.com/"
 BKP = ("https://andresromeromtl.setmore.com/functional?step=time-slot&amp;products=ae071813-7721-48e3-a676-77eee9c08a48"
        "&amp;type=service&amp;staff=5fbf9d15-8b77-48ee-878e-b87bf0342685&amp;staffSelected=false")
 WA = "https://wa.me/15142337525"
-TODAY = "2026-12-02"
+TODAY = "2026-12-03"
 
 # url de chaque page, par langue
 URL = {
@@ -24,6 +24,7 @@ URL = {
     "training": {"fr": "/entrainement-personnel/", "en": "/en/personal-training/"},
     "blog": {"fr": "/blog/", "en": "/en/blog/"},
     "neck": {"fr": "/blog/douleur-cou-ordinateur/", "en": "/en/blog/neck-pain-computer/"},
+    "recus": {"fr": "/blog/recus-massotherapie-assurances/", "en": "/en/blog/massage-receipts-insurance/"},
     "promo": {"fr": "/parcours-postural/", "en": "/en/postural-program/"},
 }
 
@@ -103,7 +104,7 @@ def head(lang, key, title, desc, extra_ld):
 <link rel="alternate" hreflang="en-CA" href="{SITE + URL[key]['en']}">
 <link rel="alternate" hreflang="x-default" href="{SITE + URL[key]['fr']}">
 <meta name="robots" content="index, follow, max-image-preview:large">
-<meta property="og:type" content="{'article' if key == 'neck' else 'website'}">
+<meta property="og:type" content="{'article' if key in ARTICLES else 'website'}">
 <meta property="og:site_name" content="Functional Body Method">
 <meta property="og:locale" content="{'fr_CA' if lang == 'fr' else 'en_CA'}">
 <meta property="og:url" content="{url}">
@@ -135,7 +136,7 @@ def header(lang, key):
     items = [("massage", "i-hand"), ("posture", "i-scan"), ("training", "i-dumbbell")]
     menu = "".join(f'<a href="{URL[k][lang]}"{" aria-current=\"page\"" if k == key else ""}><svg class="ic"><use href="#{ic}"/></svg><span><b>{t["n_" + k]}</b><small>{t["d_" + k]}</small></span></a>' for k, ic in items)
     msub = "".join(f'<a class="sub" href="{URL[k][lang]}">{t["n_" + k]}</a>' for k, _ in items)
-    blog_cur = ' aria-current="page"' if key in ("blog", "neck") else ""
+    blog_cur = ' aria-current="page"' if key == "blog" or key in ARTICLES else ""
     promo_cur = ' aria-current="page"' if key == "promo" else ""
     return f'''<header id="hdr">
  <div class="wrap nav">
@@ -191,9 +192,13 @@ def footer(lang):
 
 # ---------------------------------------------------------------- articles
 POSTS = {
-    "fr": [dict(key="neck", tag="Douleur au travail", mins="5 min", img="/img/m-mur.webp",
+    "fr": [dict(key="recus", tag="Assurances", mins="4 min", img="/img/m-table.webp",
+                title="Reçus de massothérapie et assurances : comment ça marche"),
+           dict(key="neck", tag="Douleur au travail", mins="5 min", img="/img/m-mur.webp",
                 title="Douleur au cou après une journée devant l’ordinateur : causes et solutions")],
-    "en": [dict(key="neck", tag="Pain at work", mins="5 min", img="/img/m-mur.webp",
+    "en": [dict(key="recus", tag="Insurance", mins="4 min", img="/img/m-table.webp",
+                title="Massage therapy receipts and insurance: how it works"),
+           dict(key="neck", tag="Pain at work", mins="5 min", img="/img/m-mur.webp",
                 title="Neck pain after a day at the computer: causes and fixes")],
 }
 
@@ -471,7 +476,8 @@ ARTICLE = {
         title="Douleur au cou après une journée devant l’ordinateur : causes et solutions",
         seo="Douleur au cou et ordinateur : causes et solutions | Functional Body Method",
         desc="Pourquoi le cou fait mal après une journée d’écran, trois réglages du poste et quatre exercices de 2 minutes. Par Andrés Romero, Montréal.",
-        tag="Douleur au travail", crumb="Douleur au cou et ordinateur", role="thérapeute manuel et coach de performance",
+        tag="Douleur au travail", crumb="Douleur au cou et ordinateur", mins="5 min",
+        img="/img/m-mur.webp", w=1000, h=667, alt="Évaluation posturale contre le mur", role="thérapeute manuel et coach de performance",
         toc_h="Dans cet article", toc=["Pourquoi le cou fait mal", "Trois réglages du poste", "Quatre exercices de 2 minutes", "Quand consulter"],
         aside=("Massothérapie sportive", "La douleur revient toujours ?", "Une séance commence par trouver la cause, puis on la traite. Reçus RMPQ.", "Réserver une séance"),
         author="Thérapeute manuel clinique et coach de performance à Montréal. Il traite surtout des professionnels qui passent leurs journées devant un écran et des sportifs d’endurance.",
@@ -496,7 +502,8 @@ ARTICLE = {
         title="Neck pain after a day at the computer: causes and fixes",
         seo="Neck Pain from Computer Work: Causes and Fixes | Functional Body Method",
         desc="Why your neck hurts after a day at the screen, three desk adjustments and four 2-minute exercises. By Andrés Romero, Montreal.",
-        tag="Pain at work", crumb="Neck pain and computer work", role="manual therapist and performance coach",
+        tag="Pain at work", crumb="Neck pain and computer work", mins="5 min",
+        img="/img/m-mur.webp", w=1000, h=667, alt="Posture assessment against the wall", role="manual therapist and performance coach",
         toc_h="In this article", toc=["Why the neck hurts", "Three desk adjustments", "Four 2-minute exercises", "When to see a doctor"],
         aside=("Sports massage", "Does the pain keep coming back?", "A session starts by finding the cause, then we treat it. RMPQ receipts.", "Book a session"),
         author="Clinical manual therapist and performance coach in Montreal. He mostly treats professionals who spend their days at a screen and endurance athletes.",
@@ -520,20 +527,88 @@ ARTICLE = {
 }
 
 
-def article(lang):
+RECUS = {
+    "fr": dict(
+        title="Reçus de massothérapie et assurances : comment ça marche",
+        seo="Reçus de massothérapie et assurances au Québec | Functional Body Method",
+        desc="Ce que rembourse votre assurance, ce que doit contenir un reçu de massothérapie, s’il faut une prescription et comment réclamer. Par Andrés Romero, Montréal.",
+        tag="Assurances", crumb="Reçus de massothérapie et assurances", role="thérapeute manuel et coach de performance", mins="4 min",
+        img="/img/m-table.webp", w=1600, h=1067, alt="Séance de massothérapie sportive sur la table de traitement",
+        toc_h="Dans cet article", toc=["Ce que l’assurance rembourse", "Ce que doit contenir le reçu", "Faut-il une prescription ?", "Réclamer en 3 étapes", "Et les impôts ?"],
+        aside=("Massothérapie sportive", "Un massage qui compte vraiment", "Évaluation, traitement ciblé et reçu RMPQ après chaque séance.", "Réserver une séance"),
+        author="Thérapeute manuel clinique et coach de performance à Montréal. Il traite surtout des professionnels qui passent leurs journées devant un écran et des sportifs d’endurance.",
+        body='''<div class="tldr"><b>En bref</b>La plupart des assurances collectives remboursent une partie des séances de massothérapie, jusqu’à un maximum par année. Il faut un reçu officiel d’une association reconnue par votre assureur, avec le numéro de membre du massothérapeute. En général, aucune prescription n’est nécessaire, mais vérifiez votre régime.</div>
+<h2 id="a1">Ce que l’assurance rembourse</h2>
+<p>La massothérapie fait partie des « soins paramédicaux » de la plupart des régimes d’assurance collective, comme la physiothérapie ou la chiropratique. Votre régime rembourse un pourcentage de chaque séance (par exemple 80 %), jusqu’à un montant maximum par séance ou par année.</p>
+<p>Les grands assureurs présents au Québec couvrent la massothérapie dans leurs régimes, mais chaque employeur choisit sa couverture. Le plus simple : ouvrez l’application de votre assureur, section soins paramédicaux, et regardez le pourcentage, le maximum annuel et ce qu’il vous reste pour l’année.</p>
+<h2 id="a2">Ce que doit contenir le reçu</h2>
+<p>Un reçu incomplet est la première cause de refus. Un bon reçu indique :</p>
+<ul><li><b>le nom et l’adresse du massothérapeute</b> ;</li>
+<li><b>son association et son numéro de membre</b> (par exemple le Réseau des massothérapeutes professionnels du Québec, RMPQ) ;</li>
+<li><b>votre nom</b>, la personne qui a reçu le soin ;</li>
+<li><b>la date et la durée de la séance</b>, et le type de soin ;</li>
+<li><b>le montant payé</b>.</li></ul>
+<p>Le reçu doit toujours correspondre exactement au soin reçu : même date, même service, même montant. Les assureurs vérifient, et un reçu modifié peut faire perdre la couverture.</p>
+<h2 id="a3">Faut-il une prescription ?</h2>
+<p>Dans la grande majorité des régimes, non : vous pouvez consulter directement un massothérapeute. Certains régimes l’exigent quand même, souvent après un certain nombre de séances. Si votre brochure d’assurance parle de « recommandation médicale », demandez-en une à votre médecin avant de réclamer.</p>
+<h2 id="a4">Réclamer en 3 étapes</h2>
+<h3>1. Gardez votre reçu</h3><p>Je vous le remets après chaque séance de massothérapie. Gardez-en une copie, votre assureur peut la demander plus tard.</p>
+<h3>2. Prenez-le en photo dans l’application de l’assureur</h3><p>La plupart des assureurs acceptent les réclamations en ligne. Choisissez « massothérapie » comme type de soin.</p>
+<h3>3. Surveillez le délai</h3><p>Chaque régime fixe un délai pour réclamer après la séance. Ne laissez pas dormir vos reçus jusqu’à la fin de l’année.</p>
+<h2 id="a5">Et les impôts ?</h2>
+<p>Au Québec, les frais de massothérapie ne sont pas admissibles au crédit d’impôt pour frais médicaux, avec ou sans prescription. Ce qui compte, c’est donc votre assurance.</p>
+<div class="warn">L’entraînement personnel n’est presque jamais couvert par les assurances, même quand il sert à corriger une douleur. Les reçus d’assurance s’appliquent aux séances de massothérapie.</div>
+<p style="margin-top:20px">Une question sur votre couverture avant de réserver ? Écrivez-moi : je vous dis exactement ce qui figurera sur votre reçu.</p>'''),
+    "en": dict(
+        title="Massage therapy receipts and insurance: how it works",
+        seo="Massage Therapy Receipts and Insurance in Quebec | Functional Body Method",
+        desc="What your insurance covers, what a massage therapy receipt must show, whether you need a prescription and how to claim. By Andrés Romero, Montreal.",
+        tag="Insurance", crumb="Massage receipts and insurance", role="manual therapist and performance coach", mins="4 min",
+        img="/img/m-table.webp", w=1600, h=1067, alt="Sports massage session on the treatment table",
+        toc_h="In this article", toc=["What insurance covers", "What the receipt must show", "Do you need a prescription?", "Claim in 3 steps", "What about taxes?"],
+        aside=("Sports massage", "A massage that actually counts", "Assessment, targeted treatment and an RMPQ receipt after every session.", "Book a session"),
+        author="Clinical manual therapist and performance coach in Montreal. He mostly treats professionals who spend their days at a screen and endurance athletes.",
+        body='''<div class="tldr"><b>In short</b>Most group insurance plans cover part of your massage therapy sessions, up to a yearly maximum. You need an official receipt from an association your insurer recognises, showing the therapist’s member number. Usually no prescription is needed, but check your plan.</div>
+<h2 id="a1">What insurance covers</h2>
+<p>Massage therapy is part of the “paramedical care” in most group insurance plans, like physiotherapy or chiropractic. Your plan pays back a percentage of each session (for example 80%), up to a maximum per session or per year.</p>
+<p>The major insurers in Quebec cover massage therapy, but each employer chooses its own coverage. The easiest way to check: open your insurer’s app, go to paramedical care, and look at the percentage, the yearly maximum and what you have left this year.</p>
+<h2 id="a2">What the receipt must show</h2>
+<p>An incomplete receipt is the most common reason for a refusal. A good receipt shows:</p>
+<ul><li><b>the therapist’s name and address</b>;</li>
+<li><b>their association and member number</b> (for example the Réseau des massothérapeutes professionnels du Québec, RMPQ);</li>
+<li><b>your name</b>, as the person who received the treatment;</li>
+<li><b>the date and length of the session</b>, and the type of treatment;</li>
+<li><b>the amount paid</b>.</li></ul>
+<p>The receipt must always match the treatment exactly: same date, same service, same amount. Insurers do check, and an altered receipt can cost you your coverage.</p>
+<h2 id="a3">Do you need a prescription?</h2>
+<p>In most plans, no: you can see a massage therapist directly. Some plans still require one, often after a certain number of sessions. If your benefits booklet mentions a “medical referral”, ask your doctor for one before you claim.</p>
+<h2 id="a4">Claim in 3 steps</h2>
+<h3>1. Keep your receipt</h3><p>I give it to you after every massage therapy session. Keep a copy: your insurer may ask for it later.</p>
+<h3>2. Snap it in your insurer’s app</h3><p>Most insurers accept claims online. Choose “massage therapy” as the type of care.</p>
+<h3>3. Watch the deadline</h3><p>Every plan sets a time limit to claim after the session. Don’t let your receipts pile up until the end of the year.</p>
+<h2 id="a5">What about taxes?</h2>
+<p>In Quebec, massage therapy fees do not qualify for the medical expense tax credit, with or without a prescription. So your insurance is what counts.</p>
+<div class="warn">Personal training is almost never covered by insurance, even when it is used to fix pain. Insurance receipts apply to massage therapy sessions.</div>
+<p style="margin-top:20px">Questions about your coverage before you book? Message me and I’ll tell you exactly what your receipt will show.</p>'''),
+}
+
+ARTICLES = {"neck": ARTICLE, "recus": RECUS}
+
+
+def article(lang, key="neck"):
     t = T[lang]
-    a = ARTICLE[lang]
-    url = SITE + URL["neck"][lang]
+    a = ARTICLES[key][lang]
+    url = SITE + URL[key][lang]
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Article", "headline": a["title"], "description": a["desc"], "inLanguage": "fr-CA" if lang == "fr" else "en-CA",
-         "image": SITE + "/img/m-mur.webp", "datePublished": TODAY, "dateModified": TODAY, "mainEntityOfPage": url,
+         "image": SITE + a["img"], "datePublished": TODAY, "dateModified": TODAY, "mainEntityOfPage": url,
          "author": {"@type": "Person", "@id": SITE + "/#andres", "name": "Andrés Romero"},
          "publisher": {"@id": SITE + "/#business"}},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": t["home"], "item": SITE + URL["home"][lang]},
             {"@type": "ListItem", "position": 2, "name": "Blog", "item": SITE + URL["blog"][lang]},
             {"@type": "ListItem", "position": 3, "name": a["crumb"], "item": url}]}]}
-    h = head(lang, "neck", a["seo"], a["desc"], ld)
+    h = head(lang, key, a["seo"], a["desc"], ld)
     toc = "".join(f'<a href="#a{i}">{x}</a>' for i, x in enumerate(a["toc"], 1))
     k, ah, ap, ab = a["aside"]
     body = f'''<div class="wrap">
@@ -541,9 +616,9 @@ def article(lang):
  <div class="ahero">
   <span class="tag">{a["tag"]}</span>
   <h1>{a["title"]}</h1>
-  <div class="byline"><img src="/img/andres-v.webp" alt="" width="44" height="44"><span><b>Andrés Romero</b>, {a["role"]}<br>{t["read"]} 5 min</span></div>
+  <div class="byline"><img src="/img/andres-v.webp" alt="" width="44" height="44"><span><b>Andrés Romero</b>, {a["role"]}<br>{t["read"]} {a["mins"]}</span></div>
  </div>
- <figure class="awide"><img src="/img/m-mur.webp" width="1000" height="667" alt="{'Évaluation posturale contre le mur' if lang == 'fr' else 'Posture assessment against the wall'}"></figure>
+ <figure class="awide"><img src="{a["img"]}" width="{a["w"]}" height="{a["h"]}" alt="{a["alt"]}"></figure>
  <div class="alayout">
   <nav class="toc" aria-label="{a["toc_h"]}"><b>{a["toc_h"]}</b>{toc}</nav>
   <article class="prose">
@@ -588,6 +663,7 @@ if __name__ == "__main__":
             write(URL[key][lang], service(lang, key, d))
     for lang in ("fr", "en"):
         write(URL["blog"][lang], blog_index(lang))
-        write(URL["neck"][lang], article(lang))
+        for k in ARTICLES:
+            write(URL[k][lang], article(lang, k))
     sitemap()
     print("ok")

@@ -103,7 +103,7 @@ SPRITE_EXTRA = '''<svg width="0" height="0" style="position:absolute" aria-hidde
 
 T = {
     "fr": dict(
-        title="Parcours postural à Montréal : évaluation, 2 massages et exercices | Functional Body Method",
+        title="Parcours postural à Montréal : 395 $ | Functional Body Method",
         desc="Le Parcours postural : évaluation posturale, deux massages sportifs et une séance d’exercices correctifs, 395 $ + taxes au lieu de 435 $. Montréal.",
         kicker="Parcours postural", h1a="Votre corps,", h1b="votre première collection.",
         lede="Quatre séances pour trouver la cause de votre douleur, la traiter et apprendre à la garder loin.",
@@ -142,7 +142,7 @@ T = {
              ("Puis-je l’offrir en cadeau ?", "Oui. Écrivez-moi sur WhatsApp et je prépare la carte-cadeau.")],
         bar_book="Réserver mon parcours", crumb="Parcours postural"),
     "en": dict(
-        title="Postural Program in Montreal: assessment, 2 massages and exercises | Functional Body Method",
+        title="Postural Program in Montreal: $395 | Functional Body Method",
         desc="The Postural Program: posture assessment, two sports massages and one corrective exercise session, $395 + tax instead of $435. Montreal.",
         kicker="Postural Program", h1a="Your body,", h1b="your first collection.",
         lede="Four sessions to find the cause of your pain, treat it and learn to keep it away.",
