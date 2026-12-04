@@ -119,13 +119,14 @@ a.promo::before{content:"";width:7px;height:7px;border-radius:50%;background:var
 .phead{display:flex;justify-content:space-between;align-items:end;gap:20px 48px;flex-wrap:wrap;margin-bottom:clamp(32px,4vw,52px)}
 .phead p{margin:0;max-width:40ch}
 .ptiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.ptile{display:grid;grid-template-columns:64px minmax(0,1fr);gap:22px;align-items:center;background:var(--wall);padding:26px 26px 26px 22px;border-radius:4px;text-decoration:none;color:var(--ink);transition:background .25s,color .25s}
-.ptile .fig{width:64px;height:106px;color:var(--ink);opacity:.9;transition:color .25s}
+.ptile{display:grid;grid-template-columns:44px minmax(0,1fr);gap:18px;align-items:center;background:var(--wall);padding:18px 22px 18px 18px;border-radius:4px;text-decoration:none;color:var(--ink);transition:background .25s,color .25s}
+.ptile .fig{width:44px;height:74px;color:var(--ink);opacity:.9;transition:color .25s}
 .ptile .halo{fill:var(--blue);opacity:.22;transform-box:fill-box;transform-origin:center}
 .ptile .dot{fill:var(--blue)}
 .ptile.perf .fig{color:var(--blue)}
 .pt{display:flex;flex-direction:column;gap:6px}
-.ph{font:600 21px/1.15 Saira,sans-serif;letter-spacing:-.01em}
+.ph{font:600 20px/1.15 Saira,sans-serif;letter-spacing:-.01em}
+.pnote{margin:18px 0 0;font-size:14px;color:var(--mute)}
 .pd{font-size:15px;color:var(--mute);line-height:1.45;transition:color .25s}
 .pg{font-size:13px;font-weight:600;color:var(--blue);margin-top:8px}
 .pg i{font-style:normal;display:inline-block;transition:transform .25s}
@@ -271,7 +272,7 @@ footer{background:var(--ink);color:var(--muteD);padding:44px 0;font-size:14px}
  .ma{grid-row:span 2}.mb,.me{grid-column:1/-1;grid-row:span 1}
 }
 @media(max-width:600px){
- .ptiles{grid-template-columns:minmax(0,1fr)}.ptile{grid-template-columns:44px minmax(0,1fr);padding:18px;gap:16px}.ptile .fig{width:44px;height:74px}
+ .ptiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.ptile{grid-template-columns:26px minmax(0,1fr);padding:14px 12px;gap:10px}.ptile .fig{width:26px;height:44px}.ph{font-size:15px}.forwho{display:none}
  body{font-size:16px}.nav{gap:12px}.nav .btn{display:none}.logo{font-size:16px}.logo img{width:32px}
  .cta .btn{flex:1 1 100%}
  .hero{min-height:0;display:block}
@@ -387,34 +388,35 @@ footer{background:var(--ink);color:var(--muteD);padding:44px 0;font-size:14px}
   <div class="wrap">
    <div class="phead">
     <h2><span lang="fr">Où avez-vous mal ?</span><span lang="en">Where does it hurt?</span></h2>
-    <p class="lede"><span lang="fr">Choisissez votre situation. On trouve la cause, puis on la traite.</span><span lang="en">Pick your situation. We find the cause, then treat it.</span></p>
+    <p class="lede"><span lang="fr">Touchez la zone. On trouve la cause, puis on la traite.</span><span lang="en">Tap the area. We find the cause, then treat it.</span></p>
    </div>
    <div class="ptiles">
     <a class="ptile" href="/en/sports-massage/">
      <svg class="fig" viewBox="0 0 60 100" aria-hidden="true"><use href="#body"/><circle class="halo" cx="30" cy="21" r="8"/><circle class="dot" cx="30" cy="21" r="3.2"/></svg>
-     <span class="pt"><span class="ph"><span lang="fr">Nuque et épaules</span><span lang="en">Neck and shoulders</span></span><span class="pd"><span lang="fr">Tensions des longues heures assises et du stress.</span><span lang="en">Tension from long hours seated and stress.</span></span><span class="pg"><span lang="fr">Rétablissement clinique, dès 120 $</span><span lang="en">Clinical recovery, from $120</span> <i aria-hidden="true">→</i></span></span>
+     <span class="pt"><span class="ph"><span lang="fr">Nuque et épaules</span><span lang="en">Neck and shoulders</span></span></span>
     </a>
     <a class="ptile" href="/en/sports-massage/">
      <svg class="fig" viewBox="0 0 60 100" aria-hidden="true"><use href="#body"/><circle class="halo" cx="30" cy="42" r="8"/><circle class="dot" cx="30" cy="42" r="3.2"/></svg>
-     <span class="pt"><span class="ph"><span lang="fr">Dos et lombaires</span><span lang="en">Back and lower back</span></span><span class="pd"><span lang="fr">Raideur au lever, douleur après l’effort.</span><span lang="en">Morning stiffness, pain after effort.</span></span><span class="pg"><span lang="fr">Rétablissement clinique, dès 120 $</span><span lang="en">Clinical recovery, from $120</span> <i aria-hidden="true">→</i></span></span>
+     <span class="pt"><span class="ph"><span lang="fr">Dos et lombaires</span><span lang="en">Back and lower back</span></span></span>
     </a>
     <a class="ptile" href="/en/sports-massage/">
      <svg class="fig" viewBox="0 0 60 100" aria-hidden="true"><use href="#body"/><circle class="halo" cx="12" cy="44" r="8"/><circle class="dot" cx="12" cy="44" r="3.2"/></svg>
-     <span class="pt"><span class="ph"><span lang="fr">Coude et poignet</span><span lang="en">Elbow and wrist</span></span><span class="pd"><span lang="fr">Clavier, tennis, charges répétitives.</span><span lang="en">Keyboard, tennis, repetitive load.</span></span><span class="pg"><span lang="fr">Rétablissement clinique, dès 120 $</span><span lang="en">Clinical recovery, from $120</span> <i aria-hidden="true">→</i></span></span>
+     <span class="pt"><span class="ph"><span lang="fr">Coude et poignet</span><span lang="en">Elbow and wrist</span></span></span>
     </a>
     <a class="ptile" href="/en/sports-massage/">
      <svg class="fig" viewBox="0 0 60 100" aria-hidden="true"><use href="#body"/><circle class="halo" cx="24" cy="58" r="8"/><circle class="dot" cx="24" cy="58" r="3.2"/><circle class="halo" cx="37" cy="77" r="8"/><circle class="dot" cx="37" cy="77" r="3.2"/></svg>
-     <span class="pt"><span class="ph"><span lang="fr">Hanches et genoux</span><span lang="en">Hips and knees</span></span><span class="pd"><span lang="fr">Mobilité limitée, douleur au squat ou à la course.</span><span lang="en">Limited mobility, pain when squatting or running.</span></span><span class="pg"><span lang="fr">Rétablissement clinique, dès 120 $</span><span lang="en">Clinical recovery, from $120</span> <i aria-hidden="true">→</i></span></span>
+     <span class="pt"><span class="ph"><span lang="fr">Hanches et genoux</span><span lang="en">Hips and knees</span></span></span>
     </a>
     <a class="ptile" href="/en/sports-massage/">
      <svg class="fig" viewBox="0 0 60 100" aria-hidden="true"><use href="#body"/><circle class="halo" cx="23" cy="84" r="8"/><circle class="dot" cx="23" cy="84" r="3.2"/><circle class="halo" cx="37" cy="84" r="8"/><circle class="dot" cx="37" cy="84" r="3.2"/></svg>
-     <span class="pt"><span class="ph"><span lang="fr">Récupération sportive</span><span lang="en">Sports recovery</span></span><span class="pd"><span lang="fr">Jambes lourdes, gros volume, prévention des blessures.</span><span lang="en">Heavy legs, high volume, injury prevention.</span></span><span class="pg"><span lang="fr">Rétablissement clinique, dès 120 $</span><span lang="en">Clinical recovery, from $120</span> <i aria-hidden="true">→</i></span></span>
+     <span class="pt"><span class="ph"><span lang="fr">Récupération sportive</span><span lang="en">Sports recovery</span></span></span>
     </a>
     <a class="ptile perf" href="/en/personal-training/">
      <svg class="fig" viewBox="0 0 60 100" aria-hidden="true"><use href="#body"/></svg>
-     <span class="pt"><span class="ph"><span lang="fr">Force et performance</span><span lang="en">Strength and performance</span></span><span class="pd"><span lang="fr">Plus de force, de mobilité et de contrôle.</span><span lang="en">More strength, mobility and control.</span></span><span class="pg"><span lang="fr">Performance d’élite, dès 75 $</span><span lang="en">Elite performance, from $75</span> <i aria-hidden="true">→</i></span></span>
+     <span class="pt"><span class="ph"><span lang="fr">Force et performance</span><span lang="en">Strength and performance</span></span></span>
     </a>
    </div>
+   <p class="pnote"><span lang="fr">Traitement dès 120 $, entraînement dès 75&nbsp;$, +&nbsp;taxes.</span><span lang="en">Treatment from $120, training from $75, +&nbsp;tax.</span></p>
    <div class="forwho"><span class="fl"><span lang="fr">Conçu pour</span><span lang="en">Built for</span></span><span class="pill"><span lang="fr">Salles de marché</span><span lang="en">Trading floors</span></span><span class="pill"><span lang="fr">Développeurs</span><span lang="en">Developers</span></span><span class="pill"><span lang="fr">Athlètes d’endurance</span><span lang="en">Endurance athletes</span></span><span class="pill"><span lang="fr">Professionnels pressés</span><span lang="en">Busy professionals</span></span></div>
   </div>
  </section>
