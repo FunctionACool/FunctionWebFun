@@ -200,3 +200,12 @@ a.promo::before{content:"";width:7px;height:7px;border-radius:50%;background:var
  .shero .facts{order:5;margin:18px 0 0}
 }
 @media(max-width:600px){.crumbs{display:none}.shero .cta .ghost{display:none}.facts{gap:8px}.facts span{padding:6px 12px;font-size:13px}}
+/* carrousel de photos */
+.ctrack{display:flex;gap:clamp(8px,1vw,14px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.ctrack::-webkit-scrollbar{display:none}
+.ctrack img{flex:none;height:clamp(280px,30vw,420px);width:auto;object-fit:cover;border-radius:3px;scroll-snap-align:start}
+.cnav{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.cbtn{width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--line);background:#fff;border-radius:50%;cursor:pointer;color:var(--ink);transition:background .2s,color .2s}
+.cbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cbtn:hover:not(:disabled){background:var(--ink);color:#fff}.cbtn:disabled{opacity:.35;cursor:default}
+@media(max-width:600px){.ctrack img{height:auto;width:80vw;aspect-ratio:4/5}.cnav{justify-content:center}}

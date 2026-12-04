@@ -511,12 +511,6 @@ footer{background:var(--ink);color:var(--muteD);padding:44px 0;font-size:14px}
     <div class="ctrack" tabindex="0" aria-label="Studio photos"><img src="../img/m-table.webp" width="1600" height="1067" loading="lazy" alt="Andrés sourit pendant un traitement du cou"><img src="../img/s-portrait.webp" width="933" height="1400" loading="lazy" alt="Andrés concentré pendant un traitement"><img src="../img/m-mur.webp" width="1000" height="667" loading="lazy" alt="Évaluation posturale contre le mur"><img src="../img/s-mollet.webp" width="1400" height="933" loading="lazy" alt="Massage sportif du mollet"><img src="../img/m-agilite.webp" width="1200" height="800" loading="lazy" alt="Travail d’agilité à l’échelle avec un client"><img src="../img/s-epaule-v.webp" width="933" height="1400" loading="lazy" alt="Étirement de l’épaule en décubitus latéral"><img src="../img/m-ischios.webp" width="1000" height="666" loading="lazy" alt="Étirement assisté des ischio-jambiers"><img src="../img/s-epaule.webp" width="1400" height="933" loading="lazy" alt="Mobilisation de l’épaule au studio"><img src="../img/m-portrait.webp" width="900" height="1350" loading="lazy" alt="Relâchement cervical sur la table de traitement"><img src="../img/s-genou.webp" width="1400" height="933" loading="lazy" alt="Évaluation du genou"><img src="../img/m-hanche.webp" width="1100" height="733" loading="lazy" alt="Mobilisation de la hanche"></div>
     <div class="cnav"><button type="button" class="cbtn" data-dir="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="cbtn" data-dir="1" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
    </div>
-   <script>
-   (function(){var c=document.currentScript.previousElementSibling,t=c.querySelector('.ctrack'),b=c.querySelectorAll('.cbtn');
-   function u(){b[0].disabled=t.scrollLeft<4;b[1].disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-4}
-   b.forEach(function(x){x.addEventListener('click',function(){t.scrollBy({left:x.dataset.dir*t.clientWidth*0.8,behavior:'smooth'})})});
-   t.addEventListener('scroll',u,{passive:true});window.addEventListener('resize',u);u();})();
-   </script>
   </div>
  </section>
 
@@ -618,6 +612,6 @@ footer{background:var(--ink);color:var(--muteD);padding:44px 0;font-size:14px}
  </div>
 </footer>
 
-<script src="/assets/site.js?v=20261203b" defer></script>
+<script src="/assets/site.js?v=20261203c" defer></script>
 </body>
 </html>

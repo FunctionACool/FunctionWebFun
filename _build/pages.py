@@ -15,7 +15,7 @@ BKP = ("https://andresromeromtl.setmore.com/functional?step=time-slot&amp;produc
        "&amp;type=service&amp;staff=5fbf9d15-8b77-48ee-878e-b87bf0342685&amp;staffSelected=false")
 WA = "https://wa.me/15142337525"
 TODAY = "2026-12-03"
-ASSET_V = "20261203b"  # changer à chaque modification de site.css / site.js (vide le cache des téléphones)
+ASSET_V = "20261203c"  # changer à chaque modification de site.css / site.js (vide le cache des téléphones)
 
 # url de chaque page, par langue
 URL = {
@@ -215,8 +215,13 @@ def cards(lang):
 # ---------------------------------------------------------------- services
 # photos de séance (variété), par service
 PHOTOS = {
-    "massage": [("/img/s-epaule-v.webp", 933, 1400, "Mobilisation de l’épaule en décubitus latéral", "Side-lying shoulder mobilisation"),
+    "massage": [("/img/sm-ischios.webp", 1400, 933, "Étirement assisté des ischio-jambiers", "Assisted hamstring stretch"),
+                ("/img/sm-hanche-sourire.webp", 1400, 933, "Mobilisation de la hanche en décubitus latéral", "Side-lying hip mobilisation"),
                 ("/img/s-mollet.webp", 1400, 933, "Massage sportif du mollet", "Sports massage of the calf"),
+                ("/img/sm-hanche.webp", 1400, 933, "Travail profond de la hanche", "Deep hip work"),
+                ("/img/sm-etirement.webp", 1400, 933, "Étirement de la jambe sur la table", "Leg stretch on the table"),
+                ("/img/s-epaule-v.webp", 933, 1400, "Mobilisation de l’épaule en décubitus latéral", "Side-lying shoulder mobilisation"),
+                ("/img/sm-dos.webp", 1400, 933, "Massage du dos au studio X-Fit", "Back massage at the X-Fit studio"),
                 ("/img/s-fente.webp", 1400, 933, "Travail profond des ischio-jambiers", "Deep work on the hamstrings")],
     "posture": [("/img/s-genou-flex.webp", 1400, 933, "Évaluation de la flexion du genou", "Knee flexion assessment"),
                 ("/img/s-visage.webp", 933, 1400, "Andrés pendant un traitement", "Andrés during a treatment"),
@@ -232,9 +237,15 @@ def strip(lang, key):
     ph = PHOTOS.get(key)
     if not ph:
         return ""
-    imgs = "".join(f'<img src="{src}" width="{w}" height="{h}" loading="lazy" alt="{fr if lang == "fr" else en}" style="flex:{w / h:.3f} 1 0%">'
+    imgs = "".join(f'<img src="{src}" width="{w}" height="{h}" loading="lazy" alt="{fr if lang == "fr" else en}">'
                    for src, w, h, fr, en in ph)
-    return f'\n<section class="band" style="padding-top:0"><div class="wrap"><div class="strip">{imgs}</div></div></section>'
+    prev, nxt = ("Photo précédente", "Photo suivante") if lang == "fr" else ("Previous photo", "Next photo")
+    arrow = lambda d: f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{d}"/></svg>'
+    return (f'\n<section class="band" style="padding-top:0"><div class="wrap"><div class="carousel">'
+            f'<div class="ctrack" tabindex="0">{imgs}</div>'
+            f'<div class="cnav"><button type="button" class="cbtn" data-dir="-1" aria-label="{prev}">{arrow("M15 5l-7 7 7 7")}</button>'
+            f'<button type="button" class="cbtn" data-dir="1" aria-label="{nxt}">{arrow("M9 5l7 7-7 7")}</button></div>'
+            f'</div></div></section>')
 
 
 def service(lang, key, d):

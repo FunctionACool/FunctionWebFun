@@ -34,3 +34,12 @@
     if (note && t.dataset.note) note.textContent = t.dataset.note;
   }));
 }
+
+// carrousels de photos
+document.querySelectorAll('.carousel').forEach(c => {
+  const t = c.querySelector('.ctrack'), b = c.querySelectorAll('.cbtn');
+  if (!t || b.length < 2) return;
+  const u = () => { b[0].disabled = t.scrollLeft < 4; b[1].disabled = t.scrollLeft + t.clientWidth >= t.scrollWidth - 4; };
+  b.forEach(x => x.addEventListener('click', () => t.scrollBy({ left: x.dataset.dir * t.clientWidth * 0.8, behavior: 'smooth' })));
+  t.addEventListener('scroll', u, { passive: true }); window.addEventListener('resize', u); u();
+});
