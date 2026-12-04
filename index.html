@@ -126,6 +126,10 @@ a.promo::before{content:"";width:7px;height:7px;border-radius:50%;background:var
 .ptile.perf .fig{color:var(--blue)}
 .pt{display:flex;flex-direction:column;gap:6px}
 .ph{font:600 20px/1.15 Saira,sans-serif;letter-spacing:-.01em}
+.ptitle{font-size:clamp(42px,8vw,112px);line-height:.92;letter-spacing:-.035em;font-weight:600;position:relative}
+.nw{white-space:nowrap}
+.ppoint{display:inline-block;width:.16em;height:.16em;margin-left:.12em;border-radius:50%;background:var(--blue);vertical-align:.36em;position:relative}
+.ppoint::after{content:"";position:absolute;inset:-.14em;border-radius:50%;background:var(--blue);opacity:.25;animation:pulse 1.8s ease-out infinite}
 .pnote{margin:18px 0 0;font-size:14px;color:var(--mute)}
 .pd{font-size:15px;color:var(--mute);line-height:1.45;transition:color .25s}
 .pg{font-size:13px;font-weight:600;color:var(--blue);margin-top:8px}
@@ -285,7 +289,7 @@ footer{background:var(--ink);color:var(--muteD);padding:44px 0;font-size:14px}
  .hero h1,.hero .lede,.hero .cta{padding-left:0}
  .prac{grid-template-columns:minmax(0,1fr)}
 }
-@media(prefers-reduced-motion:reduce){.plumb,.hero>img,.ptile:hover .halo{animation:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.plumb,.hero>img,.ptile:hover .halo,.ppoint::after{animation:none}html{scroll-behavior:auto}}
 
 .social .shead p{max-width:44ch;color:var(--mute)}
 .ihandle{display:inline-flex;align-items:center;gap:10px;font:500 15px Figtree,sans-serif;color:var(--blue);text-decoration:none;margin-bottom:18px}
@@ -387,7 +391,7 @@ footer{background:var(--ink);color:var(--muteD);padding:44px 0;font-size:14px}
  <section class="band pain" id="douleurs">
   <div class="wrap">
    <div class="phead">
-    <h2><span lang="fr">Où avez-vous mal ?</span><span lang="en">Where does it hurt?</span></h2>
+    <h2 class="ptitle"><span lang="fr">Où <span class="nw">avez-vous</span><br>mal&nbsp;?</span><span lang="en">Where does<br>it hurt?</span><span class="ppoint" aria-hidden="true"></span></h2>
     <p class="lede"><span lang="fr">Touchez la zone. On trouve la cause, puis on la traite.</span><span lang="en">Tap the area. We find the cause, then treat it.</span></p>
    </div>
    <div class="ptiles">
