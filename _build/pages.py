@@ -15,6 +15,7 @@ BKP = ("https://andresromeromtl.setmore.com/functional?step=time-slot&amp;produc
        "&amp;type=service&amp;staff=5fbf9d15-8b77-48ee-878e-b87bf0342685&amp;staffSelected=false")
 WA = "https://wa.me/15142337525"
 TODAY = "2026-12-03"
+ASSET_V = "20261203b"  # changer à chaque modification de site.css / site.js (vide le cache des téléphones)
 
 # url de chaque page, par langue
 URL = {
@@ -116,7 +117,7 @@ def head(lang, key, title, desc, extra_ld):
 <link rel="icon" type="image/png" href="/logo-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css">
+<link rel="stylesheet" href="/assets/site.css?v={ASSET_V}">
 <script type="application/ld+json">{ld}</script>
 </head>
 <body>
@@ -184,7 +185,7 @@ def footer(lang):
   <div><b>{t["contact"]}</b><a href="tel:+15142337525">(514) 233-7525</a><a href="{WA}">WhatsApp</a><a href="https://www.instagram.com/functionalbodymethod">Instagram</a></div>
  </div>
 </footer>
-<script src="/assets/site.js" defer></script>
+<script src="/assets/site.js?v={ASSET_V}" defer></script>
 </body>
 </html>
 '''
