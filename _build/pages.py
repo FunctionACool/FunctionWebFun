@@ -262,7 +262,7 @@ def service(lang, key, d):
    <div class="kicker">{d["kicker"]}</div>
    <h1>{d["h1"]}</h1>
    <p class="lede">{d["lede"]}</p>
-   <div class="facts">{facts}<a href="#lieu" style="text-decoration:none"><span style="display:inline-block;background:var(--wall);border-radius:999px;padding:8px 14px">{t["studio"]} / {t["domicile"].lower()} →</span></a></div>
+   <div class="facts">{facts}</div>
    <div class="cta"><a class="btn main" href="{d["book"]}">{d["cta"]}</a><a class="btn ghost" href="#faq-s">{t["faq"]}</a></div>
   </div>
   <figure><img src="{d["img"]}" width="1000" height="1000" alt="{esc(d["alt"])}" fetchpriority="high"><figcaption class="badge"><b>{dollars(ps)}</b>{d["badge"]}</figcaption></figure>
@@ -336,9 +336,9 @@ SERVICES = {
     "massage": {
         "fr": dict(name="Massothérapie sportive", title="Massothérapie sportive à Montréal | Functional Body Method",
                    desc="Massothérapie sportive à Montréal avec Andrés Romero : douleur, tensions et récupération. Dès 120 $ en studio, 150 $ à domicile. Reçus RMPQ.",
-                   kicker="Massothérapie sportive à Montréal", h1="Moins de douleur. Plus d’amplitude. Une solution qui dure.",
-                   lede="Une massothérapie qui commence par chercher la cause : on observe votre posture et votre mouvement, puis on traite les tissus en profondeur.",
-                   facts=["Dès 120 $ en studio", "150 $ à domicile", "Reçus RMPQ", "5,0 ★ sur Google"],
+                   kicker="Massothérapie sportive à Montréal", h1="Moins de douleur. Plus d’amplitude.",
+                   lede="On trouve la cause, puis on la traite en profondeur.",
+                   facts=["Reçus RMPQ", "Studio ou domicile", "5,0 ★ Google"],
                    cta="Réserver une séance", book=BK, img="/img/clinique-v.webp", badge="dès, + taxes",
                    alt="Andrés Romero, massothérapeute sportif, avec un client sur la table",
                    tiles_p="Les situations que je traite le plus souvent.",
@@ -357,9 +357,9 @@ SERVICES = {
                         ("Combien de séances faut-il ?", "Ça dépend de la situation. On fait le point à la fin de la première séance et je vous propose un plan.")]),
         "en": dict(name="Sports massage", title="Sports Massage in Montreal | Functional Body Method",
                    desc="Sports massage in Montreal with Andrés Romero: pain, tension and recovery. From $120 in studio, $150 at home. RMPQ insurance receipts.",
-                   kicker="Sports massage in Montreal", h1="Less pain. More range. A fix that lasts.",
-                   lede="Massage therapy that starts by looking for the cause: we look at your posture and movement, then treat the tissue in depth.",
-                   facts=["From $120 in studio", "$150 at home", "RMPQ receipts", "5.0 ★ on Google"],
+                   kicker="Sports massage in Montreal", h1="Less pain. More range.",
+                   lede="We find the cause, then treat it in depth.",
+                   facts=["RMPQ receipts", "Studio or home", "5.0 ★ Google"],
                    cta="Book a session", book=BK, img="/img/clinique-v.webp", badge="from, + tax",
                    alt="Andrés Romero, sports massage therapist, with a client on the table",
                    tiles_p="The situations I treat most often.",
@@ -380,9 +380,9 @@ SERVICES = {
     "posture": {
         "fr": dict(name="Posturologie", title="Posturologie et évaluation posturale à Montréal | Functional Body Method",
                    desc="Posturologie à Montréal : évaluation de la posture et du mouvement pour trouver la cause de la douleur. 120 $ en studio ou à domicile.",
-                   kicker="Posturologie à Montréal", h1="Comprendre votre posture pour régler la douleur à la source.",
-                   lede="On observe comment votre corps se tient et bouge pour trouver ce qui compense, puis on corrige avec la thérapie manuelle et des exercices ciblés.",
-                   facts=["120 $ en studio ou à domicile", "Évaluation complète", "5,0 ★ sur Google"],
+                   kicker="Posturologie à Montréal", h1="Réglez la douleur à la source.",
+                   lede="On lit votre posture, on trouve ce qui compense, on corrige.",
+                   facts=["Évaluation complète", "Exercices ciblés", "5,0 ★ Google"],
                    cta="Réserver une évaluation", book=BK, img="/img/evaluer.webp", badge="studio ou domicile, + taxes",
                    alt="Évaluation posturale contre le mur avec Andrés Romero",
                    tiles_p="Quand la douleur revient toujours au même endroit.",
@@ -401,9 +401,9 @@ SERVICES = {
                         ("Combien coûte une évaluation à domicile ?", "Le même prix qu’en studio : 120 $ + taxes.")]),
         "en": dict(name="Posturology", title="Posturology and Posture Assessment in Montreal | Functional Body Method",
                    desc="Posturology in Montreal: posture and movement assessment to find the cause of pain. $120 in studio or at home.",
-                   kicker="Posturology in Montreal", h1="Understand your posture to fix pain at the source.",
-                   lede="We look at how your body stands and moves to find what is compensating, then correct it with manual therapy and targeted exercises.",
-                   facts=["$120 in studio or at home", "Full assessment", "5.0 ★ on Google"],
+                   kicker="Posturology in Montreal", h1="Fix pain at the source.",
+                   lede="We read your posture, find what compensates, and correct it.",
+                   facts=["Full assessment", "Targeted exercises", "5.0 ★ Google"],
                    cta="Book an assessment", book=BK, img="/img/evaluer.webp", badge="studio or home, + tax",
                    alt="Posture assessment against the wall with Andrés Romero",
                    tiles_p="When pain keeps coming back to the same place.",
@@ -424,9 +424,9 @@ SERVICES = {
     "training": {
         "fr": dict(name="Entraînement personnel", title="Entraînement personnel à Montréal | Functional Body Method",
                    desc="Entraînement personnel à Montréal : callisthénie, haltérophilie et force fonctionnelle. 75 $ en studio, 85 $ à domicile.",
-                   kicker="Entraînement personnel à Montréal", h1="Plus fort, plus mobile, sans vous blesser.",
-                   lede="Un entraînement sur mesure qui tient compte de votre corps : callisthénie, haltérophilie olympique et force fonctionnelle.",
-                   facts=["Dès 75 $ en studio", "85 $ à domicile", "Tous niveaux", "5,0 ★ sur Google"],
+                   kicker="Entraînement personnel à Montréal", h1="Plus fort, sans vous blesser.",
+                   lede="Un programme sur mesure : callisthénie, haltérophilie et force fonctionnelle.",
+                   facts=["Tous niveaux", "Studio ou domicile", "5,0 ★ Google"],
                    cta="Réserver un entraînement", book=BKP, img="/img/performance.webp", badge="dès, + taxes",
                    alt="Andrés corrige la position d’un soulevé de terre",
                    tiles_h="Pour quels objectifs ?", tiles_p="Du premier push-up à la préparation d’une compétition.",
@@ -445,9 +445,9 @@ SERVICES = {
                         ("Combien coûte une séance à domicile ?", "85 $ + taxes, contre 75 $ + taxes en studio.")]),
         "en": dict(name="Personal training", title="Personal Training in Montreal | Functional Body Method",
                    desc="Personal training in Montreal: calisthenics, Olympic weightlifting and functional strength. $75 in studio, $85 at home.",
-                   kicker="Personal training in Montreal", h1="Stronger, more mobile, without injury.",
-                   lede="Custom training that respects your body: calisthenics, Olympic weightlifting and functional strength.",
-                   facts=["From $75 in studio", "$85 at home", "All levels", "5.0 ★ on Google"],
+                   kicker="Personal training in Montreal", h1="Stronger, without injury.",
+                   lede="A custom plan: calisthenics, weightlifting and functional strength.",
+                   facts=["All levels", "Studio or home", "5.0 ★ Google"],
                    cta="Book a training", book=BKP, img="/img/performance.webp", badge="from, + tax",
                    alt="Andrés correcting a deadlift position",
                    tiles_h="Which goals?", tiles_p="From your first push-up to competition prep.",
