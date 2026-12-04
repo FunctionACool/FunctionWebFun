@@ -212,6 +212,26 @@ def cards(lang):
 
 
 # ---------------------------------------------------------------- services
+# photos de séance (variété), par service
+PHOTOS = {
+    "massage": [("/img/s-epaule-v.webp", 933, 1400, "Mobilisation de l’épaule en décubitus latéral", "Side-lying shoulder mobilisation"),
+                ("/img/s-mollet.webp", 1400, 933, "Massage sportif du mollet", "Sports massage of the calf"),
+                ("/img/s-fente.webp", 1400, 933, "Travail profond des ischio-jambiers", "Deep work on the hamstrings")],
+    "posture": [("/img/s-genou-flex.webp", 1400, 933, "Évaluation de la flexion du genou", "Knee flexion assessment"),
+                ("/img/s-visage.webp", 933, 1400, "Andrés pendant un traitement", "Andrés during a treatment"),
+                ("/img/s-traction.webp", 1400, 933, "Traction de l’épaule sur la table", "Shoulder traction on the table")],
+}
+
+
+def strip(lang, key):
+    ph = PHOTOS.get(key)
+    if not ph:
+        return ""
+    imgs = "".join(f'<img src="{src}" width="{w}" height="{h}" loading="lazy" alt="{fr if lang == "fr" else en}" style="flex:{w / h:.3f} 1 0%">'
+                   for src, w, h, fr, en in ph)
+    return f'\n<section class="band" style="padding-top:0"><div class="wrap"><div class="strip">{imgs}</div></div></section>'
+
+
 def service(lang, key, d):
     t = T[lang]
     crumbs_ld = {"@type": "BreadcrumbList", "itemListElement": [
@@ -259,7 +279,7 @@ def service(lang, key, d):
   <div class="head"><h2>{t["session_h"]}</h2></div>
   <ol class="sess">{steps}</ol>
  </div>
-</section>
+</section>{strip(lang, key)}
 <section class="band" style="padding-top:0" id="lieu">
  <div class="wrap">
   <div class="head"><h2>{t["where_h"]}</h2><p class="lede">{t["where_p"]}</p></div>

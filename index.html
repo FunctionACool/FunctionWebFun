@@ -306,6 +306,9 @@ footer{background:var(--ink);color:var(--muteD);padding:44px 0;font-size:14px}
 .sfoot .btn{display:inline-flex;align-items:center;gap:10px}.sfoot .btn svg{width:18px;height:18px}
 @media(max-width:900px){.igrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){.ipost img,.ipost .ov,.ipost::after{transition:none}}
+.strip{display:flex;gap:clamp(8px,1vw,14px)}.hstrip{margin-top:clamp(8px,1vw,14px)}
+.strip img{min-width:0;width:100%;height:auto;object-fit:cover;border-radius:2px;display:block}
+@media(max-width:700px){.strip{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.strip::-webkit-scrollbar{display:none}.strip img{flex:none!important;height:220px;width:auto;scroll-snap-align:start}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -504,6 +507,7 @@ footer{background:var(--ink);color:var(--muteD);padding:44px 0;font-size:14px}
     <img class="me" src="img/m-agilite.webp" width="1200" height="800" loading="lazy" alt="Travail d’agilité à l’échelle avec un client">
     <img class="mf" src="img/m-hanche.webp" width="1100" height="733" loading="lazy" alt="Mobilisation de la hanche">
    </div>
+   <div class="strip hstrip"><img src="img/s-mollet.webp" width="1400" height="933" loading="lazy" alt="Massage sportif du mollet" style="flex:1.501 1 0%"><img src="img/s-portrait.webp" width="933" height="1400" loading="lazy" alt="Andrés concentré pendant un traitement" style="flex:0.666 1 0%"><img src="img/s-epaule.webp" width="1400" height="933" loading="lazy" alt="Mobilisation de l’épaule au studio" style="flex:1.501 1 0%"><img src="img/s-epaule-v.webp" width="933" height="1400" loading="lazy" alt="Étirement de l’épaule en décubitus latéral" style="flex:0.666 1 0%"><img src="img/s-genou.webp" width="1400" height="933" loading="lazy" alt="Évaluation du genou" style="flex:1.501 1 0%"></div>
   </div>
  </section>
 
