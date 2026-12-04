@@ -221,6 +221,10 @@ PHOTOS = {
     "posture": [("/img/s-genou-flex.webp", 1400, 933, "Évaluation de la flexion du genou", "Knee flexion assessment"),
                 ("/img/s-visage.webp", 933, 1400, "Andrés pendant un traitement", "Andrés during a treatment"),
                 ("/img/s-traction.webp", 1400, 933, "Traction de l’épaule sur la table", "Shoulder traction on the table")],
+    "training": [("/img/t-traineau.webp", 1400, 933, "Poussée de traîneau avec correction de posture", "Sled push with posture coaching"),
+                 ("/img/t-banc.webp", 1400, 933, "Développé aux haltères sur banc incliné", "Incline dumbbell press"),
+                 ("/img/t-poulie.webp", 1400, 933, "Exercice à la poulie dans la bonne humeur", "Cable exercise, all smiles"),
+                 ("/img/t-demo.webp", 1400, 933, "Andrés démontre un mouvement à la poulie", "Andrés demonstrates a cable movement")],
 }
 
 
