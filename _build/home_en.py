@@ -14,5 +14,6 @@ for a,b in R:
     assert a in s,a[:60]; s=s.replace(a,b)
 for a,b in [('href="/massotherapie-sportive/"','href="/en/sports-massage/"'),('href="/posturologie/"','href="/en/posturology/"'),('href="/entrainement-personnel/"','href="/en/personal-training/"'),('href="/blog/"','href="/en/blog/"'),('href="/parcours-postural/"','href="/en/postural-program/"')]:
     s=s.replace(a,b)
+s=s.replace('aria-label="Photo précédente"','aria-label="Previous photo"').replace('aria-label="Photo suivante"','aria-label="Next photo"').replace('aria-label="Photos du studio"','aria-label="Studio photos"')
 s=s.replace('src="img/','src="../img/').replace('href="img/','href="../img/').replace('"logo-mark','"../logo-mark')
 os.makedirs('en',exist_ok=True); open('en/index.html','w').write(s); print('en ok')

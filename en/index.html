@@ -309,6 +309,14 @@ footer{background:var(--ink);color:var(--muteD);padding:44px 0;font-size:14px}
 .strip{display:flex;gap:clamp(8px,1vw,14px)}.hstrip{margin-top:clamp(8px,1vw,14px)}
 .strip img{min-width:0;width:100%;height:auto;object-fit:cover;border-radius:2px;display:block}
 @media(max-width:700px){.strip{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}.strip::-webkit-scrollbar{display:none}.strip img{flex:none!important;height:220px;width:auto;scroll-snap-align:start}}
+.ctrack{display:flex;gap:clamp(8px,1vw,14px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.ctrack::-webkit-scrollbar{display:none}
+.ctrack img{flex:none;height:clamp(300px,34vw,460px);width:auto;object-fit:cover;border-radius:3px;scroll-snap-align:start}
+.cnav{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
+.cbtn{width:46px;height:46px;display:grid;place-items:center;border:1px solid var(--line);background:#fff;border-radius:50%;cursor:pointer;color:var(--ink);transition:background .2s,color .2s}
+.cbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cbtn:hover:not(:disabled){background:var(--ink);color:#fff}.cbtn:disabled{opacity:.35;cursor:default}
+@media(max-width:600px){.ctrack img{height:auto;width:80vw;aspect-ratio:4/5}.cnav{justify-content:center}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -499,15 +507,16 @@ footer{background:var(--ink);color:var(--muteD);padding:44px 0;font-size:14px}
     <h2><span lang="fr">Au studio</span><span lang="en">In the studio</span></h2>
     <p>X-Fit Saint-Laurent</p>
    </div>
-   <div class="mosaic">
-    <img class="ma" src="../img/m-portrait.webp" width="900" height="1350" loading="lazy" alt="Relâchement cervical sur la table de traitement">
-    <img class="mb" src="../img/m-table.webp" width="1600" height="1067" loading="lazy" alt="Andrés sourit pendant un traitement du cou">
-    <img class="mc" src="../img/m-mur.webp" width="1000" height="667" loading="lazy" alt="Évaluation posturale contre le mur">
-    <img class="md" src="../img/m-ischios.webp" width="1000" height="666" loading="lazy" alt="Étirement assisté des ischio-jambiers">
-    <img class="me" src="../img/m-agilite.webp" width="1200" height="800" loading="lazy" alt="Travail d’agilité à l’échelle avec un client">
-    <img class="mf" src="../img/m-hanche.webp" width="1100" height="733" loading="lazy" alt="Mobilisation de la hanche">
+   <div class="carousel">
+    <div class="ctrack" tabindex="0" aria-label="Studio photos"><img src="../img/m-table.webp" width="1600" height="1067" loading="lazy" alt="Andrés sourit pendant un traitement du cou"><img src="../img/s-portrait.webp" width="933" height="1400" loading="lazy" alt="Andrés concentré pendant un traitement"><img src="../img/m-mur.webp" width="1000" height="667" loading="lazy" alt="Évaluation posturale contre le mur"><img src="../img/s-mollet.webp" width="1400" height="933" loading="lazy" alt="Massage sportif du mollet"><img src="../img/m-agilite.webp" width="1200" height="800" loading="lazy" alt="Travail d’agilité à l’échelle avec un client"><img src="../img/s-epaule-v.webp" width="933" height="1400" loading="lazy" alt="Étirement de l’épaule en décubitus latéral"><img src="../img/m-ischios.webp" width="1000" height="666" loading="lazy" alt="Étirement assisté des ischio-jambiers"><img src="../img/s-epaule.webp" width="1400" height="933" loading="lazy" alt="Mobilisation de l’épaule au studio"><img src="../img/m-portrait.webp" width="900" height="1350" loading="lazy" alt="Relâchement cervical sur la table de traitement"><img src="../img/s-genou.webp" width="1400" height="933" loading="lazy" alt="Évaluation du genou"><img src="../img/m-hanche.webp" width="1100" height="733" loading="lazy" alt="Mobilisation de la hanche"></div>
+    <div class="cnav"><button type="button" class="cbtn" data-dir="-1" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="cbtn" data-dir="1" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
    </div>
-   <div class="strip hstrip"><img src="../img/s-mollet.webp" width="1400" height="933" loading="lazy" alt="Massage sportif du mollet" style="flex:1.501 1 0%"><img src="../img/s-portrait.webp" width="933" height="1400" loading="lazy" alt="Andrés concentré pendant un traitement" style="flex:0.666 1 0%"><img src="../img/s-epaule.webp" width="1400" height="933" loading="lazy" alt="Mobilisation de l’épaule au studio" style="flex:1.501 1 0%"><img src="../img/s-epaule-v.webp" width="933" height="1400" loading="lazy" alt="Étirement de l’épaule en décubitus latéral" style="flex:0.666 1 0%"><img src="../img/s-genou.webp" width="1400" height="933" loading="lazy" alt="Évaluation du genou" style="flex:1.501 1 0%"></div>
+   <script>
+   (function(){var c=document.currentScript.previousElementSibling,t=c.querySelector('.ctrack'),b=c.querySelectorAll('.cbtn');
+   function u(){b[0].disabled=t.scrollLeft<4;b[1].disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-4}
+   b.forEach(function(x){x.addEventListener('click',function(){t.scrollBy({left:x.dataset.dir*t.clientWidth*0.8,behavior:'smooth'})})});
+   t.addEventListener('scroll',u,{passive:true});window.addEventListener('resize',u);u();})();
+   </script>
   </div>
  </section>
 
