@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page introuvable | Functional Body Method</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/png" href="/logo-mark.png">
+<script>
+// Anciennes adresses écrites autrement (majuscules, / final, paramètres) : on redirige quand même.
+(function () {
+  var map = {"/services": "/massotherapie-sportive/", "/ourservices": "/massotherapie-sportive/", "/strategic-manual-therapy": "/massotherapie-sportive/", "/strategic-personal-training": "/entrainement-personnel/", "/thefunctionalmethod": "/parcours-postural/", "/insidethefunctionalmethod": "/blog/", "/insidethefunctionalmethod/posturologie-montral-valuation-et-traitement-fbm": "/posturologie/", "/insidethefunctionalmethod/posturologie-montreal": "/posturologie/", "/insidethefunctionalmethod/desk-pain-sports-massage-montreal": "/blog/douleur-cou-ordinateur/", "/insidethefunctionalmethod/calisthenics-coaching-community-montreal": "/entrainement-personnel/", "/insidethefunctionalmethod/functional-strength-vs-aesthetics-montreal": "/entrainement-personnel/"};
+  var p = location.pathname.toLowerCase().replace(/\/+$/, "");
+  if (map[p]) { location.replace(map[p]); return; }
+  if (p.indexOf("/insidethefunctionalmethod/") === 0) { location.replace("/blog/"); }
+})();
+</script>
+<style>
+ body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#090b18;color:#fff;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;text-align:center;padding:24px}
+ h1{font-size:clamp(28px,6vw,44px);margin:0 0 12px} p{color:#b4bed0;margin:0 0 28px;line-height:1.5}
+ .b{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+ a{color:#fff;text-decoration:none;border:1px solid rgba(255,255,255,.35);padding:12px 18px;border-radius:8px}
+ a.p{background:#2f6bff;border-color:#2f6bff} img{width:72px;margin-bottom:20px}
+</style>
+</head>
+<body>
+<main>
+ <img src="/logo-mark-white.png" alt="Functional Body Method">
+ <h1>Cette page n'existe plus.</h1>
+ <p>Trouvons la sortie : choisissez une page ci-dessous.<br>This page no longer exists.</p>
+ <div class="b">
+  <a class="p" href="/">Accueil</a>
+  <a href="/massotherapie-sportive/">Massothérapie sportive</a>
+  <a href="/posturologie/">Posturologie</a>
+  <a href="/entrainement-personnel/">Entraînement</a>
+  <a href="/blog/">Blog</a>
+  <a href="/en/">English</a>
+ </div>
+</main>
+</body>
+</html>
