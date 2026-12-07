@@ -14,6 +14,22 @@ BK = "https://andresromeromtl.setmore.com/"
 BKP = ("https://andresromeromtl.setmore.com/functional?step=time-slot&amp;products=ae071813-7721-48e3-a676-77eee9c08a48"
        "&amp;type=service&amp;staff=5fbf9d15-8b77-48ee-878e-b87bf0342685&amp;staffSelected=false")
 WA = "https://wa.me/15142337525"
+GA = """<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4Q7RK64GFE"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-4Q7RK64GFE');
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+  var h = a.getAttribute('href') || '';
+  if (h.indexOf('setmore.com') > -1) gtag('event', 'clic_reservation', {link_url: h});
+  else if (h.indexOf('wa.me') > -1) gtag('event', 'clic_whatsapp', {link_url: h});
+  else if (h.indexOf('tel:') === 0) gtag('event', 'clic_telephone', {link_url: h});
+});
+</script>
+"""  # Google Analytics, inséré dans chaque page
 TODAY = "2026-12-03"
 ASSET_V = "20261203c"  # changer à chaque modification de site.css / site.js (vide le cache des téléphones)
 
@@ -96,7 +112,7 @@ def head(lang, key, title, desc, extra_ld):
     return f'''<!DOCTYPE html>
 <html lang="{lang}">
 <head>
-<meta charset="utf-8">
+{GA}<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(desc)}">

@@ -1,6 +1,21 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-4Q7RK64GFE"></script>
+<script>
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-4Q7RK64GFE');
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href]'); if (!a) return;
+  var h = a.getAttribute('href') || '';
+  if (h.indexOf('setmore.com') > -1) gtag('event', 'clic_reservation', {link_url: h});
+  else if (h.indexOf('wa.me') > -1) gtag('event', 'clic_whatsapp', {link_url: h});
+  else if (h.indexOf('tel:') === 0) gtag('event', 'clic_telephone', {link_url: h});
+});
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Parcours postural à Montréal : 395 $ | Functional Body Method</title>
