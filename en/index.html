@@ -332,23 +332,12 @@ footer{background:var(--ink);color:var(--muteD);padding:44px 0;font-size:14px}
 .cbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .cbtn:hover:not(:disabled){background:var(--ink);color:#fff}.cbtn:disabled{opacity:.35;cursor:default}
 @media(max-width:600px){.ctrack img{height:auto;width:80vw;aspect-ratio:4/5}.cnav{justify-content:center}}
-/* en-tête sombre : marque claire, ligne d’alignement qui avance avec la lecture */
-header{background:rgba(9,11,24,.97);border-bottom:1px solid rgba(255,255,255,.08);color:#fff}
-header::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:calc(var(--read,0)*100%);background:var(--blue);transition:width .1s linear}
-header .logo{color:#fff}
-header .links>a,header .dd>button{color:rgba(255,255,255,.72)}
-header .links>a:hover,header .dd>button:hover,header .dd>button[aria-expanded=true],header .links>a[aria-current]{color:#fff}
-header .links>a.promo,header .mnav>a.promo{color:#5b9bff}
-header .lang{border-color:rgba(255,255,255,.22)}
-header .lang a{color:rgba(255,255,255,.7)}
-header .lang a[aria-current]{background:#fff;color:var(--ink)}
-header .burger{border-color:rgba(255,255,255,.25)}
-header .burger span{background:#fff}
-header .mnav{background:var(--ink);border-top-color:rgba(255,255,255,.1)}
-header .mnav a,header .mnav>a{color:#fff;border-bottom-color:rgba(255,255,255,.1)}
-header .mnav .sub{color:rgba(255,255,255,.6)}
-header .mnav summary{color:#fff;border-bottom-color:rgba(255,255,255,.1)}
+/* en-tête blanc avec ondes psychédéliques discrètes */
+header{background:linear-gradient(90deg,#fff 22%,rgba(255,255,255,.55) 48%,rgba(255,255,255,0) 72%),url(/assets/header-waves.svg?v=2) right center/auto 100% no-repeat,#fff}
+header::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:calc(var(--read,0)*100%);background:linear-gradient(90deg,#146afb,#8a6cff,#37c6d6);transition:width .1s linear}
+@media(max-width:700px){header{background:linear-gradient(90deg,#fff 40%,rgba(255,255,255,.6) 62%,rgba(255,255,255,0) 85%),url(/assets/header-waves.svg?v=2) right center/auto 100% no-repeat,#fff}}
 @media(prefers-reduced-motion:reduce){header::after{transition:none}}
+
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -384,7 +373,7 @@ header .mnav summary{color:#fff;border-bottom-color:rgba(255,255,255,.1)}
 </svg>
 <header id="hdr">
  <div class="wrap nav">
-  <a class="logo" href="#top" aria-label="Functional Body Method"><img src="../logo-mark-white.png" alt="" width="38" height="34"><span><span class="b">Functional</span> Body <span class="b">Method</span></span></a>
+  <a class="logo" href="#top" aria-label="Functional Body Method"><img src="../logo-mark.png" alt="" width="38" height="34"><span><span class="b">Functional</span> Body <span class="b">Method</span></span></a>
   <nav class="links" aria-label="Menu">
    <div class="dd"><button type="button" aria-expanded="false" aria-controls="svcmenu">Services</button>
     <div class="menu" id="svcmenu"><a href="/en/sports-massage/"><svg class="ic"><use href="#i-hand"/></svg><span><b><span lang="fr">Massothérapie sportive</span><span lang="en">Sports massage</span></b><small><span lang="fr">Douleur, tensions, récupération</span><span lang="en">Pain, tension, recovery</span></small></span></a><a href="/en/posturology/"><svg class="ic"><use href="#i-scan"/></svg><span><b><span lang="fr">Posturologie</span><span lang="en">Posturology</span></b><small><span lang="fr">Évaluation de la posture et du mouvement</span><span lang="en">Posture and movement assessment</span></small></span></a><a href="/en/personal-training/"><svg class="ic"><use href="#i-dumbbell"/></svg><span><b><span lang="fr">Entraînement personnel</span><span lang="en">Personal training</span></b><small><span lang="fr">Callisthénie, haltérophilie, force</span><span lang="en">Calisthenics, weightlifting, strength</span></small></span></a><p class="ddnote"><svg class="ic"><use href="#i-home"/></svg><span lang="fr">Chaque service est offert en studio ou à domicile.</span><span lang="en">Every service is offered in studio or at home.</span></p></div>
@@ -644,6 +633,6 @@ header .mnav summary{color:#fff;border-bottom-color:rgba(255,255,255,.1)}
  </div>
 </footer>
 
-<script src="/assets/site.js?v=20261214a" defer></script>
+<script src="/assets/site.js?v=20261214b" defer></script>
 </body>
 </html>

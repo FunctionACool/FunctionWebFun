@@ -210,20 +210,9 @@ a.promo::before{content:"";width:7px;height:7px;border-radius:50%;background:var
 .cbtn:hover:not(:disabled){background:var(--ink);color:#fff}.cbtn:disabled{opacity:.35;cursor:default}
 @media(max-width:600px){.ctrack img{height:auto;width:80vw;aspect-ratio:4/5}.cnav{justify-content:center}}
 
-/* en-tête sombre : marque claire, ligne d’alignement qui avance avec la lecture */
-header{background:rgba(9,11,24,.97);border-bottom:1px solid rgba(255,255,255,.08);color:#fff}
-header::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:calc(var(--read,0)*100%);background:var(--blue);transition:width .1s linear}
-header .logo{color:#fff}
-header .links>a,header .dd>button{color:rgba(255,255,255,.72)}
-header .links>a:hover,header .dd>button:hover,header .dd>button[aria-expanded=true],header .links>a[aria-current]{color:#fff}
-header .links>a.promo,header .mnav>a.promo{color:#5b9bff}
-header .lang{border-color:rgba(255,255,255,.22)}
-header .lang a{color:rgba(255,255,255,.7)}
-header .lang a[aria-current]{background:#fff;color:var(--ink)}
-header .burger{border-color:rgba(255,255,255,.25)}
-header .burger span{background:#fff}
-header .mnav{background:var(--ink);border-top-color:rgba(255,255,255,.1)}
-header .mnav a,header .mnav>a{color:#fff;border-bottom-color:rgba(255,255,255,.1)}
-header .mnav .sub{color:rgba(255,255,255,.6)}
-header .mnav summary{color:#fff;border-bottom-color:rgba(255,255,255,.1)}
+/* en-tête blanc avec ondes psychédéliques discrètes */
+header{background:linear-gradient(90deg,#fff 22%,rgba(255,255,255,.55) 48%,rgba(255,255,255,0) 72%),url(/assets/header-waves.svg?v=2) right center/auto 100% no-repeat,#fff}
+header::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:calc(var(--read,0)*100%);background:linear-gradient(90deg,#146afb,#8a6cff,#37c6d6);transition:width .1s linear}
+@media(max-width:700px){header{background:linear-gradient(90deg,#fff 40%,rgba(255,255,255,.6) 62%,rgba(255,255,255,0) 85%),url(/assets/header-waves.svg?v=2) right center/auto 100% no-repeat,#fff}}
 @media(prefers-reduced-motion:reduce){header::after{transition:none}}
+

@@ -31,7 +31,7 @@ document.addEventListener('click', function (e) {
 </script>
 """  # Google Analytics, inséré dans chaque page
 TODAY = "2026-12-03"
-ASSET_V = "20261214a"  # changer à chaque modification de site.css / site.js (vide le cache des téléphones)
+ASSET_V = "20261214b"  # changer à chaque modification de site.css / site.js (vide le cache des téléphones)
 
 # url de chaque page, par langue
 URL = {
@@ -157,7 +157,7 @@ def header(lang, key):
     promo_cur = ' aria-current="page"' if key == "promo" else ""
     return f'''<header id="hdr">
  <div class="wrap nav">
-  <a class="logo" href="{home}" aria-label="Functional Body Method"><img src="/logo-mark-white.png" alt="" width="38" height="34"><span><span class="b">Functional</span> Body <span class="b">Method</span></span></a>
+  <a class="logo" href="{home}" aria-label="Functional Body Method"><img src="/logo-mark.png" alt="" width="38" height="34"><span><span class="b">Functional</span> Body <span class="b">Method</span></span></a>
   <nav class="links" aria-label="Menu">
    <div class="dd"><button type="button" aria-expanded="false" aria-controls="svcmenu">{t["services"]}</button>
     <div class="menu" id="svcmenu">{menu}<p class="mfoot"><svg class="ic"><use href="#i-home"/></svg>{t["note"]}</p></div>
