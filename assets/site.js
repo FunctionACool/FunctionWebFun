@@ -43,3 +43,10 @@ document.querySelectorAll('.carousel').forEach(c => {
   b.forEach(x => x.addEventListener('click', () => t.scrollBy({ left: x.dataset.dir * t.clientWidth * 0.8, behavior: 'smooth' })));
   t.addEventListener('scroll', u, { passive: true }); window.addEventListener('resize', u); u();
 });
+
+// ligne de progression de lecture sous l’en-tête
+(() => {
+  const r = document.documentElement;
+  const f = () => { const m = r.scrollHeight - innerHeight; r.style.setProperty('--read', m > 0 ? Math.min(1, scrollY / m) : 0); };
+  addEventListener('scroll', f, { passive: true }); addEventListener('resize', f); f();
+})();
