@@ -72,3 +72,55 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}}`;
   const f = () => bar.classList.toggle('on', scrollY > 420);
   addEventListener('scroll', f, { passive: true }); f();
 })();
+
+// accueil : le chemin lumineux part du bouton de langue actif (comme un interrupteur) et mène au bouton Réserver
+(() => {
+  const hero = document.querySelector('.hero');
+  const hdr = document.getElementById('hdr');
+  if (!hero || !hdr || !hero.querySelector('.cta')) return;
+  const mq = matchMedia('(min-width:1061px)');
+  const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const NS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('class', 'hpath'); svg.setAttribute('aria-hidden', 'true');
+  svg.innerHTML = '<defs><filter id="hpg1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter><filter id="hpg2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="2.5"/></filter></defs>' +
+    '<g fill="none" stroke-linecap="round" stroke-linejoin="round"><path class="l1" stroke="#2F6BFF" stroke-width="14" opacity=".55" filter="url(#hpg1)"/><path class="l2" stroke="#4F86FF" stroke-width="6" filter="url(#hpg2)"/><path class="l3" stroke="#D6E3FF" stroke-width="2.4"/></g>' +
+    '<g class="hdot"><circle r="12" fill="#2F6BFF" filter="url(#hpg1)"/><circle r="4.5" fill="#fff"/></g>';
+  hero.appendChild(svg);
+  const wire = document.createElement('span');
+  wire.className = 'lwire'; wire.setAttribute('aria-hidden', 'true');
+  hdr.appendChild(wire);
+  let drawn = false;
+  const layout = () => {
+    const lang = hdr.querySelector('.links .lang a[aria-current]');
+    const btns = hero.querySelectorAll('.cta .btn');
+    const on = mq.matches && lang && btns.length && lang.offsetParent;
+    svg.style.display = wire.style.display = on ? '' : 'none';
+    document.documentElement.classList.toggle('lit', !!on);
+    if (!on) return;
+    const H = hero.getBoundingClientRect(), L = lang.getBoundingClientRect(), B = btns[btns.length - 1].getBoundingClientRect(), D = hdr.getBoundingClientRect();
+    const W = H.width, G = 60;
+    const sx = Math.round(L.left + L.width / 2 - H.left);
+    const ex = Math.round(B.right - H.left + 26), ey = Math.round(B.top + B.height / 2 - H.top);
+    const cx = v => Math.min(W - 36, v);
+    const y = f => Math.round(ey * f / 10) * 10;
+    const pts = [[sx, 0], [sx, y(.14)], [cx(sx + 2 * G), y(.14)], [cx(sx + 2 * G), y(.36)], [cx(sx + G), y(.36)], [cx(sx + G), y(.56)], [cx(sx + 2 * G), y(.56)], [cx(sx + 2 * G), y(.76)], [sx, y(.76)], [sx, ey], [ex, ey]];
+    const d = 'M' + pts.map(p => p.join(',')).join(' L');
+    svg.setAttribute('viewBox', `0 0 ${Math.round(W)} ${Math.round(H.height)}`);
+    svg.querySelectorAll('path').forEach(p => p.setAttribute('d', d));
+    svg.querySelector('.hdot').setAttribute('transform', `translate(${ex},${ey})`);
+    wire.style.left = (L.left + L.width / 2 - D.left - 1.5) + 'px';
+    wire.style.top = (L.bottom - D.top) + 'px';
+    wire.style.height = Math.max(0, D.bottom - L.bottom + 1) + 'px';
+    if (!drawn) {
+      drawn = true;
+      const len = svg.querySelector('.l3').getTotalLength();
+      svg.style.setProperty('--len', Math.ceil(len));
+      if (!still) requestAnimationFrame(() => document.documentElement.classList.add('go'));
+      else document.documentElement.classList.add('go', 'still');
+    }
+  };
+  addEventListener('load', layout); addEventListener('resize', () => { clearTimeout(layout.t); layout.t = setTimeout(layout, 120); });
+  if (document.fonts) document.fonts.ready.then(layout);
+  layout();
+})();

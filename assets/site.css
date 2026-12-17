@@ -240,3 +240,5 @@ header.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 .mnav .msvc summary::after{border-color:#fff}
 .mnav .msvc .sub:last-child{border-bottom:0}
 }
+/* bureau : en-tête blanc sans ondes ; le bouton de langue actif s'allume et alimente le labyrinthe */
+@media(min-width:701px){header{background:rgba(255,255,255,.96)}}
