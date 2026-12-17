@@ -116,6 +116,28 @@ a.promo::before{content:"";width:7px;height:7px;border-radius:50%;background:var
 .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 40%;z-index:-2;animation:drift 14s ease-out both}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(9,11,24,.92) 0%,rgba(9,11,24,.72) 38%,rgba(9,11,24,.18) 70%,rgba(9,11,24,0) 100%),linear-gradient(0deg,rgba(9,11,24,.7) 0%,rgba(9,11,24,0) 40%)}
 @keyframes drift{from{transform:scale(1.06)}to{transform:scale(1)}}
+/* hero : labyrinthe lumineux animé */
+.hero>img.hmaze{z-index:0;animation:none;object-position:50% 50%;pointer-events:none}
+.hero>.wrap{position:relative;z-index:1}
+/* avis express sous l'accueil */
+.qstrip{background:var(--ink2);color:#fff;border-top:1px solid var(--lineD)}
+.qstrip .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,3vw,48px);padding-top:clamp(28px,3.4vw,44px);padding-bottom:clamp(28px,3.4vw,44px)}
+.qstrip figure{margin:0;display:flex;flex-direction:column;gap:10px}
+.qstrip .stars{color:var(--blue2);letter-spacing:2px;font-size:14px}
+.qstrip blockquote{margin:0;font:500 clamp(17px,1.35vw,20px)/1.35 Saira,"Arial Narrow",sans-serif;color:#fff}
+.qstrip figcaption{font-size:13px;color:var(--muteD)}
+/* mission */
+.mission{background:var(--ink);color:#fff;position:relative;overflow:hidden;isolation:isolate}
+.mission::before{content:"";position:absolute;inset:0;z-index:-1;background:url(/assets/hero-maze.svg) right center/cover no-repeat;opacity:.55}
+.mission .eyebrow{font:600 13px/1 Figtree,sans-serif;letter-spacing:.18em;color:var(--blue2);text-transform:uppercase;margin:0 0 18px}
+.mission h2{font-size:clamp(38px,5.2vw,72px);line-height:1;margin:0;max-width:14ch}
+.mission h2 .b{color:var(--blue2)}
+.mission .lede{color:rgba(255,255,255,.8);max-width:52ch;margin:26px 0 34px}
+.mission ul{list-style:none;padding:0;margin:0 0 36px;display:flex;flex-wrap:wrap;gap:12px}
+.mission li{border:1px solid var(--lineD);border-radius:999px;padding:10px 18px;font-size:15px}
+.mission li b{color:var(--blue2);font-weight:600;margin-right:6px}
+@media(max-width:760px){.qstrip .wrap{grid-template-columns:1fr;gap:22px}.qstrip figure:nth-child(3){display:none}.mission::before{opacity:.2;background-position:70% center}}
+
 .htext{position:relative;padding-top:clamp(96px,14vh,180px);padding-bottom:clamp(36px,5vw,64px);width:100%}
 .hero h1{max-width:none;padding-left:clamp(20px,2.4vw,36px)}
 .hero h1 .k{display:block;font:500 15px/1.4 Figtree,sans-serif;letter-spacing:0;color:var(--blue2);margin-bottom:22px}
@@ -297,6 +319,7 @@ footer{background:var(--ink);color:var(--muteD);padding:44px 0;font-size:14px}
  .hero{min-height:0;display:block}
  .hero>img{position:relative;z-index:0;height:auto;aspect-ratio:4/3.3;object-position:72% 30%;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
  .hero::before{display:none}
+ .hero>img.hmaze{display:none}
  .htext{padding-top:4px;padding-bottom:28px}
  .hero h1{font-size:clamp(36px,10.5vw,46px)}
  .hero h1 .k{margin-bottom:16px}
@@ -304,7 +327,7 @@ footer{background:var(--ink);color:var(--muteD);padding:44px 0;font-size:14px}
  .hero h1,.hero .lede,.hero .cta{padding-left:0}
  .prac{grid-template-columns:minmax(0,1fr)}
 }
-@media(prefers-reduced-motion:reduce){.plumb,.hero>img,.ptile:hover .halo,.ppoint::after{animation:none}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.plumb,.hero>img:not(.hmaze),.ptile:hover .halo,.ppoint::after{animation:none}html{scroll-behavior:auto}}
 
 .social .shead p{max-width:44ch;color:var(--mute)}
 .ihandle{display:inline-flex;align-items:center;gap:10px;font:500 15px Figtree,sans-serif;color:var(--blue);text-decoration:none;margin-bottom:18px}
@@ -401,6 +424,7 @@ header::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:c
 <main id="top">
  <section class="hero">
   <img src="../img/hero-seance.webp" width="2200" height="1467" fetchpriority="high" alt="Andrés Romero, massothérapeute sportif, mobilise la hanche d’un client sur la table de traitement à Montréal">
+  <img class="hmaze" src="/assets/hero-maze.svg" alt="" aria-hidden="true" width="1600" height="900">
   <div class="wrap htext">
    <div class="plumb" aria-hidden="true"><i></i></div>
    <h1><span class="k"><span lang="fr">Massothérapie sportive, posturologie et entraînement à Montréal</span><span lang="en">Sports massage, posturology and training in Montreal</span></span><span lang="fr">Retrouvez l’alignement.<br>Puis <span class="nw">dépassez-le.</span></span><span lang="en">Restore your alignment.<br>Then build beyond it.</span></h1>
@@ -417,6 +441,14 @@ header::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:c
     <span><span lang="fr">Deux studios à Montréal ou à domicile</span><span lang="en">Two Montreal studios or at home</span></span>
     <span><span lang="fr">Du lundi au samedi</span><span lang="en">Monday to Saturday</span></span>
    </div>
+  </div>
+ </section>
+
+ <section class="qstrip" aria-label="Avis Google">
+  <div class="wrap">
+   <figure><span class="stars" aria-label="5 étoiles sur 5">★★★★★</span><blockquote>« Je n’ai plus cette douleur lancinante en tapant au clavier. »</blockquote><figcaption>Luis L. · <span lang="fr">Avis Google</span><span lang="en">Google review</span></figcaption></figure>
+   <figure><span class="stars" aria-label="5 étoiles sur 5">★★★★★</span><blockquote>“I could feel the difference even after the first visit.”</blockquote><figcaption>Sam A. · <span lang="fr">Avis Google</span><span lang="en">Google review</span></figcaption></figure>
+   <figure><span class="stars" aria-label="5 étoiles sur 5">★★★★★</span><blockquote>“His deep tissue work keeps my legs fresh, aligned, and injury-free.”</blockquote><figcaption>Benoît G. · <span lang="fr">Avis Google</span><span lang="en">Google review</span></figcaption></figure>
   </div>
  </section>
 
@@ -519,6 +551,20 @@ header::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:c
     <a class="btn main" href="https://andresromeromtl.setmore.com/"><span lang="fr">Commencer par une évaluation</span><span lang="en">Start with an assessment</span></a>
     <p><span lang="fr">Votre première séance commence toujours par l’étape 1.</span><span lang="en">Your first session always starts with step 1.</span></p>
    </div>
+  </div>
+ </section>
+
+ <section class="band mission" id="mission">
+  <div class="wrap">
+   <p class="eyebrow"><span lang="fr">Notre mission</span><span lang="en">Our mission</span></p>
+   <h2><span lang="fr">Pas un gym bro.<br><span class="b">Un guide pour votre corps.</span></span><span lang="en">Not a gym bro.<br><span class="b">A guide for your body.</span></span></h2>
+   <p class="lede"><span lang="fr">S’entraîner n’est pas une question d’apparence. C’est bouger sans douleur, devenir plus fonctionnel et mieux vivre, à tout âge et à tout niveau.</span><span lang="en">Training is not about looks. It is about moving without pain, becoming more functional and living better, at any age and any level.</span></p>
+   <ul>
+    <li><b>01</b><span lang="fr">Moins de douleur</span><span lang="en">Less pain</span></li>
+    <li><b>02</b><span lang="fr">Plus de mobilité</span><span lang="en">More mobility</span></li>
+    <li><b>03</b><span lang="fr">Plus de vie</span><span lang="en">More life</span></li>
+   </ul>
+   <a class="btn main" href="https://andresromeromtl.setmore.com/"><span lang="fr">Commencer par une évaluation</span><span lang="en">Start with an assessment</span></a>
   </div>
  </section>
 
@@ -633,6 +679,6 @@ header::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:c
  </div>
 </footer>
 
-<script src="/assets/site.js?v=20261214b" defer></script>
+<script src="/assets/site.js?v=20261216" defer></script>
 </body>
 </html>

@@ -31,7 +31,7 @@ document.addEventListener('click', function (e) {
 </script>
 """  # Google Analytics, inséré dans chaque page
 TODAY = "2026-12-03"
-ASSET_V = "20261214b"  # changer à chaque modification de site.css / site.js (vide le cache des téléphones)
+ASSET_V = "20261216"  # changer à chaque modification de site.css / site.js (vide le cache des téléphones)
 
 # url de chaque page, par langue
 URL = {
