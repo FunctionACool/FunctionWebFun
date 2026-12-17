@@ -215,4 +215,28 @@ header{background:linear-gradient(90deg,#fff 22%,rgba(255,255,255,.55) 48%,rgba(
 header::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:calc(var(--read,0)*100%);background:linear-gradient(90deg,#146afb,#8a6cff,#37c6d6);transition:width .1s linear}
 @media(max-width:700px){header{background:linear-gradient(90deg,#fff 40%,rgba(255,255,255,.6) 62%,rgba(255,255,255,0) 85%),url(/assets/header-waves.svg?v=2) right center/auto 100% no-repeat,#fff}}
 @media(prefers-reduced-motion:reduce){header::after{transition:none}}
+/* mobile : en-tête sombre assorti à l'accueil */
+@media(max-width:700px){
+header{background:linear-gradient(90deg,rgba(9,11,24,.97) 38%,rgba(9,11,24,.72) 70%,rgba(9,11,24,.5)),url(/assets/header-waves.svg?v=2) right center/auto 100% no-repeat,#090b18;border-bottom:1px solid rgba(255,255,255,.08)}
+.nav{min-height:62px}
+header .logo{color:#fff;font-size:17px}
+header .logo .b{color:#5a95ff}
+header .logo img{content:url(/logo-mark-white.png);width:30px;height:auto}
+.burger{border:0;width:44px;height:44px}
+.burger span{background:#fff;width:22px;height:2px;border-radius:2px;margin:5px auto;transition:transform .25s,opacity .2s}
+header.open .burger span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+header.open .burger span:nth-child(2){opacity:0}
+header.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mnav{background:#090b18;border-top:1px solid rgba(255,255,255,.08);padding-bottom:28px}
+.mnav>a{color:#fff;border-bottom-color:rgba(255,255,255,.1);font:500 22px/1.2 Saira,"Arial Narrow",sans-serif;padding:15px 0}
+.mnav .sub{color:rgba(255,255,255,.65);border-bottom-color:rgba(255,255,255,.1)}
+.mnav>a.promo{color:#5a95ff}
+.mnav .lang{border-color:rgba(255,255,255,.2);border-radius:999px;overflow:hidden}
+.mnav .lang a{color:rgba(255,255,255,.7)}
+.mnav .lang a[aria-current]{background:#fff;color:#090b18}
+.mnav .btn{border-radius:999px;min-height:52px}
 
+.mnav .msvc summary{color:#fff;font:500 22px/1.2 Saira,"Arial Narrow",sans-serif;padding:15px 0;border-bottom-color:rgba(255,255,255,.1)}
+.mnav .msvc summary::after{border-color:#fff}
+.mnav .msvc .sub:last-child{border-bottom:0}
+}
