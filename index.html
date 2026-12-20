@@ -229,6 +229,29 @@ a.promo::before{content:"";width:7px;height:7px;border-radius:50%;background:var
  .node{margin:0}
 }
 
+/* méthode : sélecteur d’étapes sur mobile */
+.ftabs{display:none}
+@media(max-width:860px){
+ .flow.js{display:block}
+ .flow.js::before,.flow.js .node{display:none}
+ .flow.js .fstep{display:none}
+ .flow.js .fstep.on{display:block;animation:fin .35s ease}
+ .flow.js .fcard img{aspect-ratio:16/10}
+ .flow.js .fbody{padding:20px 20px 22px}
+ .ftabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:14px}
+ .ftab{position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:12px 12px 14px;border:1px solid var(--line);border-radius:4px;background:#fff;font:inherit;color:var(--mute);text-align:left;cursor:pointer;min-height:44px}
+ .ftab b{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font:600 14px/1 Saira,sans-serif;background:var(--wall);color:var(--ink)}
+ .ftab span{font-size:14px;font-weight:600}
+ .ftab[aria-selected="true"]{border-color:var(--ink);color:var(--ink)}
+ .ftab[aria-selected="true"] b{background:var(--blue);color:#fff}
+ .ftab i{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,#146afb,#8a6cff,#37c6d6)}
+ .ftab[aria-selected="true"] i{width:100%}
+ .ftab.run i{width:0;animation:fbar 6s linear forwards}
+}
+@keyframes fbar{to{width:100%}}
+@keyframes fin{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.flow.js .fstep.on{animation:none}.ftab.run i{animation:none;width:100%}}
+
 /* mosaic */
 .wallband{background:var(--wall)}
 .mhead{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
@@ -853,5 +876,19 @@ header.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 <script src="/assets/site.js?v=20261217b" defer></script>
 <script type="module" src="/assets/body3d.js?v=20261220c"></script>
 <script type="module" src="/assets/posture3d.js?v=20261220b"></script>
+<script>
+// méthode : sur mobile, les 3 étapes deviennent un sélecteur (toucher ou glisser)
+(()=>{const f=document.querySelector('#methode .flow');if(!f)return;const st=[...f.querySelectorAll('.fstep')];if(st.length<2)return;
+const tabs=document.createElement('div');tabs.className='ftabs';tabs.setAttribute('role','tablist');
+const bs=st.map((s,i)=>{const b=document.createElement('button');b.type='button';b.className='ftab';b.setAttribute('role','tab');b.innerHTML='<b>'+(i+1)+'</b>'+s.querySelector('h3').innerHTML+'<i></i>';b.querySelectorAll('span[lang]').forEach(x=>x.outerHTML=x.outerHTML);tabs.appendChild(b);return b});
+f.before(tabs);f.classList.add('js');let cur=0,auto=!matchMedia('(prefers-reduced-motion: reduce)').matches,t;
+const go=(i,user)=>{cur=(i+st.length)%st.length;st.forEach((s,k)=>s.classList.toggle('on',k==cur));bs.forEach((b,k)=>{b.setAttribute('aria-selected',k==cur);b.classList.remove('run')});
+ clearTimeout(t);if(user)auto=false;if(auto&&vis){void bs[cur].offsetWidth;bs[cur].classList.add('run');t=setTimeout(()=>go(cur+1),6000)}};
+let vis=false;new IntersectionObserver(e=>{vis=e[0].isIntersecting;if(vis)go(cur);else clearTimeout(t)},{threshold:.4}).observe(f);
+bs.forEach((b,i)=>b.addEventListener('click',()=>go(i,true)));
+let x0=null;f.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
+f.addEventListener('touchend',e=>{if(x0==null)return;const d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>45)go(cur+(d<0?1:-1),true)},{passive:true});
+go(0);})();
+</script>
 </body>
 </html>
