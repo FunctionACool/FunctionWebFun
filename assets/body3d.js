@@ -16,22 +16,34 @@ for (const root of document.querySelectorAll('[data-body3d]')) setup(root);
 
 function setup(root) {
   const sec = root.closest('section') || document;
-  const chips = [...sec.querySelectorAll('.zchips [data-i]')];
-  const infos = [...sec.querySelectorAll('.zinfo[data-i]')];
-  const bar = sec.querySelector('.zchips');
-  let sel = 0, onSelect = () => {};
+  const names = [...sec.querySelectorAll('.zname[data-i]')];
+  const tabs = [...sec.querySelectorAll('.stab[data-s]')];
+  const panels = [...sec.querySelectorAll('.spanel[data-s]')];
+  const durs = [...sec.querySelectorAll('.dur[data-min]')];
+  const price = sec.querySelector('.dprice');
+  const book = sec.querySelector('.dbook');
+  const en = document.documentElement.lang === 'en';
+  let sel = -1, onSelect = () => {};
 
+  function service(k) {
+    tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.s === k));
+    panels.forEach(p => { p.hidden = p.dataset.s !== k; });
+  }
+  function duration(b) {
+    durs.forEach(d => d.setAttribute('aria-pressed', d === b));
+    if (price) price.textContent = en ? b.dataset.en : b.dataset.fr;
+    if (book && b.dataset.href) book.href = b.dataset.href;
+  }
   function show(i, user) {
     sel = i;
-    chips.forEach((b, j) => b.setAttribute('aria-pressed', j === i));
-    infos.forEach((d, j) => { d.hidden = j !== i; });
-    const b = chips[i];
-    if (user && bar && bar.scrollWidth > bar.clientWidth)
-      bar.scrollTo({ left: b.offsetLeft - bar.clientWidth / 2 + b.offsetWidth / 2, behavior: 'smooth' });
+    names.forEach((n, j) => { n.hidden = j !== i; });
+    sec.querySelector('.zpick')?.toggleAttribute('hidden', i >= 0);
+    if (i >= 0 && names[i]) service(names[i].dataset.svc);
     onSelect(i, user);
   }
-  chips.forEach((b, j) => b.addEventListener('click', () => show(j, true)));
-  show(0, false);
+  tabs.forEach(t => t.addEventListener('click', () => service(t.dataset.s)));
+  durs.forEach(d => d.addEventListener('click', () => duration(d)));
+  if (durs.length) duration(durs.find(d => d.getAttribute('aria-pressed') === 'true') || durs[0]);
 
   const io = new IntersectionObserver(async es => {
     if (!es[0].isIntersecting) return;
@@ -141,7 +153,6 @@ async function start(root, getSel, setOnSelect, show) {
   const hint = root.querySelector('.hint');
   const hideHint = () => { if (hint) hint.style.opacity = 0; };
   setOnSelect((i, user) => { target = -Math.atan2(ZONES[i].at[0], ZONES[i].at[2]); if (user) { idle = 0; hideHint(); } });
-  target = -Math.atan2(ZONES[getSel()].at[0], ZONES[getSel()].at[2]);
   cv.addEventListener('pointerdown', e => { drag = true; lastX = e.clientX; moved = 0; vel = 0; target = null; cv.setPointerCapture(e.pointerId); });
   cv.addEventListener('pointermove', e => {
     if (!drag) return; const dx = e.clientX - lastX; lastX = e.clientX; moved += Math.abs(dx);
@@ -170,7 +181,7 @@ async function start(root, getSel, setOnSelect, show) {
     }
     body.rotation.y = rot;
     if (!reduce) body.position.y = Math.sin(t * 1.1) * .006;
-    const k = zoneOf[ZONES[getSel()].k];
+    const k = getSel() >= 0 ? zoneOf[ZONES[getSel()].k] : '';
     for (const [name, m] of Object.entries(mats)) {
       const want = name === k ? 1 : 0; m.userData.w = (m.userData.w ?? 0) + (want - (m.userData.w ?? 0)) * Math.min(1, dt * 6);
       const w = m.userData.w; m.color.copy(base).lerp(tint, w * .6); m.emissive.copy(tint).multiplyScalar(w * .14);
