@@ -1,0 +1,186 @@
+// Silhouette 3D interactive pour « Où avez-vous mal ? »
+// Charge three.js seulement quand la section approche de l’écran.
+// Balisage attendu : [data-body3d] contenant un <canvas>, des boutons .zchips [data-i]
+// et des fiches .zinfo [data-i]. Sans WebGL, les boutons et les fiches fonctionnent seuls.
+
+const ZONES = [
+  { k: 'nuque', at: [0, 1.52, 0.06] },
+  { k: 'dos',   at: [0, 1.02, -0.088] },
+  { k: 'coude', at: [0.275, 1.12, 0.0] },
+  { k: 'genou', at: [-0.1, 0.48, 0.056] },
+  { k: 'recup', at: [0.1, 0.3, -0.062] },
+  { k: 'force', at: [-0.215, 1.43, 0.05] },
+];
+
+for (const root of document.querySelectorAll('[data-body3d]')) setup(root);
+
+function setup(root) {
+  const sec = root.closest('section') || document;
+  const chips = [...sec.querySelectorAll('.zchips [data-i]')];
+  const infos = [...sec.querySelectorAll('.zinfo[data-i]')];
+  const bar = sec.querySelector('.zchips');
+  let sel = 0, onSelect = () => {};
+
+  function show(i, user) {
+    sel = i;
+    chips.forEach((b, j) => b.setAttribute('aria-pressed', j === i));
+    infos.forEach((d, j) => { d.hidden = j !== i; });
+    const b = chips[i];
+    if (user && bar && bar.scrollWidth > bar.clientWidth)
+      bar.scrollTo({ left: b.offsetLeft - bar.clientWidth / 2 + b.offsetWidth / 2, behavior: 'smooth' });
+    onSelect(i, user);
+  }
+  chips.forEach((b, j) => b.addEventListener('click', () => show(j, true)));
+  show(0, false);
+
+  const io = new IntersectionObserver(async es => {
+    if (!es[0].isIntersecting) return;
+    io.disconnect();
+    try { await start(root, () => sel, f => { onSelect = f; }, show); }
+    catch (e) { root.classList.add('no3d'); }
+  }, { rootMargin: '300px' });
+  io.observe(root);
+}
+
+async function start(root, getSel, setOnSelect, show) {
+  const cv = root.querySelector('canvas');
+  const ok = (() => { try { return !!(cv.getContext('webgl2') || cv.getContext('webgl')); } catch { return false; } })();
+  if (!ok) throw new Error('no webgl');
+  const T = await import(new URL('./three.module.min.js', import.meta.url).href);
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const r = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: true });
+  r.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+  r.outputColorSpace = T.SRGBColorSpace;
+  r.toneMapping = T.ACESFilmicToneMapping; r.toneMappingExposure = 1.05;
+  const scene = new T.Scene();
+  const cam = new T.PerspectiveCamera(28, 1, .1, 50);
+  scene.add(new T.HemisphereLight(0xffffff, 0xb9c4e6, 1.5));
+  const key = new T.DirectionalLight(0xffffff, 2.4); key.position.set(2.2, 3.5, 3.2); scene.add(key);
+  const fill = new T.DirectionalLight(0xdfe8ff, .7); fill.position.set(-3, 1.5, 2); scene.add(fill);
+  const rimV = new T.DirectionalLight(0x8a6cff, 2.2); rimV.position.set(-2.5, 2.2, -3); scene.add(rimV);
+  const rimT = new T.DirectionalLight(0x37c6d6, 1.6); rimT.position.set(2.8, 1.2, -2.6); scene.add(rimT);
+
+  // ligne d’aplomb et ombre au sol
+  const plumb = new T.Mesh(new T.CylinderGeometry(.002, .002, 2.3, 6), new T.MeshBasicMaterial({ color: 0x146afb, transparent: true, opacity: .3 }));
+  plumb.position.set(0, 1.05, -.5); scene.add(plumb);
+  const sc = document.createElement('canvas'); sc.width = sc.height = 128;
+  const sx = sc.getContext('2d'), gr = sx.createRadialGradient(64, 64, 2, 64, 64, 62);
+  gr.addColorStop(0, 'rgba(9,11,24,.3)'); gr.addColorStop(1, 'rgba(9,11,24,0)'); sx.fillStyle = gr; sx.fillRect(0, 0, 128, 128);
+  const shadow = new T.Mesh(new T.PlaneGeometry(.95, .6), new T.MeshBasicMaterial({ map: new T.CanvasTexture(sc), transparent: true, depthWrite: false }));
+  shadow.rotation.x = -Math.PI / 2; shadow.position.y = .002; scene.add(shadow);
+
+  // matériau : porcelaine nacrée, reflets irisés discrets
+  const base = new T.Color(0xf1f2f7), tint = new T.Color(0x2f7bff);
+  const mats = {};
+  const mat = k => mats[k] ??= new T.MeshPhysicalMaterial({
+    color: base.clone(), roughness: .38, metalness: 0, clearcoat: .7, clearcoatRoughness: .28,
+    iridescence: .6, iridescenceIOR: 1.35, iridescenceThicknessRange: [180, 520],
+    sheen: .35, sheenColor: new T.Color(0x9fbcff), sheenRoughness: .5,
+  });
+  const body = new T.Group(); scene.add(body);
+  const add = (geo, k, pos, rot, scl) => {
+    const m = new T.Mesh(geo, mat(k));
+    if (pos) m.position.set(...pos); if (rot) m.rotation.set(...rot); if (scl) m.scale.set(...scl);
+    body.add(m); return m;
+  };
+  // profil lissé -> surface de révolution
+  const lathe = (prof, len, seg = 44) => {
+    const c = new T.SplineCurve(prof.map(([rad, t]) => new T.Vector2(rad, t * len)));
+    const pts = c.getPoints(seg); pts[0].x = 0; pts[pts.length - 1].x = 0;
+    const g = new T.LatheGeometry(pts, 48); g.computeVertexNormals(); return g;
+  };
+  const up = new T.Vector3(0, 1, 0);
+  const limb = (prof, a, b, k) => {
+    const A = new T.Vector3(...a), B = new T.Vector3(...b), d = B.clone().sub(A);
+    const m = add(lathe(prof, d.length()), k); m.position.copy(A);
+    m.quaternion.setFromUnitVectors(up, d.normalize()); return m;
+  };
+  const sph = (rad, k, pos, scl) => add(new T.SphereGeometry(rad, 40, 28), k, pos, null, scl);
+
+  // tronc : bassin, taille, cage thoracique, épaules
+  add(lathe([[0, 0], [.11, .015], [.138, .09], [.14, .2], [.134, .33], [.142, .45], [.165, .6], [.172, .7], [.16, .8], [.11, .9], [.058, .975], [0, 1]], .64),
+    'dos', [0, .86, 0], null, [1.16, 1, .66]);
+  limb([[0, 0], [.05, .1], [.048, .6], [.052, .9], [0, 1]], [0, 1.45, -.005], [0, 1.585, .008], 'nuque');      // cou
+  sph(.1, 'tete', [0, 1.69, .014], [.84, 1.06, .95]);                                                         // tête
+  for (const s of [-1, 1]) {
+    const L = s < 0;
+    sph(.07, L ? 'force' : 'nuque', [.195 * s, 1.42, 0], [1.05, 1, 1]);                                       // deltoïde
+    sph(.078, L ? 'genou' : 'dos', [.066 * s, .905, -.035], [1, 1, .8]);                                         // fessier
+    limb([[0, 0], [.05, .06], [.052, .32], [.044, .78], [.04, .94], [0, 1]], [.205 * s, 1.41, 0], [.247 * s, 1.12, -.012], L ? 'force' : 'coude');
+    sph(.04, L ? 'force' : 'coude', [.247 * s, 1.12, -.012]);                                                  // coude
+    limb([[0, 0], [.041, .06], [.045, .24], [.034, .8], [.028, .95], [0, 1]], [.247 * s, 1.12, -.012], [.27 * s, .865, .03], L ? 'force' : 'coude');
+    sph(.038, L ? 'force' : 'coude', [.273 * s, .825, .036], [.66, 1.35, .9]);                                    // main
+    limb([[0, 0], [.084, .06], [.088, .22], [.07, .66], [.055, .95], [0, 1]], [.092 * s, .9, 0], [.1 * s, .48, .012], L ? 'genou' : 'cuisse');
+    sph(.053, L ? 'genou' : 'cuisse', [.1 * s, .48, .012]);                                                    // genou
+    limb([[0, 0], [.05, .05], [.058, .24], [.046, .55], [.032, .88], [0, 1]], [.1 * s, .48, .012], [.1 * s, .075, -.004], L ? 'tibia' : 'recup');
+    add(new T.CapsuleGeometry(.034, .13, 8, 20), L ? 'tibia' : 'recup', [.1 * s, .045, .045], [Math.PI / 2, 0, 0], [1.15, 1, .78]); // pied
+  }
+
+  // points de douleur
+  const sg = new T.SphereGeometry(.022, 20, 14), rg = new T.RingGeometry(.03, .04, 40), hg = new T.SphereGeometry(.09, 10, 8);
+  const hot = ZONES.map((z, i) => {
+    const g = new T.Group(); g.position.set(...z.at);
+    const dot = new T.Mesh(sg, new T.MeshBasicMaterial({ color: 0x146afb }));
+    const ring = new T.Mesh(rg, new T.MeshBasicMaterial({ color: 0x146afb, transparent: true, opacity: .5, side: T.DoubleSide, depthWrite: false }));
+    const hit = new T.Mesh(hg, new T.MeshBasicMaterial({ visible: false })); hit.userData.i = i;
+    g.add(dot, ring, hit); body.add(g); return { dot, ring, hit };
+  });
+
+  const box = root;
+  const fit = () => {
+    const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return;
+    r.setSize(w, h, false); cam.aspect = w / h;
+    const narrow = w / h < .85;
+    cam.position.set(0, narrow ? .98 : 1.0, narrow ? 4.6 : 4.1); cam.lookAt(0, .92, 0);
+    cam.updateProjectionMatrix();
+  };
+  new ResizeObserver(fit).observe(box); fit();
+
+  let rot = -.4, vel = 0, target = null, drag = false, lastX = 0, moved = 0, idle = 0;
+  const hint = root.querySelector('.hint');
+  const hideHint = () => { if (hint) hint.style.opacity = 0; };
+  setOnSelect((i, user) => { target = -Math.atan2(ZONES[i].at[0], ZONES[i].at[2]); if (user) { idle = 0; hideHint(); } });
+  target = -Math.atan2(ZONES[getSel()].at[0], ZONES[getSel()].at[2]);
+  cv.addEventListener('pointerdown', e => { drag = true; lastX = e.clientX; moved = 0; vel = 0; target = null; cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener('pointermove', e => {
+    if (!drag) return; const dx = e.clientX - lastX; lastX = e.clientX; moved += Math.abs(dx);
+    rot += dx * .011; vel = dx * .011; idle = 0; if (moved > 6) hideHint();
+  });
+  const ray = new T.Raycaster(), ndc = new T.Vector2();
+  cv.addEventListener('pointerup', e => {
+    drag = false; if (moved >= 6) return;
+    const b = cv.getBoundingClientRect();
+    ndc.set((e.clientX - b.left) / b.width * 2 - 1, -((e.clientY - b.top) / b.height) * 2 + 1);
+    ray.setFromCamera(ndc, cam);
+    const h = ray.intersectObjects(hot.map(o => o.hit))[0];
+    if (h) show(h.object.userData.i, true);
+  });
+  cv.addEventListener('pointercancel', () => { drag = false; });
+
+  let vis = true, raf = 0; const clock = new T.Clock();
+  new IntersectionObserver(es => { vis = es[0].isIntersecting; if (vis) { clock.getDelta(); loop(); } }).observe(box);
+  const zoneOf = { nuque: 'nuque', dos: 'dos', coude: 'coude', genou: 'genou', recup: 'recup', force: 'force' };
+  function loop() {
+    cancelAnimationFrame(raf); if (!vis) return; raf = requestAnimationFrame(loop);
+    const dt = Math.min(clock.getDelta(), .05), t = clock.elapsedTime; idle += dt;
+    if (!drag) {
+      if (target !== null) { let d = target - rot; d = Math.atan2(Math.sin(d), Math.cos(d)); rot += d * Math.min(1, dt * 4.5); if (Math.abs(d) < .002) target = null; }
+      else { vel *= .92; rot += vel; if (!reduce && idle > 5 && Math.abs(vel) < .001) rot += dt * .22; }
+    }
+    body.rotation.y = rot;
+    if (!reduce) body.position.y = Math.sin(t * 1.1) * .006;
+    const k = zoneOf[ZONES[getSel()].k];
+    for (const [name, m] of Object.entries(mats)) {
+      const want = name === k ? 1 : 0; m.userData.w = (m.userData.w ?? 0) + (want - (m.userData.w ?? 0)) * Math.min(1, dt * 6);
+      const w = m.userData.w; m.color.copy(base).lerp(tint, w * .6); m.emissive.copy(tint).multiplyScalar(w * .14);
+    }
+    hot.forEach((o, i) => {
+      const on = i === getSel(), p = reduce ? .4 : (Math.sin(t * 3 + i * 1.3) * .5 + .5);
+      o.dot.scale.setScalar(on ? 1.3 : 1); o.ring.quaternion.copy(cam.quaternion);
+      o.ring.scale.setScalar((on ? 1.35 : 1) * (1 + p * .8)); o.ring.material.opacity = (on ? .65 : .4) * (1 - p * .6);
+    });
+    r.render(scene, cam);
+  }
+  root.classList.add('ready'); loop();
+}

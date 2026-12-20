@@ -413,6 +413,32 @@ header.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 .hpath .hdot circle:first-child{transform-box:fill-box;transform-origin:center;animation:hpulse 2.4s ease-in-out 3.3s infinite}
 @keyframes hpulse{50%{transform:scale(1.6);opacity:.5}}
 .still .lwire,.still .hpath path,.still .hpath .hdot{transition:none}.still .hpath .hdot circle{animation:none}
+
+/* section 3D « Où avez-vous mal ? » */
+.stage3d{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(16px,3vw,40px);align-items:stretch;margin-top:clamp(18px,3vw,34px)}
+.viewer{position:relative;min-height:clamp(470px,52vw,640px);border-radius:6px;overflow:hidden;background:radial-gradient(55% 45% at 28% 28%,rgba(138,108,255,.17),transparent 70%),radial-gradient(50% 42% at 76% 72%,rgba(55,198,214,.17),transparent 70%),radial-gradient(70% 60% at 50% 45%,#fff,#eceef5)}
+.viewer canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;cursor:grab;opacity:0;transition:opacity .8s}
+.viewer.ready canvas{opacity:1}.viewer canvas:active{cursor:grabbing}
+.viewer .hint{position:absolute;left:14px;bottom:14px;font-size:13px;color:var(--mute);background:rgba(255,255,255,.88);padding:7px 12px;border-radius:999px;pointer-events:none;transition:opacity .6s;opacity:0}
+.viewer.ready .hint{opacity:1}
+.viewer .v-off{position:absolute;inset:0;display:none;place-items:center;color:var(--mute)}
+.viewer.no3d .v-off{display:grid}
+.zside{display:flex;flex-direction:column;gap:16px}
+.zchips{display:flex;flex-wrap:wrap;gap:8px}
+.zchips button{font:500 15px Figtree,sans-serif;border:1px solid var(--line);background:#fff;color:var(--ink);padding:10px 15px;border-radius:999px;cursor:pointer;min-height:44px;transition:background .2s,color .2s,border-color .2s}
+.zchips button[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.zchips button:focus-visible,.zcard a:focus-visible{outline:3px solid #8fb3ff;outline-offset:2px}
+.zcard{flex:1;display:flex}
+.zinfo{flex:1;background:var(--ink);color:#fff;border-radius:6px;padding:clamp(22px,3vw,36px);display:flex;flex-direction:column;min-height:260px}
+.zinfo[hidden]{display:none}
+.zinfo small{color:#8fb3ff;font-weight:600;font-size:14px}
+.zinfo h3{font:600 clamp(28px,3.2vw,42px)/1.05 Saira,sans-serif;letter-spacing:-.02em;margin:8px 0 10px;color:#fff}
+.zinfo p{margin:0;color:#c9cfe0;max-width:40ch}
+.zgo{margin-top:auto;padding-top:24px;display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px}
+.zgo a{background:var(--blue);color:#fff;text-decoration:none;font-weight:600;padding:13px 22px;border-radius:999px}
+.zgo span{color:#c9cfe0;font-size:15px}
+@media(max-width:860px){.stage3d{grid-template-columns:minmax(0,1fr)}.viewer{min-height:min(118vw,560px)}
+ .zchips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(-1*max(5vw,20px));padding:2px max(5vw,20px)}.zchips::-webkit-scrollbar{display:none}.zchips button{flex:none}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -508,33 +534,18 @@ header.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
   <div class="wrap">
    <div class="phead">
     <h2 class="ptitle"><span lang="fr">Où <span class="nw">avez-vous</span><br>mal&nbsp;?</span><span lang="en">Where does<br>it hurt?</span><span class="ppoint" aria-hidden="true"></span></h2>
-    <p class="lede"><span lang="fr">Touchez la zone. On trouve la cause, puis on la traite.</span><span lang="en">Tap the area. We find the cause, then treat it.</span></p>
+    <p class="lede"><span lang="fr">Tournez le corps, touchez la zone. On trouve la cause, puis on la traite.</span><span lang="en">Turn the body, tap the area. We find the cause, then treat it.</span></p>
    </div>
-   <div class="ptiles">
-    <a class="ptile" href="/massotherapie-sportive/">
-     <svg class="fig" viewBox="0 0 60 100" aria-hidden="true"><use href="#body"/><circle class="halo" cx="30" cy="21" r="8"/><circle class="dot" cx="30" cy="21" r="3.2"/></svg>
-     <span class="pt"><span class="ph"><span lang="fr">Nuque et épaules</span><span lang="en">Neck and shoulders</span></span></span>
-    </a>
-    <a class="ptile" href="/massotherapie-sportive/">
-     <svg class="fig" viewBox="0 0 60 100" aria-hidden="true"><use href="#body"/><circle class="halo" cx="30" cy="42" r="8"/><circle class="dot" cx="30" cy="42" r="3.2"/></svg>
-     <span class="pt"><span class="ph"><span lang="fr">Dos et lombaires</span><span lang="en">Back and lower back</span></span></span>
-    </a>
-    <a class="ptile" href="/massotherapie-sportive/">
-     <svg class="fig" viewBox="0 0 60 100" aria-hidden="true"><use href="#body"/><circle class="halo" cx="12" cy="44" r="8"/><circle class="dot" cx="12" cy="44" r="3.2"/></svg>
-     <span class="pt"><span class="ph"><span lang="fr">Coude et poignet</span><span lang="en">Elbow and wrist</span></span></span>
-    </a>
-    <a class="ptile" href="/massotherapie-sportive/">
-     <svg class="fig" viewBox="0 0 60 100" aria-hidden="true"><use href="#body"/><circle class="halo" cx="24" cy="58" r="8"/><circle class="dot" cx="24" cy="58" r="3.2"/><circle class="halo" cx="37" cy="77" r="8"/><circle class="dot" cx="37" cy="77" r="3.2"/></svg>
-     <span class="pt"><span class="ph"><span lang="fr">Hanches et genoux</span><span lang="en">Hips and knees</span></span></span>
-    </a>
-    <a class="ptile" href="/massotherapie-sportive/">
-     <svg class="fig" viewBox="0 0 60 100" aria-hidden="true"><use href="#body"/><circle class="halo" cx="23" cy="84" r="8"/><circle class="dot" cx="23" cy="84" r="3.2"/><circle class="halo" cx="37" cy="84" r="8"/><circle class="dot" cx="37" cy="84" r="3.2"/></svg>
-     <span class="pt"><span class="ph"><span lang="fr">Récupération sportive</span><span lang="en">Sports recovery</span></span></span>
-    </a>
-    <a class="ptile perf" href="/entrainement-personnel/">
-     <svg class="fig" viewBox="0 0 60 100" aria-hidden="true"><use href="#body"/></svg>
-     <span class="pt"><span class="ph"><span lang="fr">Force et performance</span><span lang="en">Strength and performance</span></span></span>
-    </a>
+   <div class="stage3d">
+    <div class="viewer" data-body3d>
+     <canvas aria-label="Silhouette 3D : glissez pour tourner, touchez un point bleu"></canvas>
+     <div class="hint"><span lang="fr">Glissez pour tourner, touchez un point bleu</span><span lang="en">Drag to turn, tap a blue dot</span></div>
+     <div class="v-off"><span lang="fr">Choisissez une zone.</span><span lang="en">Pick an area.</span></div>
+    </div>
+    <div class="zside">
+     <div class="zchips" role="group" aria-label="Zones"><button type="button" data-i="0" aria-pressed="true"><span lang="fr">Nuque et épaules</span><span lang="en">Neck and shoulders</span></button><button type="button" data-i="1" aria-pressed="false"><span lang="fr">Dos et lombaires</span><span lang="en">Back and lower back</span></button><button type="button" data-i="2" aria-pressed="false"><span lang="fr">Coude et poignet</span><span lang="en">Elbow and wrist</span></button><button type="button" data-i="3" aria-pressed="false"><span lang="fr">Hanches et genoux</span><span lang="en">Hips and knees</span></button><button type="button" data-i="4" aria-pressed="false"><span lang="fr">Récupération sportive</span><span lang="en">Sports recovery</span></button><button type="button" data-i="5" aria-pressed="false"><span lang="fr">Force et performance</span><span lang="en">Strength and performance</span></button></div>
+     <div class="zcard" aria-live="polite"><div class="zinfo" data-i="0"><small><span lang="fr">Massothérapie sportive</span><span lang="en">Sports massage</span></small><h3><span lang="fr">Nuque et épaules</span><span lang="en">Neck and shoulders</span></h3><p><span lang="fr">Tensions des longues heures assises et du stress.</span><span lang="en">Tension from long hours sitting and stress.</span></p><div class="zgo"><a href="/massotherapie-sportive/"><span lang="fr">Voir le traitement</span><span lang="en">See the treatment</span></a><span><span lang="fr">dès 120 $, + taxes</span><span lang="en">from $120, + tax</span></span></div></div><div class="zinfo" data-i="1" hidden><small><span lang="fr">Massothérapie sportive</span><span lang="en">Sports massage</span></small><h3><span lang="fr">Dos et lombaires</span><span lang="en">Back and lower back</span></h3><p><span lang="fr">Raideur au lever, douleur après l’effort.</span><span lang="en">Stiff in the morning, sore after effort.</span></p><div class="zgo"><a href="/massotherapie-sportive/"><span lang="fr">Voir le traitement</span><span lang="en">See the treatment</span></a><span><span lang="fr">dès 120 $, + taxes</span><span lang="en">from $120, + tax</span></span></div></div><div class="zinfo" data-i="2" hidden><small><span lang="fr">Massothérapie sportive</span><span lang="en">Sports massage</span></small><h3><span lang="fr">Coude et poignet</span><span lang="en">Elbow and wrist</span></h3><p><span lang="fr">Clavier, souris, grimpe ou raquette : les gestes qui se répètent.</span><span lang="en">Keyboard, mouse, climbing or racquet: repetitive strain.</span></p><div class="zgo"><a href="/massotherapie-sportive/"><span lang="fr">Voir le traitement</span><span lang="en">See the treatment</span></a><span><span lang="fr">dès 120 $, + taxes</span><span lang="en">from $120, + tax</span></span></div></div><div class="zinfo" data-i="3" hidden><small><span lang="fr">Posturologie</span><span lang="en">Posturology</span></small><h3><span lang="fr">Hanches et genoux</span><span lang="en">Hips and knees</span></h3><p><span lang="fr">Course, escaliers, longues marches : la douleur qui revient.</span><span lang="en">Running, stairs, long walks: the pain that keeps coming back.</span></p><div class="zgo"><a href="/posturologie/"><span lang="fr">Voir le traitement</span><span lang="en">See the treatment</span></a><span><span lang="fr">120 $, + taxes</span><span lang="en">$120, + tax</span></span></div></div><div class="zinfo" data-i="4" hidden><small><span lang="fr">Massothérapie sportive</span><span lang="en">Sports massage</span></small><h3><span lang="fr">Récupération sportive</span><span lang="en">Sports recovery</span></h3><p><span lang="fr">Après un marathon, un Hyrox ou une saison chargée.</span><span lang="en">After a marathon, a Hyrox or a heavy season.</span></p><div class="zgo"><a href="/massotherapie-sportive/"><span lang="fr">Voir le traitement</span><span lang="en">See the treatment</span></a><span><span lang="fr">dès 120 $, + taxes</span><span lang="en">from $120, + tax</span></span></div></div><div class="zinfo" data-i="5" hidden><small><span lang="fr">Entraînement personnel</span><span lang="en">Personal training</span></small><h3><span lang="fr">Force et performance</span><span lang="en">Strength and performance</span></h3><p><span lang="fr">Plus fort et plus mobile, sans vous blesser.</span><span lang="en">Stronger and more mobile, without injury.</span></p><div class="zgo"><a href="/entrainement-personnel/"><span lang="fr">Voir le traitement</span><span lang="en">See the treatment</span></a><span><span lang="fr">dès 75 $, + taxes</span><span lang="en">from $75, + tax</span></span></div></div></div>
+    </div>
    </div>
    <p class="pnote"><span lang="fr">Traitement dès 120 $, entraînement dès 75&nbsp;$, +&nbsp;taxes.</span><span lang="en">Treatment from $120, training from $75, +&nbsp;tax.</span></p>
    <div class="forwho"><span class="fl"><span lang="fr">Conçu pour</span><span lang="en">Built for</span></span><span class="pill"><span lang="fr">Salles de marché</span><span lang="en">Trading floors</span></span><span class="pill"><span lang="fr">Développeurs</span><span lang="en">Developers</span></span><span class="pill"><span lang="fr">Athlètes d’endurance</span><span lang="en">Endurance athletes</span></span><span class="pill"><span lang="fr">Professionnels pressés</span><span lang="en">Busy professionals</span></span></div>
@@ -732,5 +743,6 @@ header.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 </footer>
 
 <script src="/assets/site.js?v=20261217b" defer></script>
+<script type="module" src="/assets/body3d.js?v=20261220a"></script>
 </body>
 </html>
