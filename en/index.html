@@ -434,7 +434,8 @@ header.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 .spanel h3{font:600 clamp(26px,3vw,38px)/1.05 Saira,sans-serif;letter-spacing:-.02em;margin:0 0 10px;color:#fff}
 .spanel p{margin:0;color:#c9cfe0;max-width:42ch}
 .spanel .dlabel{margin:20px 0 8px;font-size:14px;font-weight:600;color:#8fb3ff}
-.durs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.durs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.durs2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.dfixed{margin:0;display:inline-block;align-self:flex-start;border:1px solid rgba(255,255,255,.25);border-radius:10px;padding:12px 16px;color:#fff!important;font-weight:600}
 .dur{font:600 16px Figtree,sans-serif;color:#fff;background:none;border:1px solid rgba(255,255,255,.25);border-radius:10px;min-height:52px;cursor:pointer;transition:background .2s,border-color .2s}
 .dur[aria-pressed=true]{background:var(--blue);border-color:var(--blue)}
 .stab:focus-visible,.dur:focus-visible,.zgo a:focus-visible{outline:3px solid #8fb3ff;outline-offset:2px}
@@ -461,7 +462,7 @@ header.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"Offrez-vous des reçus pour les assurances ?","acceptedAnswer":{"@type":"Answer","text":"Oui. Les séances de massothérapie donnent droit à des reçus RMPQ, que vous pouvez soumettre à votre assureur."}},
 {"@type":"Question","name":"Où se passent les séances ?","acceptedAnswer":{"@type":"Answer","text":"Principalement chez X-Fit Saint-Laurent (3863, boul. Saint-Laurent, studio 201, H2W 1K4), aussi au 6666, rue Saint-Urbain (H2S 3H1), ou à domicile et au bureau à Montréal, Laval et Blainville."}},
-{"@type":"Question","name":"Combien coûte une séance ?","acceptedAnswer":{"@type":"Answer","text":"Massage sportif : 75 $ (30 min), 120 $ (60 min) ou 150 $ (90 min). Posturologie : 120 $. Entraînement : dès 75 $. Taxes en sus."}},
+{"@type":"Question","name":"Combien coûte une séance ?","acceptedAnswer":{"@type":"Answer","text":"Massage sportif : 75 $ (30 min), 120 $ (60 min) ou 150 $ (90 min). Posturologie : 120 $ (90 min). Entraînement : 75 $ (60 min) ou 110 $ (90 min). Taxes en sus."}},
 {"@type":"Question","name":"Par quoi commence la première séance ?","acceptedAnswer":{"@type":"Answer","text":"Par une évaluation de la posture et du mouvement, pour trouver la cause de la douleur avant de traiter ou d’entraîner."}}]}
 ]}
 </script>
@@ -561,12 +562,15 @@ header.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
       <div class="spanel" data-s="posture" hidden>
        <h3><span lang="fr">Posturologie</span><span lang="en">Posturology</span></h3>
        <p><span lang="fr">On lit votre posture, on trouve ce qui compense, puis on corrige avec la thérapie manuelle et des exercices ciblés.</span><span lang="en">We read your posture, find what compensates, then correct it with manual therapy and targeted exercises.</span></p>
-       <div class="zgo"><a href="https://andresromeromtl.setmore.com/"><span lang="fr">Réserver</span><span lang="en">Book</span></a><span><span lang="fr">120 $, + taxes</span><span lang="en">$120, + tax</span></span><a class="more" href="/en/posturology/"><span lang="fr">En savoir plus</span><span lang="en">Learn more</span></a></div>
+       <p class="dlabel"><span lang="fr">Durée</span><span lang="en">Length</span></p><p class="dfixed"><span lang="fr">Séance de 90 min : évaluation, traitement et exercices.</span><span lang="en">90-min session: assessment, treatment and exercises.</span></p>
+       <div class="zgo"><a href="https://andresromeromtl.setmore.com/"><span lang="fr">Réserver</span><span lang="en">Book</span></a><span><span lang="fr">90 min, 120 $ + taxes</span><span lang="en">90 min, $120 + tax</span></span><a class="more" href="/en/posturology/"><span lang="fr">En savoir plus</span><span lang="en">Learn more</span></a></div>
       </div>
       <div class="spanel" data-s="training" hidden>
        <h3><span lang="fr">Entraînement personnel</span><span lang="en">Personal training</span></h3>
        <p><span lang="fr">Un programme sur mesure pour devenir plus fort et plus mobile, sans vous blesser.</span><span lang="en">A custom plan to get stronger and more mobile, without injury.</span></p>
-       <div class="zgo"><a href="https://andresromeromtl.setmore.com/functional"><span lang="fr">Réserver</span><span lang="en">Book</span></a><span><span lang="fr">dès 75 $, + taxes</span><span lang="en">from $75, + tax</span></span><a class="more" href="/en/personal-training/"><span lang="fr">En savoir plus</span><span lang="en">Learn more</span></a></div>
+       <p class="dlabel"><span lang="fr">Durée</span><span lang="en">Length</span></p>
+       <div class="durs durs2" role="group" aria-label="Durée"><button type="button" class="dur" data-min="60" data-fr="60 min, 75 $ + taxes" data-en="60 min, $75 + tax" data-href="https://andresromeromtl.setmore.com/functional" aria-pressed="true">60&nbsp;min</button><button type="button" class="dur" data-min="90" data-fr="90 min, 110 $ + taxes" data-en="90 min, $110 + tax" data-href="https://andresromeromtl.setmore.com/functional" aria-pressed="false">90&nbsp;min</button></div>
+       <div class="zgo"><a class="dbook" href="https://andresromeromtl.setmore.com/functional"><span lang="fr">Réserver</span><span lang="en">Book</span></a><span class="dprice"></span><a class="more" href="/en/personal-training/"><span lang="fr">En savoir plus</span><span lang="en">Learn more</span></a></div>
       </div>
      </div>
     </div>
@@ -768,7 +772,7 @@ header.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
    <div class="faq">
     <details><summary><span lang="fr">Offrez-vous des reçus pour les assurances ?</span><span lang="en">Do you provide insurance receipts?</span></summary><p><span lang="fr">Oui. Les séances de massothérapie donnent droit à des reçus RMPQ, que vous pouvez soumettre à votre assureur.</span><span lang="en">Yes. Massage therapy sessions come with RMPQ receipts you can submit to your insurer.</span></p></details>
     <details><summary><span lang="fr">Où se passent les séances ?</span><span lang="en">Where do sessions take place?</span></summary><p><span lang="fr">Principalement chez X-Fit Saint-Laurent (3863, boul. Saint-Laurent, studio 201), aussi au 6666, rue Saint-Urbain, ou à domicile et au bureau à Montréal, Laval et Blainville.</span><span lang="en">Mainly at X-Fit Saint-Laurent (3863 Saint-Laurent Blvd, Studio 201), also at 6666 Saint-Urbain Street, or at your home or office in Montreal, Laval and Blainville.</span></p></details>
-    <details><summary><span lang="fr">Combien coûte une séance ?</span><span lang="en">How much does a session cost?</span></summary><p><span lang="fr">Massage sportif : 75 $ (30 min), 120 $ (60 min) ou 150 $ (90 min). Posturologie : 120 $. Entraînement : dès 75 $. Taxes en sus.</span><span lang="en">Sports massage: $75 (30 min), $120 (60 min) or $150 (90 min). Posturology: $120. Training: from $75. Plus tax.</span></p></details>
+    <details><summary><span lang="fr">Combien coûte une séance ?</span><span lang="en">How much does a session cost?</span></summary><p><span lang="fr">Massage sportif : 75 $ (30 min), 120 $ (60 min) ou 150 $ (90 min). Posturologie : 120 $ (90 min). Entraînement : 75 $ (60 min) ou 110 $ (90 min). Taxes en sus.</span><span lang="en">Sports massage: $75 (30 min), $120 (60 min) or $150 (90 min). Posturology: $120 (90 min). Training: $75 (60 min) or $110 (90 min). Plus tax.</span></p></details>
     <details><summary><span lang="fr">Par quoi commence la première séance ?</span><span lang="en">How does the first session start?</span></summary><p><span lang="fr">Par une évaluation de la posture et du mouvement, pour trouver la cause de la douleur avant de traiter ou d’entraîner.</span><span lang="en">With a posture and movement assessment, to find the cause of pain before treating or training.</span></p></details>
    </div>
   </div>
@@ -814,7 +818,7 @@ header.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 </footer>
 
 <script src="/assets/site.js?v=20261217b" defer></script>
-<script type="module" src="/assets/body3d.js?v=20261220b"></script>
+<script type="module" src="/assets/body3d.js?v=20261220c"></script>
 <script type="module" src="/assets/posture3d.js?v=20261220b"></script>
 </body>
 </html>

@@ -20,8 +20,6 @@ function setup(root) {
   const tabs = [...sec.querySelectorAll('.stab[data-s]')];
   const panels = [...sec.querySelectorAll('.spanel[data-s]')];
   const durs = [...sec.querySelectorAll('.dur[data-min]')];
-  const price = sec.querySelector('.dprice');
-  const book = sec.querySelector('.dbook');
   const en = document.documentElement.lang === 'en';
   let sel = -1, onSelect = () => {};
 
@@ -30,9 +28,11 @@ function setup(root) {
     panels.forEach(p => { p.hidden = p.dataset.s !== k; });
   }
   function duration(b) {
-    durs.forEach(d => d.setAttribute('aria-pressed', d === b));
-    if (price) price.textContent = en ? b.dataset.en : b.dataset.fr;
-    if (book && b.dataset.href) book.href = b.dataset.href;
+    const panel = b.closest('.spanel') || sec;
+    panel.querySelectorAll('.dur').forEach(d => d.setAttribute('aria-pressed', d === b));
+    const pr = panel.querySelector('.dprice'), bk = panel.querySelector('.dbook');
+    if (pr) pr.textContent = en ? b.dataset.en : b.dataset.fr;
+    if (bk && b.dataset.href) bk.href = b.dataset.href;
   }
   function show(i, user) {
     sel = i;
@@ -43,7 +43,7 @@ function setup(root) {
   }
   tabs.forEach(t => t.addEventListener('click', () => service(t.dataset.s)));
   durs.forEach(d => d.addEventListener('click', () => duration(d)));
-  if (durs.length) duration(durs.find(d => d.getAttribute('aria-pressed') === 'true') || durs[0]);
+  panels.forEach(p => { const ds = [...p.querySelectorAll('.dur')]; if (ds.length) duration(ds.find(d => d.getAttribute('aria-pressed') === 'true') || ds[0]); });
 
   const io = new IntersectionObserver(async es => {
     if (!es[0].isIntersecting) return;
