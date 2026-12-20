@@ -252,6 +252,22 @@ a.promo::before{content:"";width:7px;height:7px;border-radius:50%;background:var
 @keyframes fin{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.flow.js .fstep.on{animation:none}.ftab.run i{animation:none;width:100%}}
 
+/* mobile : rangées à glisser et horaires repliés */
+.sdots{display:none}
+@media(max-width:860px){
+ .swr{display:flex!important;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;padding-bottom:2px}
+ .swr::-webkit-scrollbar{display:none}
+ .swr>*{flex:0 0 86%!important;min-width:0;scroll-snap-align:start;margin:0!important}
+ #avis .rgrid.swr>figure{background:var(--wall);border:0;border-radius:4px;padding:20px}
+ .prac{gap:24px}
+ .sdots{display:flex;justify-content:center;gap:8px;margin-top:14px}
+ .sdots button{width:8px;height:8px;padding:0;border:0;border-radius:99px;background:rgba(127,135,160,.35);cursor:pointer;transition:width .25s,background .25s}
+ .sdots button[aria-current="true"]{width:24px;background:#146afb}
+ .hours.fold tr:not(.today){display:none}
+ .hours tr.today th,.hours tr.today td{font-weight:700}
+ .hmore{margin-top:8px;padding:0;border:0;background:none;font-family:inherit;font-size:15px;font-weight:600;color:var(--blue);text-decoration:underline;cursor:pointer;min-height:44px}
+}
+
 /* mosaic */
 .wallband{background:var(--wall)}
 .mhead{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-bottom:44px}
@@ -889,6 +905,21 @@ bs.forEach((b,i)=>b.addEventListener('click',()=>go(i,true)));
 let x0=null;f.addEventListener('touchstart',e=>{x0=e.touches[0].clientX},{passive:true});
 f.addEventListener('touchend',e=>{if(x0==null)return;const d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>45)go(cur+(d<0?1:-1),true)},{passive:true});
 go(0);})();
+</script>
+<script>
+// mobile : rangées à glisser avec points, et horaires du jour
+(()=>{const mq=matchMedia('(max-width:860px)'),en=document.documentElement.lang==='en';
+['#avis .rgrid','#infos .locs','#services .extra','#posture3d .psteps'].forEach(sel=>{const r=document.querySelector(sel);if(!r||r.children.length<2)return;
+ r.classList.add('swr');const d=document.createElement('div');d.className='sdots';
+ const bs=[...r.children].map((c,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label',(en?'Item ':'Élément ')+(i+1));b.onclick=()=>r.scrollTo({left:c.offsetLeft-r.offsetLeft,behavior:'smooth'});d.appendChild(b);return b});
+ r.after(d);const u=()=>{const w=r.children[0].offsetWidth+12;let i=Math.round(r.scrollLeft/w);if(r.scrollLeft+r.clientWidth>=r.scrollWidth-4)i=bs.length-1;bs.forEach((b,k)=>b.setAttribute('aria-current',k==i))};
+ r.addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u();});
+const ps=document.querySelector('#posture3d .psteps.swr');if(ps){let last=-2;new MutationObserver(()=>{if(!mq.matches)return;const k=[...ps.children].filter(c=>c.classList.contains('on')).length-1;if(k===last)return;last=k;const c=ps.children[Math.max(0,k)];ps.scrollTo({left:c.offsetLeft-ps.offsetLeft,behavior:'smooth'})}).observe(ps,{subtree:true,attributes:true,attributeFilter:['class']});}
+const t=document.querySelector('#infos .hours');if(t){const rows=[...t.rows],i=(new Date().getDay()+6)%7;if(rows[i])rows[i].classList.add('today');
+ t.classList.add('fold');const b=document.createElement('button');b.type='button';b.className='hmore';const lab=()=>b.textContent=t.classList.contains('fold')?(en?'See all hours':'Voir tous les horaires'):(en?'Show less':'Voir moins');lab();
+ b.onclick=()=>{t.classList.toggle('fold');lab()};t.after(b);
+ const s=()=>b.hidden=!mq.matches;mq.addEventListener('change',s);s();}
+})();
 </script>
 </body>
 </html>
