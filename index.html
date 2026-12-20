@@ -355,6 +355,15 @@ footer{background:var(--ink);color:var(--muteD);padding:44px 0;font-size:14px}
 .cbtn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .cbtn:hover:not(:disabled){background:var(--ink);color:#fff}.cbtn:disabled{opacity:.35;cursor:default}
 @media(max-width:600px){.ctrack img{height:auto;width:80vw;aspect-ratio:4/5}.cnav{justify-content:center}}
+/* services en carrousel */
+.ctrack.scards{gap:20px;scroll-padding-left:0;padding-bottom:4px}
+.ctrack.scards .card{flex:none;width:clamp(290px,31%,400px);scroll-snap-align:start}
+.ctrack.scards img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:0}
+.scar .cbtn{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+.scar .cbtn:hover:not(:disabled){background:#fff;color:var(--ink)}
+.scar .cnav{align-items:center}
+.shint{margin-right:auto;font-size:14px;color:rgba(255,255,255,.6)}
+@media(max-width:860px){.ctrack.scards .card{width:84vw}.ctrack.scards img{width:100%;aspect-ratio:16/10}.shint{margin-right:0;flex-basis:100%;text-align:center}.scar .cnav{flex-wrap:wrap;justify-content:center}}
 /* en-tête blanc avec ondes psychédéliques discrètes */
 header{background:linear-gradient(90deg,#fff 22%,rgba(255,255,255,.55) 48%,rgba(255,255,255,0) 72%),url(/assets/header-waves.svg?v=2) right center/auto 100% no-repeat,#fff}
 header::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:calc(var(--read,0)*100%);background:linear-gradient(90deg,#146afb,#8a6cff,#37c6d6);transition:width .1s linear}
@@ -630,41 +639,65 @@ header.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
  <section class="dark band" id="services">
   <div class="wrap">
    <div class="shead">
-    <h2><span lang="fr">Deux façons de travailler ensemble</span><span lang="en">Two ways to work together</span></h2>
+    <h2><span lang="fr">Travaillons ensemble</span><span lang="en">Let’s work together</span></h2>
     <p class="lede"><span lang="fr">Soulager d’abord, renforcer ensuite. Ou les deux.</span><span lang="en">Relieve first, then strengthen. Or both.</span></p>
    </div>
-   <div class="cards">
+   <div class="carousel scar">
+    <div class="ctrack scards" tabindex="0" aria-label="Services">
     <article class="card">
-     <figure><img src="img/clinique-v.webp" width="1000" height="1500" loading="lazy" alt="Andrés Romero évalue un client allongé avant une séance de massothérapie sportive"><figcaption class="badge"><b><span lang="fr">120 $</span><span lang="en">$120</span></b><span lang="fr">dès, + taxes</span><span lang="en">from, + tax</span></figcaption></figure>
+     <figure><img src="img/clinique-v.webp" width="1000" height="1500" loading="lazy" style="object-position:50% 30%" alt="Andrés Romero évalue un client allongé avant une séance de massothérapie sportive"><figcaption class="badge"><b><span lang="fr">75 $</span><span lang="en">$75</span></b><span lang="fr">dès, + taxes</span><span lang="en">from, + tax</span></figcaption></figure>
      <div class="cbody">
-      <div class="kicker"><span lang="fr">Massothérapie sportive et posturologie</span><span lang="en">Sports massage and posturology</span></div>
-      <h3><span lang="fr">Rétablissement clinique</span><span lang="en">Clinical recovery</span></h3>
+      <div class="kicker"><span lang="fr">Massothérapie sportive</span><span lang="en">Sports massage</span></div>
+      <h3><span lang="fr">Soulager et récupérer</span><span lang="en">Relieve and recover</span></h3>
       <p><span lang="fr">Soulager la douleur de façon durable et retrouver votre amplitude.</span><span lang="en">Lasting pain relief and your range of motion back.</span></p>
       <ul class="feats">
-       <li><svg class="ic" aria-hidden="true"><use href="#i-hand"/></svg><span lang="fr">Thérapie manuelle et tissus profonds</span><span lang="en">Manual therapy and deep tissue</span></li>
-       <li><svg class="ic" aria-hidden="true"><use href="#i-scan"/></svg><span lang="fr">Évaluation posturale et biomécanique</span><span lang="en">Postural and biomechanical assessment</span></li>
-       <li><svg class="ic" aria-hidden="true"><use href="#i-receipt"/></svg><span lang="fr">Reçus pour assurances (RMPQ)</span><span lang="en">Insurance receipts (RMPQ)</span></li>
-       <li><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span lang="fr">À domicile : 150 $ + taxes</span><span lang="en">At home: $150 + tax</span></li>
+       <li><svg class="ic" aria-hidden="true"><use href="#i-hand"/></svg><span lang="fr">30, 60 ou 90 min : 75 $, 120 $ ou 150 $</span><span lang="en">30, 60 or 90 min: $75, $120 or $150</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-scan"/></svg><span lang="fr">Thérapie manuelle et tissus profonds</span><span lang="en">Manual therapy and deep tissue</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-receipt"/></svg><span lang="fr">Reçus pour assurances (RMPQ)</span><span lang="en">Insurance receipts (RMPQ)</span></li>
       </ul>
-      <a class="btn main" href="https://andresromeromtl.setmore.com/"><span lang="fr">Réserver un traitement</span><span lang="en">Book a treatment</span></a>
-      <div class="morelinks"><a class="more" href="/massotherapie-sportive/"><span lang="fr">Massothérapie</span><span lang="en">Massage</span> →</a><a class="more" href="/posturologie/"><span lang="fr">Posturologie</span><span lang="en">Posturology</span> →</a></div>
+      <a class="btn main" href="https://andresromeromtl.setmore.com/book?step=time-slot&amp;products=ae071813-7721-48e3-a676-77eee9c08a48&amp;type=service&amp;staff=5fbf9d15-8b77-48ee-878e-b87bf0342685&amp;staffSelected=true"><span lang="fr">Réserver un massage</span><span lang="en">Book a massage</span></a>
+      <div class="morelinks"><a class="more" href="/massotherapie-sportive/"><span lang="fr">En savoir plus</span><span lang="en">Learn more</span> →</a></div>
      </div>
     </article>
     <article class="card">
-     <figure><img src="img/performance.webp" width="1400" height="933" loading="lazy" alt="Andrés corrige la position d’un soulevé de terre"><figcaption class="badge"><b><span lang="fr">75 $</span><span lang="en">$75</span></b><span lang="fr">dès, + taxes</span><span lang="en">from, + tax</span></figcaption></figure>
+     <figure><img src="img/m-mur.webp" width="1000" height="667" loading="lazy" style="object-position:50% 30%" alt="Évaluation posturale contre le mur"><figcaption class="badge"><b><span lang="fr">120 $</span><span lang="en">$120</span></b><span lang="fr">dès, + taxes</span><span lang="en">from, + tax</span></figcaption></figure>
      <div class="cbody">
-      <div class="kicker"><span lang="fr">Entraînement fonctionnel</span><span lang="en">Functional training</span></div>
+      <div class="kicker"><span lang="fr">Posturologie</span><span lang="en">Posturology</span></div>
+      <h3><span lang="fr">Trouver la cause</span><span lang="en">Find the cause</span></h3>
+      <p><span lang="fr">Une évaluation de 90 min qui remonte à la source de la douleur.</span><span lang="en">A 90-min assessment that traces pain back to its source.</span></p>
+      <ul class="feats">
+       <li><svg class="ic" aria-hidden="true"><use href="#i-scan"/></svg><span lang="fr">Posture, appuis et mouvement</span><span lang="en">Posture, footing and movement</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-hand"/></svg><span lang="fr">Traitement le jour même</span><span lang="en">Treatment the same day</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-plan"/></svg><span lang="fr">Exercices correctifs à emporter</span><span lang="en">Corrective exercises to take home</span></li>
+      </ul>
+      <a class="btn main" href="https://andresromeromtl.setmore.com/book?step=time-slot&amp;products=4cdeb222-bbb6-4423-9992-c5dd377d7a13&amp;type=service&amp;staff=5fbf9d15-8b77-48ee-878e-b87bf0342685&amp;staffSelected=true"><span lang="fr">Réserver une évaluation</span><span lang="en">Book an assessment</span></a>
+      <div class="morelinks"><a class="more" href="/posturologie/"><span lang="fr">En savoir plus</span><span lang="en">Learn more</span> →</a></div>
+     </div>
+    </article>
+    <article class="card">
+     <figure><img src="img/performance.webp" width="1400" height="933" loading="lazy" style="object-position:50% 30%" alt="Andrés corrige la position d’un soulevé de terre"><figcaption class="badge"><b><span lang="fr">75 $</span><span lang="en">$75</span></b><span lang="fr">dès, + taxes</span><span lang="en">from, + tax</span></figcaption></figure>
+     <div class="cbody">
+      <div class="kicker"><span lang="fr">Entraînement personnel</span><span lang="en">Personal training</span></div>
       <h3><span lang="fr">Performance d’élite</span><span lang="en">Elite performance</span></h3>
       <p><span lang="fr">Gagner en force et en contrôle, sans vous blesser.</span><span lang="en">Build strength and control, without injury.</span></p>
       <ul class="feats">
-       <li><svg class="ic" aria-hidden="true"><use href="#i-dumbbell"/></svg><span lang="fr">Callisthénie et haltérophilie olympique</span><span lang="en">Calisthenics and Olympic weightlifting</span></li>
-       <li><svg class="ic" aria-hidden="true"><use href="#i-plan"/></svg><span lang="fr">Programme sur mesure, ajusté chaque séance</span><span lang="en">Custom plan, adjusted every session</span></li>
-       <li><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span lang="fr">À domicile : 85 $ + taxes</span><span lang="en">At home: $85 + tax</span></li>
+       <li><svg class="ic" aria-hidden="true"><use href="#i-dumbbell"/></svg><span lang="fr">Callisthénie et haltérophilie olympique</span><span lang="en">Calisthenics and Olympic weightlifting</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-plan"/></svg><span lang="fr">60 min : 75 $, 90 min : 110 $</span><span lang="en">60 min: $75, 90 min: $110</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-scan"/></svg><span lang="fr">Programme ajusté chaque séance</span><span lang="en">Plan adjusted every session</span></li>
       </ul>
-      <a class="btn main" href="https://andresromeromtl.setmore.com/functional?step=time-slot&amp;products=ae071813-7721-48e3-a676-77eee9c08a48&amp;type=service&amp;staff=5fbf9d15-8b77-48ee-878e-b87bf0342685&amp;staffSelected=false"><span lang="fr">Réserver un entraînement</span><span lang="en">Book a training</span></a>
+      <a class="btn main" href="https://andresromeromtl.setmore.com/book?step=time-slot&amp;products=798ca9e8-7fd1-4ecd-b51b-6ad927df31b7&amp;type=service&amp;staff=5fbf9d15-8b77-48ee-878e-b87bf0342685&amp;staffSelected=true"><span lang="fr">Réserver un entraînement</span><span lang="en">Book a training</span></a>
       <div class="morelinks"><a class="more" href="/entrainement-personnel/"><span lang="fr">En savoir plus</span><span lang="en">Learn more</span> →</a></div>
      </div>
     </article>
+    <article class="card">
+     <figure><img src="img/sm-etirement.webp" width="1400" height="933" loading="lazy" style="object-position:50% 30%" alt="Étirement assisté pendant une séance"><figcaption class="badge"><b><span lang="fr">85 $</span><span lang="en">$85</span></b><span lang="fr">dès, + taxes</span><span lang="en">from, + tax</span></figcaption></figure>
+     <div class="cbody">
+      <div class="kicker"><span lang="fr">À domicile ou au bureau</span><span lang="en">At home or at the office</span></div>
+      <h3><span lang="fr">Je viens à vous</span><span lang="en">I come to you</span></h3>
+      <p><span lang="fr">Le même soin qu’au studio, sans trajet. Montréal, Laval et Blainville.</span><span lang="en">The same care as in studio, no commute. Montreal, Laval and Blainville.</span></p>
+      <ul class="feats">
+       <li><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span lang="fr">Massage sportif 60 min : 150 $</span><span lang="en">Sports massage 60 min: $150</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span lang="fr">Entraînement 60 min : 85 $</span><span lang="en">Training 60 min: $85</span></li><li><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span lang="fr">Posturologie 90 min : 120 $</span><span lang="en">Posturology 90 min: $120</span></li>
+      </ul>
+      <a class="btn main" href="https://andresromeromtl.setmore.com/"><span lang="fr">Réserver à domicile</span><span lang="en">Book at home</span></a>
+      <div class="morelinks"></div>
+     </div>
+    </article>
+    </div>
+   <div class="cnav"><span class="shint"><span lang="fr">Glissez pour voir les services</span><span lang="en">Swipe to see the services</span></span><button type="button" class="cbtn" data-dir="-1" aria-label="Service précédent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="cbtn" data-dir="1" aria-label="Service suivant"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
    </div>
    <div class="extra">
     <div><svg class="ic" aria-hidden="true"><use href="#i-scan"/></svg><h4><span lang="fr">Optimisation biomécanique</span><span lang="en">Biomechanical optimization</span></h4><p><span lang="fr">Une évaluation qui remonte à la cause.</span><span lang="en">An assessment that traces the root cause.</span></p></div>
