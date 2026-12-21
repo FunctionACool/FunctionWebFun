@@ -31,7 +31,7 @@ document.addEventListener('click', function (e) {
 </script>
 """  # Google Analytics, inséré dans chaque page
 TODAY = "2026-12-03"
-ASSET_V = "20261221a"  # changer à chaque modification de site.css / site.js (vide le cache des téléphones)
+ASSET_V = "20261221d"  # changer à chaque modification de site.css / site.js (vide le cache des téléphones)
 
 # url de chaque page, par langue
 URL = {
@@ -257,7 +257,7 @@ def strip(lang, key):
                    for src, w, h, fr, en in ph)
     prev, nxt = ("Photo précédente", "Photo suivante") if lang == "fr" else ("Previous photo", "Next photo")
     arrow = lambda d: f'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="{d}"/></svg>'
-    return (f'\n<section class="band" style="padding-top:0"><div class="wrap"><div class="carousel">'
+    return (f'\n<section class="band pstrip"><div class="wrap"><div class="carousel">'
             f'<div class="ctrack" tabindex="0">{imgs}</div>'
             f'<div class="cnav"><button type="button" class="cbtn" data-dir="-1" aria-label="{prev}">{arrow("M15 5l-7 7 7 7")}</button>'
             f'<button type="button" class="cbtn" data-dir="1" aria-label="{nxt}">{arrow("M9 5l7 7-7 7")}</button></div>'
@@ -287,6 +287,45 @@ def posture_section(lang):
     return src + f'\n<script type="module" src="/assets/posture3d.js?v=20261220b"></script>\n'
 
 
+GOOGLE_REVIEWS = "https://share.google/nDDtc9L9DSdjVKrZt"
+REVIEW_POOL = {
+    "benoit": ("“His deep tissue work keeps my legs fresh, aligned, and injury-free. He pinpoints tight spots instantly.”", "Benoît G.", "Course à pied", "Running"),
+    "luis": ("« Je n’ai plus cette douleur lancinante en tapant au clavier ou en faisant un revers au tennis. »", "Luis L.", "Coude et épaule", "Elbow and shoulder"),
+    "sam": ("“I could feel the difference even after the first visit. […] He truly cared about my long-term success.”", "Sam A.", "Épaule gelée", "Frozen shoulder"),
+    "hyrox": ("« Ses compétences en massage thérapeutique combinées à son expertise en coaching sportif font vraiment toute la différence. »", "Avis Google", "Préparation Hyrox", "Hyrox preparation"),
+    "aida": ("“Our private strength training sessions have helped me build muscle, lose fat, and stay consistent.”", "Aida N.", "Entraînement privé", "Private training"),
+}
+REVIEW_PICKS = {"massage": ["benoit", "luis", "sam"], "posture": ["sam", "luis", "benoit"], "training": ["aida", "hyrox", "benoit"]}
+
+
+def reviews(lang, key, d):
+    fr = lang == "fr"
+    cards_ = ""
+    for k in REVIEW_PICKS[key]:
+        txt, who, tfr, ten = REVIEW_POOL[k]
+        cards_ += (f'<figure class="rcard"><div class="stars" aria-label="5/5">★★★★★</div><p class="rtag">{tfr if fr else ten}</p>'
+                   f'<blockquote>{txt}</blockquote><figcaption>{who}</figcaption></figure>')
+    h2 = "Ce qu’en disent les clients" if fr else "What clients say"
+    score = "25 avis Google" if fr else "25 Google reviews"
+    more = "Lire tous les avis" if fr else "Read all reviews"
+    return (f'<section class="band revs"><div class="wrap"><div class="head"><h2>{h2}</h2>'
+            f'<a class="rscore" href="{GOOGLE_REVIEWS}"><strong>5,0</strong><span class="stars" aria-hidden="true">★★★★★</span><span>{score}</span></a></div>'
+            f'<div class="rcards" data-swipe>{cards_}</div>'
+            f'<a class="more2" href="{GOOGLE_REVIEWS}">{more}</a></div></section>')
+
+
+def posture_hero(lang, price, badge):
+    fr = lang == "fr"
+    L = (lambda a, b: a if fr else b)
+    return (f'<figure class="hfig hanim"><div class="pview" data-posture3d>'
+            f'<canvas aria-label="{L("Animation 3D : posture avant et après correction", "3D animation: posture before and after correction")}"></canvas>'
+            f'<div class="v-off"><img src="/img/evaluer.webp" width="1000" height="667" alt="{L("Évaluation posturale contre le mur", "Postural assessment against the wall")}"></div></div>'
+            f'<figcaption class="badge"><b>{price}</b>{badge}</figcaption>'
+            f'<div class="pctl"><span>{L("Avant", "Before")}</span><input class="pslider" type="range" min="0" max="100" value="0" aria-label="{L("Avant ou après la correction", "Before or after correction")}"><span>{L("Après", "After")}</span>'
+            f'<button type="button" class="pplay" aria-pressed="true" aria-label="{L("Lecture automatique", "Autoplay")}"><svg class="ic-play" viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg><svg class="ic-pause" viewBox="0 0 16 16"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg></button></div>'
+            f'</figure><script type="module" src="/assets/posture3d.js?v=20261221a"></script>')
+
+
 def service(lang, key, d):
     t = T[lang]
     crumbs_ld = {"@type": "BreadcrumbList", "itemListElement": [
@@ -310,19 +349,27 @@ def service(lang, key, d):
     perks = "".join(f'<li><svg class="ic"><use href="#{ic}"/></svg>{txt}</li>' for ic, txt in d["perks"])
     faqs = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in d["faq"])
     q = d["quote"]
-    body = f'''<div class="wrap">
+    revs = reviews(lang, key, d)
+    if key == "posture":
+        visual = posture_hero(lang, dollars(ps), d["badge"])
+    else:
+        visual = f'<figure class="hfig"><img src="{d["img"]}" width="1000" height="1000" alt="{esc(d["alt"])}" fetchpriority="high"><figcaption class="badge"><b>{dollars(ps)}</b>{d["badge"]}</figcaption></figure>'
+    body = f'''<section class="sband">
+ <div class="wrap">
  <nav class="crumbs" aria-label="Fil d’Ariane"><a href="{URL["home"][lang]}">{t["home"]}</a> › {t["services"]} › {d["name"]}</nav>
- <section class="shero">
+ <div class="shero">
   <div>
    <div class="kicker">{d["kicker"]}</div>
    <h1>{d["h1"]}</h1>
    <p class="lede">{d["lede"]}</p>
    <div class="facts">{facts}</div>
-   <div class="cta"><a class="btn main" href="{d["book"]}">{d["cta"]}</a><a class="btn ghost" href="#faq-s">{t["faq"]}</a></div>
+   <div class="cta"><a class="btn main" href="{d["book"]}">{d["cta"]}</a><a class="btn ghost" href="#lieu">{t["price"]}</a></div>
   </div>
-  <figure><img src="{d["img"]}" width="1000" height="1000" alt="{esc(d["alt"])}" fetchpriority="high"><figcaption class="badge"><b>{dollars(ps)}</b>{d["badge"]}</figcaption></figure>
- </section>
-</div>
+  {visual}
+ </div>
+ </div>
+</section>{strip(lang, key)}
+{revs}
 <section class="band wallband">
  <div class="wrap">
   <div class="head"><h2>{d.get("tiles_h", t["pain_h"])}</h2><p class="lede">{d["tiles_p"]}</p></div>
@@ -334,8 +381,8 @@ def service(lang, key, d):
   <div class="head"><h2>{t["session_h"]}</h2></div>
   <ol class="sess">{steps}</ol>
  </div>
-</section>{posture_section(lang) if key == 'posture' else ''}{strip(lang, key)}
-<section class="band" style="padding-top:0" id="lieu">
+</section>
+<section class="band wallband" id="lieu">
  <div class="wrap">
   <div class="head"><h2>{t["where_h"]}</h2><p class="lede">{t["where_p"]}</p></div>
   <div class="seg" role="tablist" aria-label="{t["where_h"]}">
@@ -365,11 +412,6 @@ def service(lang, key, d):
     <a class="btn ghost" href="{WA}">{t["home_ask"]}</a>
    </div>
   </div>
- </div>
-</section>
-<section class="band wallband">
- <div class="wrap">
-  <figure class="quote"><div class="stars" aria-label="5/5">★★★★★</div><blockquote>{q["text"]}</blockquote><figcaption>{q["who"]}, {t["google"]}</figcaption></figure>
  </div>
 </section>
 <section class="band" id="faq-s">
@@ -535,13 +577,15 @@ def blog_index(lang):
           "publisher": {"@id": SITE + "/#business"}}
     h = head(lang, "blog", title, desc, ld)
     body = f'''<div class="wrap">
+</div><section class="sband"><div class="wrap">
  <nav class="crumbs" aria-label="Fil d’Ariane"><a href="{URL["home"][lang]}">{t["home"]}</a> › Blog</nav>
- <section class="ahead">
+ <div class="ahead">
   <div class="kicker">Blog</div>
   <h1>{"Comprendre votre douleur pour mieux la régler" if fr else "Understand your pain to fix it for good"}</h1>
   <p class="lede">{"Des réponses claires aux questions que mes clients me posent le plus souvent." if fr else "Clear answers to the questions my clients ask most often."}</p>
- </section>
- <div class="acards" style="padding-bottom:clamp(64px,8vw,120px)">{cards(lang)}</div>
+ </div>
+</div></section><div class="wrap">
+ <div class="acards" style="padding:clamp(40px,5vw,72px) 0 clamp(64px,8vw,120px)">{cards(lang)}</div>
 </div>
 '''
     return h + body + footer(lang)
@@ -688,12 +732,14 @@ def article(lang, key="neck"):
     toc = "".join(f'<a href="#a{i}">{x}</a>' for i, x in enumerate(a["toc"], 1))
     k, ah, ap, ab = a["aside"]
     body = f'''<div class="wrap">
+</div><section class="sband aband"><div class="wrap">
  <nav class="crumbs" aria-label="Fil d’Ariane"><a href="{URL["home"][lang]}">{t["home"]}</a> › <a href="{URL["blog"][lang]}">Blog</a> › {a["crumb"]}</nav>
  <div class="ahero">
   <span class="tag">{a["tag"]}</span>
   <h1>{a["title"]}</h1>
   <div class="byline"><img src="/img/andres-v.webp" alt="" width="44" height="44"><span><b>Andrés Romero</b>, {a["role"]}<br>{t["read"]} {a["mins"]}</span></div>
  </div>
+</div></section><div class="wrap">
  <figure class="awide"><img src="{a["img"]}" width="{a["w"]}" height="{a["h"]}" alt="{a["alt"]}"></figure>
  <div class="alayout">
   <nav class="toc" aria-label="{a["toc_h"]}"><b>{a["toc_h"]}</b>{toc}</nav>

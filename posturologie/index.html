@@ -37,7 +37,7 @@ document.addEventListener('click', function (e) {
 <link rel="icon" type="image/png" href="/logo-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=20261221a">
+<link rel="stylesheet" href="/assets/site.css?v=20261221d">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Posturologie", "serviceType": "Posturologie", "description": "Posturologie à Montréal : évaluation de la posture et du mouvement pour trouver la cause de la douleur. Séance de 90 min, 120 $ en studio ou à domicile.", "provider": {"@id": "https://www.functionalbodymethod.com/#business"}, "areaServed": ["Montréal", "Laval", "Blainville"], "offers": [{"@type": "Offer", "name": "En studio", "price": 120, "priceCurrency": "CAD"}, {"@type": "Offer", "name": "À domicile", "price": 120, "priceCurrency": "CAD"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://www.functionalbodymethod.com/"}, {"@type": "ListItem", "position": 2, "name": "Posturologie", "item": "https://www.functionalbodymethod.com/posturologie/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "C’est quoi, la posturologie ?", "acceptedAnswer": {"@type": "Answer", "text": "C’est l’étude de la façon dont votre corps se tient et bouge. On cherche les compensations qui créent la douleur, plutôt que de traiter seulement l’endroit qui fait mal."}}, {"@type": "Question", "name": "Que dois-je porter ?", "acceptedAnswer": {"@type": "Answer", "text": "Des vêtements confortables qui permettent de bouger librement."}}, {"@type": "Question", "name": "Est-ce couvert par les assurances ?", "acceptedAnswer": {"@type": "Answer", "text": "Je remets des reçus RMPQ pour la massothérapie. Vérifiez avec votre assureur ce que couvre votre contrat."}}, {"@type": "Question", "name": "Combien coûte une évaluation à domicile ?", "acceptedAnswer": {"@type": "Answer", "text": "Le même prix qu’en studio : 120 $ + taxes."}}]}]}</script>
 </head>
 <body>
@@ -80,19 +80,23 @@ document.addEventListener('click', function (e) {
  </nav>
 </header>
 <main>
-<div class="wrap">
+<section class="sband">
+ <div class="wrap">
  <nav class="crumbs" aria-label="Fil d’Ariane"><a href="/">Accueil</a> › Services › Posturologie</nav>
- <section class="shero">
+ <div class="shero">
   <div>
    <div class="kicker">Posturologie à Montréal</div>
    <h1>Réglez la douleur à la source.</h1>
    <p class="lede">On lit votre posture, on trouve ce qui compense, on corrige.</p>
    <div class="facts"><span>Évaluation complète</span><span>Exercices ciblés</span><span>5,0 ★ Google</span></div>
-   <div class="cta"><a class="btn main" href="https://andresromeromtl.setmore.com/">Réserver une évaluation</a><a class="btn ghost" href="#faq-s">Questions fréquentes</a></div>
+   <div class="cta"><a class="btn main" href="https://andresromeromtl.setmore.com/">Réserver une évaluation</a><a class="btn ghost" href="#lieu">Tarif</a></div>
   </div>
-  <figure><img src="/img/evaluer.webp" width="1000" height="1000" alt="Évaluation posturale contre le mur avec Andrés Romero" fetchpriority="high"><figcaption class="badge"><b>120 $</b>studio ou domicile, + taxes</figcaption></figure>
- </section>
-</div>
+  <figure class="hfig hanim"><div class="pview" data-posture3d><canvas aria-label="Animation 3D : posture avant et après correction"></canvas><div class="v-off"><img src="/img/evaluer.webp" width="1000" height="667" alt="Évaluation posturale contre le mur"></div></div><figcaption class="badge"><b>120 $</b>studio ou domicile, + taxes</figcaption><div class="pctl"><span>Avant</span><input class="pslider" type="range" min="0" max="100" value="0" aria-label="Avant ou après la correction"><span>Après</span><button type="button" class="pplay" aria-pressed="true" aria-label="Lecture automatique"><svg class="ic-play" viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg><svg class="ic-pause" viewBox="0 0 16 16"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg></button></div></figure><script type="module" src="/assets/posture3d.js?v=20261221a"></script>
+ </div>
+ </div>
+</section>
+<section class="band pstrip"><div class="wrap"><div class="carousel"><div class="ctrack" tabindex="0"><img src="/img/s-genou-flex.webp" width="1400" height="933" loading="lazy" alt="Évaluation de la flexion du genou"><img src="/img/s-visage.webp" width="933" height="1400" loading="lazy" alt="Andrés pendant un traitement"><img src="/img/s-traction.webp" width="1400" height="933" loading="lazy" alt="Traction de l’épaule sur la table"></div><div class="cnav"><button type="button" class="cbtn" data-dir="-1" aria-label="Photo précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="cbtn" data-dir="1" aria-label="Photo suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div></section>
+<section class="band revs"><div class="wrap"><div class="head"><h2>Ce qu’en disent les clients</h2><a class="rscore" href="https://share.google/nDDtc9L9DSdjVKrZt"><strong>5,0</strong><span class="stars" aria-hidden="true">★★★★★</span><span>25 avis Google</span></a></div><div class="rcards" data-swipe><figure class="rcard"><div class="stars" aria-label="5/5">★★★★★</div><p class="rtag">Épaule gelée</p><blockquote>“I could feel the difference even after the first visit. […] He truly cared about my long-term success.”</blockquote><figcaption>Sam A.</figcaption></figure><figure class="rcard"><div class="stars" aria-label="5/5">★★★★★</div><p class="rtag">Coude et épaule</p><blockquote>« Je n’ai plus cette douleur lancinante en tapant au clavier ou en faisant un revers au tennis. »</blockquote><figcaption>Luis L.</figcaption></figure><figure class="rcard"><div class="stars" aria-label="5/5">★★★★★</div><p class="rtag">Course à pied</p><blockquote>“His deep tissue work keeps my legs fresh, aligned, and injury-free. He pinpoints tight spots instantly.”</blockquote><figcaption>Benoît G.</figcaption></figure></div><a class="more2" href="https://share.google/nDDtc9L9DSdjVKrZt">Lire tous les avis</a></div></section>
 <section class="band wallband">
  <div class="wrap">
   <div class="head"><h2>Pour quelles situations ?</h2><p class="lede">Quand la douleur revient toujours au même endroit.</p></div>
@@ -104,57 +108,8 @@ document.addEventListener('click', function (e) {
   <div class="head"><h2>Comment se passe une séance</h2></div>
   <ol class="sess"><li><span class="n">Étape 1</span><h3>Observation</h3><p>Votre posture debout, vos appuis et l’alignement du corps.</p></li><li><span class="n">Étape 2</span><h3>Tests de mouvement</h3><p>Quelques mouvements simples pour voir où ça bloque et ce qui compense.</p></li><li><span class="n">Étape 3</span><h3>Plan de correction</h3><p>Thérapie manuelle sur les zones en cause et exercices pour corriger durablement.</p></li></ol>
  </div>
-</section> <style>
- #posture3d{padding:clamp(56px,8vw,110px) 0;background:var(--ink);color:#fff}
- #posture3d h2{font:600 clamp(36px,5.5vw,72px)/.98 Saira,sans-serif;letter-spacing:-.03em;margin:0;color:#fff;max-width:14ch}
- #posture3d .plede{color:#c9cfe0;font-size:18px;max-width:40ch;margin:16px 0 0}
- .pgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:clamp(24px,4vw,44px);align-items:center}
- .pview{position:relative;min-height:clamp(480px,50vw,640px);border-radius:6px;overflow:hidden;background:radial-gradient(55% 45% at 30% 30%,rgba(138,108,255,.22),transparent 70%),radial-gradient(50% 42% at 72% 70%,rgba(55,198,214,.2),transparent 70%),linear-gradient(#141831,#0b0e1f)}
- .pview canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;opacity:0;transition:opacity .8s}
- .pview.ready canvas{opacity:1}
- .pview .v-off{position:absolute;inset:0;display:none;place-items:center;color:#c9cfe0;padding:24px;text-align:center}.pview.no3d .v-off{display:grid}
- .pctl{display:flex;align-items:center;gap:14px;margin-top:16px}
- .pctl span{font-weight:600;font-size:14px;color:#c9cfe0}
- .pslider{flex:1;accent-color:#146afb;height:44px}
- .pplay{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;cursor:pointer;display:grid;place-items:center}
- .pplay svg{width:16px;height:16px;fill:currentColor}.pplay .ic-pause{display:none}.pplay[aria-pressed=true] .ic-pause{display:block}.pplay[aria-pressed=true] .ic-play{display:none}
- .psteps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
- .pstep{border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:16px 18px;transition:border-color .4s,background .4s}
- .pstep b{display:block;font:600 19px Saira,sans-serif;color:#fff}
- .pstep p{margin:4px 0 0;color:#c9cfe0;font-size:15px}
- .pstep.on{border-color:#146afb;background:rgba(20,106,251,.12)}
- .pcta{margin-top:20px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
- .pcta a{background:#146afb;color:#fff;text-decoration:none;font-weight:600;padding:13px 24px;border-radius:999px}
- .pcta span{color:#c9cfe0}
- @media(max-width:860px){.pgrid{grid-template-columns:minmax(0,1fr)}.pview{min-height:min(120vw,560px)}}
- </style>
- <section id="posture3d">
-  <div class="wrap">
-   <h2>Du déséquilibre à l’alignement.</h2>
-   <p class="plede">Glissez pour voir ce que corrige la posturologie. La ligne relie l’oreille, l’épaule, la hanche, le genou et la cheville.</p>
-   <div class="pgrid">
-    <div>
-     <div class="pview" data-posture3d><canvas aria-label="Animation 3D : posture avant et après correction"></canvas><div class="v-off">Animation 3D non disponible sur cet appareil.</div></div>
-     <div class="pctl"><span>Avant</span><input class="pslider" type="range" min="0" max="100" value="0" aria-label="Avant ou après la correction"><span>Après</span>
-      <button type="button" class="pplay" aria-pressed="true" aria-label="Lecture automatique"><svg class="ic-play" viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg><svg class="ic-pause" viewBox="0 0 16 16"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg></button></div>
-    </div>
-    <div>
-     <ol class="psteps">
-      <li class="pstep" data-from="0.25"><b>La tête revient au-dessus des épaules</b><p>Chaque centimètre vers l’avant charge davantage la nuque.</p></li>
-      <li class="pstep" data-from="0.55"><b>Le dos se redresse</b><p>Les épaules s’ouvrent, la respiration se libère.</p></li>
-      <li class="pstep" data-from="0.85"><b>Le bassin et les genoux se replacent</b><p>Le poids retombe sur l’axe : moins de tension dans le bas du dos.</p></li>
-     </ol>
-     <div class="pcta"><a href="https://andresromeromtl.setmore.com/book?step=time-slot&amp;products=4cdeb222-bbb6-4423-9992-c5dd377d7a13&amp;type=service&amp;staff=5fbf9d15-8b77-48ee-878e-b87bf0342685&amp;staffSelected=true">Réserver une évaluation</a><span>120 $, + taxes</span></div>
-    </div>
-   </div>
-   <p style="margin:18px 0 0;font-size:13px;color:#8b92a8">Illustration simplifiée, à titre d’exemple. Chaque évaluation est personnelle.</p>
-  </div>
- </section>
-
-<script type="module" src="/assets/posture3d.js?v=20261220b"></script>
-
-<section class="band" style="padding-top:0"><div class="wrap"><div class="carousel"><div class="ctrack" tabindex="0"><img src="/img/s-genou-flex.webp" width="1400" height="933" loading="lazy" alt="Évaluation de la flexion du genou"><img src="/img/s-visage.webp" width="933" height="1400" loading="lazy" alt="Andrés pendant un traitement"><img src="/img/s-traction.webp" width="1400" height="933" loading="lazy" alt="Traction de l’épaule sur la table"></div><div class="cnav"><button type="button" class="cbtn" data-dir="-1" aria-label="Photo précédente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="cbtn" data-dir="1" aria-label="Photo suivante"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div></div></section>
-<section class="band" style="padding-top:0" id="lieu">
+</section>
+<section class="band wallband" id="lieu">
  <div class="wrap">
   <div class="head"><h2>En studio ou à domicile ?</h2><p class="lede">Le même traitement, là où ça vous convient.</p></div>
   <div class="seg" role="tablist" aria-label="En studio ou à domicile ?">
@@ -186,11 +141,6 @@ document.addEventListener('click', function (e) {
   </div>
  </div>
 </section>
-<section class="band wallband">
- <div class="wrap">
-  <figure class="quote"><div class="stars" aria-label="5/5">★★★★★</div><blockquote>« Nous commençons par 30 minutes d’entraînement fonctionnel pour voir comment mon corps bouge et où se situe le problème. »</blockquote><figcaption>Luis L., avis Google</figcaption></figure>
- </div>
-</section>
 <section class="band" id="faq-s">
  <div class="wrap faqw">
   <h2>Questions fréquentes</h2>
@@ -218,6 +168,6 @@ document.addEventListener('click', function (e) {
   <div><b>Contact</b><a href="tel:+15142337525">(514) 233-7525</a><a href="https://wa.me/15142337525">WhatsApp</a><a href="https://www.instagram.com/functionalbodymethod">Instagram</a></div>
  </div>
 </footer>
-<script src="/assets/site.js?v=20261221a" defer></script>
+<script src="/assets/site.js?v=20261221d" defer></script>
 </body>
 </html>
