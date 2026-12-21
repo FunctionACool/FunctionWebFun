@@ -31,7 +31,7 @@ document.addEventListener('click', function (e) {
 </script>
 """  # Google Analytics, inséré dans chaque page
 TODAY = "2026-12-03"
-ASSET_V = "20261217b"  # changer à chaque modification de site.css / site.js (vide le cache des téléphones)
+ASSET_V = "20261221a"  # changer à chaque modification de site.css / site.js (vide le cache des téléphones)
 
 # url de chaque page, par langue
 URL = {
@@ -264,6 +264,29 @@ def strip(lang, key):
             f'</div></div></section>')
 
 
+# ---------------------------------------------------------------- Setmore : durées et liens directs
+SM_STAFF = "5fbf9d15-8b77-48ee-878e-b87bf0342685"
+def smlink(pid):
+    return f"https://andresromeromtl.setmore.com/book?step=time-slot&products={pid}&type=service&staff={SM_STAFF}&staffSelected=true"
+OPTS = {
+    "massage": {"studio": [[30, 75, smlink("9f33d481-5aa7-464c-b193-2851ae66b0db")], [60, 120, smlink("ae071813-7721-48e3-a676-77eee9c08a48")], [90, 150, smlink("a1599880-67da-4d90-90f0-d0def1c4abc1")]],
+                "home": [[60, 150, smlink("37ae0ed8-fe8b-4c0f-873b-02f02517d172")]], "def": 1},
+    "posture": {"studio": [[90, 120, smlink("4cdeb222-bbb6-4423-9992-c5dd377d7a13")]],
+                "home": [[90, 120, smlink("4cdeb222-bbb6-4423-9992-c5dd377d7a13")]], "def": 0},
+    "training": {"studio": [[60, 75, smlink("798ca9e8-7fd1-4ecd-b51b-6ad927df31b7")], [90, 110, smlink("2c61b5b8-a797-4b4c-9e92-3fffa6523c3c")]],
+                 "home": [[60, 85, smlink("d28c595f-c280-44ab-9c7c-dbdc0e403127")]], "def": 0},
+}
+
+
+def posture_section(lang):
+    import re
+    src = open(os.path.join(os.path.dirname(__file__), "posture3d_section.html")).read()
+    src = re.sub(r'<span lang="fr">(.*?)</span><span lang="en">(.*?)</span>', lambda m: m.group(1) if lang == "fr" else m.group(2), src)
+    lab = "Réserver une évaluation" if lang == "fr" else "Book an assessment"
+    src = re.sub(r'<div class="pcta"><a href="[^"]*">[^<]*</a>', f'<div class="pcta"><a href="{esc(OPTS["posture"]["studio"][0][2])}">{lab}</a>', src)
+    return src + f'\n<script type="module" src="/assets/posture3d.js?v=20261220b"></script>\n'
+
+
 def service(lang, key, d):
     t = T[lang]
     crumbs_ld = {"@type": "BreadcrumbList", "itemListElement": [
@@ -303,7 +326,7 @@ def service(lang, key, d):
 <section class="band wallband">
  <div class="wrap">
   <div class="head"><h2>{d.get("tiles_h", t["pain_h"])}</h2><p class="lede">{d["tiles_p"]}</p></div>
-  <div class="tiles{' objs' if 'icon' in d['tiles'][0] else ''}">{tiles}</div>
+  <div class="tiles{' objs' if 'icon' in d['tiles'][0] else ''}" data-swipe>{tiles}</div>
  </div>
 </section>
 <section class="band">
@@ -311,7 +334,7 @@ def service(lang, key, d):
   <div class="head"><h2>{t["session_h"]}</h2></div>
   <ol class="sess">{steps}</ol>
  </div>
-</section>{strip(lang, key)}
+</section>{posture_section(lang) if key == 'posture' else ''}{strip(lang, key)}
 <section class="band" style="padding-top:0" id="lieu">
  <div class="wrap">
   <div class="head"><h2>{t["where_h"]}</h2><p class="lede">{t["where_p"]}</p></div>
@@ -320,12 +343,13 @@ def service(lang, key, d):
    <button type="button" role="tab" id="t-home" aria-selected="false" aria-controls="p-home" data-price="{dollars(ph)}" data-note="{t["from_home"]}"><svg class="ic"><use href="#i-home"/></svg>{t["domicile"]}</button>
   </div>
   <div class="panel">
-   <div class="pbox">
+   <div class="pbox" data-opts="{esc(json.dumps(OPTS[key]))}">
     <div class="kicker" style="color:var(--blue2)">{t["price"]}</div>
     <div class="big" id="pbig">{dollars(ps)}</div>
     <p id="pnote">{t["from_studio"]}</p>
     <ul>{perks}</ul>
-    <a class="btn main" href="{d["book"]}">{t["avail"]}</a>
+    <div class="pdur" role="group" aria-label="{"Durée" if lang == "fr" else "Length"}"></div>
+    <a class="btn main pbook" href="{d["book"]}">{t["avail"]}</a>
    </div>
    <div class="where" id="p-studio" role="tabpanel" aria-labelledby="t-studio">
     <h3>{t["studios_h"]}</h3>
@@ -357,7 +381,7 @@ def service(lang, key, d):
 <section class="band wallband">
  <div class="wrap">
   <div class="head"><h2>{t["read_also"]}</h2><a class="btn ghost" href="{URL["blog"][lang]}">{t["all_posts"]}</a></div>
-  <div class="acards">{cards(lang)}</div>
+  <div class="acards" data-swipe>{cards(lang)}</div>
  </div>
 </section>
 '''

@@ -37,7 +37,7 @@ document.addEventListener('click', function (e) {
 <link rel="icon" type="image/png" href="/logo-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=20261217b">
+<link rel="stylesheet" href="/assets/site.css?v=20261221a">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Personal training", "serviceType": "Personal training", "description": "Personal training in Montreal: calisthenics, Olympic weightlifting and functional strength. In studio: $75 (60 min) or $110 (90 min). $85 at home.", "provider": {"@id": "https://www.functionalbodymethod.com/#business"}, "areaServed": ["Montréal", "Laval", "Blainville"], "offers": [{"@type": "Offer", "name": "In studio", "price": 75, "priceCurrency": "CAD"}, {"@type": "Offer", "name": "At home", "price": 85, "priceCurrency": "CAD"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.functionalbodymethod.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Personal training", "item": "https://www.functionalbodymethod.com/en/personal-training/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need to be fit to start?", "acceptedAnswer": {"@type": "Answer", "text": "No. We start from where you are, whether you are a beginner or preparing for a competition."}}, {"@type": "Question", "name": "Can I combine training and massage therapy?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, that is the strength of the method: we treat what is blocking, then build strength."}}, {"@type": "Question", "name": "Do you offer remote programming?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, digital coaching is available wherever you are."}}, {"@type": "Question", "name": "How much is an at-home session?", "acceptedAnswer": {"@type": "Answer", "text": "$85 + tax, versus $75 + tax in studio."}}]}]}</script>
 </head>
 <body>
@@ -96,7 +96,7 @@ document.addEventListener('click', function (e) {
 <section class="band wallband">
  <div class="wrap">
   <div class="head"><h2>Which goals?</h2><p class="lede">From your first push-up to competition prep.</p></div>
-  <div class="tiles objs"><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-dumbbell"/></svg><div><h3>Build strength</h3><p>Muscle and power, built safely.</p></div></div><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg><div><h3>Train for a challenge</h3><p>Hyrox, a fitness test, a race: a plan toward the date.</p></div></div><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-heal"/></svg><div><h3>Come back from injury</h3><p>A program adapted to your physical limits.</p></div></div></div>
+  <div class="tiles objs" data-swipe><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-dumbbell"/></svg><div><h3>Build strength</h3><p>Muscle and power, built safely.</p></div></div><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg><div><h3>Train for a challenge</h3><p>Hyrox, a fitness test, a race: a plan toward the date.</p></div></div><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-heal"/></svg><div><h3>Come back from injury</h3><p>A program adapted to your physical limits.</p></div></div></div>
  </div>
 </section>
 <section class="band">
@@ -114,12 +114,13 @@ document.addEventListener('click', function (e) {
    <button type="button" role="tab" id="t-home" aria-selected="false" aria-controls="p-home" data-price="$85" data-note="at home, starting at, + tax"><svg class="ic"><use href="#i-home"/></svg>At home</button>
   </div>
   <div class="panel">
-   <div class="pbox">
+   <div class="pbox" data-opts="{&quot;studio&quot;: [[60, 75, &quot;https://andresromeromtl.setmore.com/book?step=time-slot&amp;products=798ca9e8-7fd1-4ecd-b51b-6ad927df31b7&amp;type=service&amp;staff=5fbf9d15-8b77-48ee-878e-b87bf0342685&amp;staffSelected=true&quot;], [90, 110, &quot;https://andresromeromtl.setmore.com/book?step=time-slot&amp;products=2c61b5b8-a797-4b4c-9e92-3fffa6523c3c&amp;type=service&amp;staff=5fbf9d15-8b77-48ee-878e-b87bf0342685&amp;staffSelected=true&quot;]], &quot;home&quot;: [[60, 85, &quot;https://andresromeromtl.setmore.com/book?step=time-slot&amp;products=d28c595f-c280-44ab-9c7c-dbdc0e403127&amp;type=service&amp;staff=5fbf9d15-8b77-48ee-878e-b87bf0342685&amp;staffSelected=true&quot;]], &quot;def&quot;: 0}">
     <div class="kicker" style="color:var(--blue2)">Price</div>
     <div class="big" id="pbig">$75</div>
     <p id="pnote">in studio, starting at, + tax</p>
     <ul><li><svg class="ic"><use href="#i-plan"/></svg>Program adjusted every session</li><li><svg class="ic"><use href="#i-run"/></svg>Remote programming available</li></ul>
-    <a class="btn main" href="https://andresromeromtl.setmore.com/functional?step=time-slot&amp;products=ae071813-7721-48e3-a676-77eee9c08a48&amp;type=service&amp;staff=5fbf9d15-8b77-48ee-878e-b87bf0342685&amp;staffSelected=false">See availability</a>
+    <div class="pdur" role="group" aria-label="Length"></div>
+    <a class="btn main pbook" href="https://andresromeromtl.setmore.com/functional?step=time-slot&amp;products=ae071813-7721-48e3-a676-77eee9c08a48&amp;type=service&amp;staff=5fbf9d15-8b77-48ee-878e-b87bf0342685&amp;staffSelected=false">See availability</a>
    </div>
    <div class="where" id="p-studio" role="tabpanel" aria-labelledby="t-studio">
     <h3>Two Montreal studios</h3>
@@ -151,7 +152,7 @@ document.addEventListener('click', function (e) {
 <section class="band wallband">
  <div class="wrap">
   <div class="head"><h2>Read next</h2><a class="btn ghost" href="/en/blog/">All articles</a></div>
-  <div class="acards"><a class="acard" href="/en/blog/massage-receipts-insurance/"><div class="thumb"><img src="/img/m-table.webp" alt="" loading="lazy" width="1000" height="667"></div><div class="ab"><span class="tag">Insurance</span><h3>Massage therapy receipts and insurance: how it works</h3><span class="meta">Reading time: 4 min</span></div></a><a class="acard" href="/en/blog/neck-pain-computer/"><div class="thumb"><img src="/img/m-mur.webp" alt="" loading="lazy" width="1000" height="667"></div><div class="ab"><span class="tag">Pain at work</span><h3>Neck pain after a day at the computer: causes and fixes</h3><span class="meta">Reading time: 5 min</span></div></a></div>
+  <div class="acards" data-swipe><a class="acard" href="/en/blog/massage-receipts-insurance/"><div class="thumb"><img src="/img/m-table.webp" alt="" loading="lazy" width="1000" height="667"></div><div class="ab"><span class="tag">Insurance</span><h3>Massage therapy receipts and insurance: how it works</h3><span class="meta">Reading time: 4 min</span></div></a><a class="acard" href="/en/blog/neck-pain-computer/"><div class="thumb"><img src="/img/m-mur.webp" alt="" loading="lazy" width="1000" height="667"></div><div class="ab"><span class="tag">Pain at work</span><h3>Neck pain after a day at the computer: causes and fixes</h3><span class="meta">Reading time: 5 min</span></div></a></div>
  </div>
 </section>
 </main>
@@ -169,6 +170,6 @@ document.addEventListener('click', function (e) {
   <div><b>Contact</b><a href="tel:+15142337525">(514) 233-7525</a><a href="https://wa.me/15142337525">WhatsApp</a><a href="https://www.instagram.com/functionalbodymethod">Instagram</a></div>
  </div>
 </footer>
-<script src="/assets/site.js?v=20261217b" defer></script>
+<script src="/assets/site.js?v=20261221a" defer></script>
 </body>
 </html>

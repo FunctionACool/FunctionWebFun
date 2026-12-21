@@ -124,3 +124,72 @@ body{padding-bottom:calc(72px + env(safe-area-inset-bottom))}}`;
   if (document.fonts) document.fonts.ready.then(layout);
   layout();
 })();
+
+// pages de services : durée, prix et lien Setmore exact
+document.querySelectorAll('.pbox[data-opts]').forEach(box => {
+  let o; try { o = JSON.parse(box.dataset.opts); } catch { return; }
+  const en = document.documentElement.lang === 'en';
+  const big = box.querySelector('#pbig, .big'), note = box.querySelector('#pnote'), book = box.querySelector('.pbook'), wrap = box.querySelector('.pdur');
+  const seg = [...document.querySelectorAll('.seg button')];
+  let mode = 'studio', idx = { studio: o.def || 0, home: 0 };
+  const money = v => en ? '$' + v : v + ' $';
+  const draw = () => {
+    const list = o[mode] || [], i = Math.min(idx[mode], list.length - 1), cur = list[i];
+    if (!cur) return;
+    wrap.innerHTML = '';
+    list.forEach((x, k) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.textContent = x[0] + ' min'; b.setAttribute('aria-pressed', k === i);
+      if (list.length === 1) b.disabled = true;
+      b.addEventListener('click', () => { idx[mode] = k; draw(); });
+      wrap.appendChild(b);
+    });
+    big.textContent = money(cur[1]);
+    note.textContent = cur[0] + ' min, ' + (mode === 'home' ? (en ? 'at home' : 'à domicile') : (en ? 'in studio' : 'en studio')) + (en ? ', + tax' : ', + taxes');
+    if (book) book.href = cur[2];
+  };
+  seg.forEach(t => t.addEventListener('click', () => { mode = t.id === 't-home' ? 'home' : 'studio'; draw(); }));
+  draw();
+});
+
+// mobile : rangées à glisser avec points
+(() => {
+  const en = document.documentElement.lang === 'en';
+  document.querySelectorAll('[data-swipe]').forEach(r => {
+    if (r.children.length < 2) return;
+    r.classList.add('swr');
+    const d = document.createElement('div'); d.className = 'sdots';
+    const bs = [...r.children].map((c, i) => {
+      const b = document.createElement('button'); b.type = 'button';
+      b.setAttribute('aria-label', (en ? 'Item ' : 'Élément ') + (i + 1));
+      b.onclick = () => r.scrollTo({ left: c.offsetLeft - r.offsetLeft, behavior: 'smooth' });
+      d.appendChild(b); return b;
+    });
+    r.after(d);
+    const u = () => {
+      const w = r.children[0].offsetWidth + 12; let i = Math.round(r.scrollLeft / w);
+      if (r.scrollLeft + r.clientWidth >= r.scrollWidth - 4) i = bs.length - 1;
+      bs.forEach((b, k) => b.setAttribute('aria-current', k === i));
+    };
+    r.addEventListener('scroll', u, { passive: true }); addEventListener('resize', u); u();
+  });
+})();
+
+// mobile : étapes de séance en sélecteur (toucher ou glisser)
+document.querySelectorAll('ol.sess').forEach(f => {
+  const st = [...f.children]; if (st.length < 2) return;
+  const tabs = document.createElement('div'); tabs.className = 'stabs'; tabs.setAttribute('role', 'tablist');
+  const bs = st.map((s, i) => {
+    const b = document.createElement('button'); b.type = 'button'; b.setAttribute('role', 'tab');
+    b.innerHTML = '<b>' + (i + 1) + '</b><span>' + (s.querySelector('h3') ? s.querySelector('h3').textContent : '') + '</span>';
+    tabs.appendChild(b); return b;
+  });
+  f.before(tabs); f.classList.add('js');
+  let cur = 0;
+  const go = i => { cur = (i + st.length) % st.length; st.forEach((s, k) => s.classList.toggle('on', k === cur)); bs.forEach((b, k) => b.setAttribute('aria-selected', k === cur)); };
+  bs.forEach((b, i) => b.addEventListener('click', () => go(i)));
+  let x0 = null;
+  f.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; }, { passive: true });
+  f.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 45) go(cur + (dx < 0 ? 1 : -1)); }, { passive: true });
+  go(0);
+});

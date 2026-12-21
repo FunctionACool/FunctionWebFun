@@ -37,7 +37,7 @@ document.addEventListener('click', function (e) {
 <link rel="icon" type="image/png" href="/logo-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=20261217b">
+<link rel="stylesheet" href="/assets/site.css?v=20261221a">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Entraînement personnel", "serviceType": "Entraînement personnel", "description": "Entraînement personnel à Montréal : callisthénie, haltérophilie et force fonctionnelle. En studio : 75 $ (60 min) ou 110 $ (90 min). 85 $ à domicile.", "provider": {"@id": "https://www.functionalbodymethod.com/#business"}, "areaServed": ["Montréal", "Laval", "Blainville"], "offers": [{"@type": "Offer", "name": "En studio", "price": 75, "priceCurrency": "CAD"}, {"@type": "Offer", "name": "À domicile", "price": 85, "priceCurrency": "CAD"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Accueil", "item": "https://www.functionalbodymethod.com/"}, {"@type": "ListItem", "position": 2, "name": "Entraînement personnel", "item": "https://www.functionalbodymethod.com/entrainement-personnel/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Faut-il être en forme pour commencer ?", "acceptedAnswer": {"@type": "Answer", "text": "Non. On part de votre niveau actuel, que vous débutiez ou que vous prépariez une compétition."}}, {"@type": "Question", "name": "Peut-on combiner entraînement et massothérapie ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, c’est la force de la méthode : on traite ce qui bloque, puis on renforce."}}, {"@type": "Question", "name": "Faites-vous de la programmation à distance ?", "acceptedAnswer": {"@type": "Answer", "text": "Oui, un coaching numérique est possible, où que vous soyez."}}, {"@type": "Question", "name": "Combien coûte une séance à domicile ?", "acceptedAnswer": {"@type": "Answer", "text": "85 $ + taxes, contre 75 $ + taxes en studio."}}]}]}</script>
 </head>
 <body>
@@ -96,7 +96,7 @@ document.addEventListener('click', function (e) {
 <section class="band wallband">
  <div class="wrap">
   <div class="head"><h2>Pour quels objectifs ?</h2><p class="lede">Du premier push-up à la préparation d’une compétition.</p></div>
-  <div class="tiles objs"><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-dumbbell"/></svg><div><h3>Gagner en force</h3><p>Construire du muscle et de la puissance, en sécurité.</p></div></div><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg><div><h3>Préparer un défi</h3><p>Hyrox, test physique, course : un plan vers la date.</p></div></div><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-heal"/></svg><div><h3>Revenir après une blessure</h3><p>Un programme adapté à vos contraintes physiques.</p></div></div></div>
+  <div class="tiles objs" data-swipe><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-dumbbell"/></svg><div><h3>Gagner en force</h3><p>Construire du muscle et de la puissance, en sécurité.</p></div></div><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-target"/></svg><div><h3>Préparer un défi</h3><p>Hyrox, test physique, course : un plan vers la date.</p></div></div><div class="tile"><svg class="ic" aria-hidden="true"><use href="#i-heal"/></svg><div><h3>Revenir après une blessure</h3><p>Un programme adapté à vos contraintes physiques.</p></div></div></div>
  </div>
 </section>
 <section class="band">
@@ -114,12 +114,13 @@ document.addEventListener('click', function (e) {
    <button type="button" role="tab" id="t-home" aria-selected="false" aria-controls="p-home" data-price="85 $" data-note="à domicile, à partir de, + taxes"><svg class="ic"><use href="#i-home"/></svg>À domicile</button>
   </div>
   <div class="panel">
-   <div class="pbox">
+   <div class="pbox" data-opts="{&quot;studio&quot;: [[60, 75, &quot;https://andresromeromtl.setmore.com/book?step=time-slot&amp;products=798ca9e8-7fd1-4ecd-b51b-6ad927df31b7&amp;type=service&amp;staff=5fbf9d15-8b77-48ee-878e-b87bf0342685&amp;staffSelected=true&quot;], [90, 110, &quot;https://andresromeromtl.setmore.com/book?step=time-slot&amp;products=2c61b5b8-a797-4b4c-9e92-3fffa6523c3c&amp;type=service&amp;staff=5fbf9d15-8b77-48ee-878e-b87bf0342685&amp;staffSelected=true&quot;]], &quot;home&quot;: [[60, 85, &quot;https://andresromeromtl.setmore.com/book?step=time-slot&amp;products=d28c595f-c280-44ab-9c7c-dbdc0e403127&amp;type=service&amp;staff=5fbf9d15-8b77-48ee-878e-b87bf0342685&amp;staffSelected=true&quot;]], &quot;def&quot;: 0}">
     <div class="kicker" style="color:var(--blue2)">Tarif</div>
     <div class="big" id="pbig">75 $</div>
     <p id="pnote">en studio, à partir de, + taxes</p>
     <ul><li><svg class="ic"><use href="#i-plan"/></svg>Programme ajusté à chaque séance</li><li><svg class="ic"><use href="#i-run"/></svg>Programmation à distance possible</li></ul>
-    <a class="btn main" href="https://andresromeromtl.setmore.com/functional?step=time-slot&amp;products=ae071813-7721-48e3-a676-77eee9c08a48&amp;type=service&amp;staff=5fbf9d15-8b77-48ee-878e-b87bf0342685&amp;staffSelected=false">Voir les disponibilités</a>
+    <div class="pdur" role="group" aria-label="Durée"></div>
+    <a class="btn main pbook" href="https://andresromeromtl.setmore.com/functional?step=time-slot&amp;products=ae071813-7721-48e3-a676-77eee9c08a48&amp;type=service&amp;staff=5fbf9d15-8b77-48ee-878e-b87bf0342685&amp;staffSelected=false">Voir les disponibilités</a>
    </div>
    <div class="where" id="p-studio" role="tabpanel" aria-labelledby="t-studio">
     <h3>Deux studios à Montréal</h3>
@@ -151,7 +152,7 @@ document.addEventListener('click', function (e) {
 <section class="band wallband">
  <div class="wrap">
   <div class="head"><h2>À lire aussi</h2><a class="btn ghost" href="/blog/">Tous les articles</a></div>
-  <div class="acards"><a class="acard" href="/blog/recus-massotherapie-assurances/"><div class="thumb"><img src="/img/m-table.webp" alt="" loading="lazy" width="1000" height="667"></div><div class="ab"><span class="tag">Assurances</span><h3>Reçus de massothérapie et assurances : comment ça marche</h3><span class="meta">Lecture de 4 min</span></div></a><a class="acard" href="/blog/douleur-cou-ordinateur/"><div class="thumb"><img src="/img/m-mur.webp" alt="" loading="lazy" width="1000" height="667"></div><div class="ab"><span class="tag">Douleur au travail</span><h3>Douleur au cou après une journée devant l’ordinateur : causes et solutions</h3><span class="meta">Lecture de 5 min</span></div></a></div>
+  <div class="acards" data-swipe><a class="acard" href="/blog/recus-massotherapie-assurances/"><div class="thumb"><img src="/img/m-table.webp" alt="" loading="lazy" width="1000" height="667"></div><div class="ab"><span class="tag">Assurances</span><h3>Reçus de massothérapie et assurances : comment ça marche</h3><span class="meta">Lecture de 4 min</span></div></a><a class="acard" href="/blog/douleur-cou-ordinateur/"><div class="thumb"><img src="/img/m-mur.webp" alt="" loading="lazy" width="1000" height="667"></div><div class="ab"><span class="tag">Douleur au travail</span><h3>Douleur au cou après une journée devant l’ordinateur : causes et solutions</h3><span class="meta">Lecture de 5 min</span></div></a></div>
  </div>
 </section>
 </main>
@@ -169,6 +170,6 @@ document.addEventListener('click', function (e) {
   <div><b>Contact</b><a href="tel:+15142337525">(514) 233-7525</a><a href="https://wa.me/15142337525">WhatsApp</a><a href="https://www.instagram.com/functionalbodymethod">Instagram</a></div>
  </div>
 </footer>
-<script src="/assets/site.js?v=20261217b" defer></script>
+<script src="/assets/site.js?v=20261221a" defer></script>
 </body>
 </html>

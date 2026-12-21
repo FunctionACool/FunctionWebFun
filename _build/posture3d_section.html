@@ -1,0 +1,46 @@
+ <style>
+ #posture3d{padding:clamp(56px,8vw,110px) 0;background:var(--ink);color:#fff}
+ #posture3d h2{font:600 clamp(36px,5.5vw,72px)/.98 Saira,sans-serif;letter-spacing:-.03em;margin:0;color:#fff;max-width:14ch}
+ #posture3d .plede{color:#c9cfe0;font-size:18px;max-width:40ch;margin:16px 0 0}
+ .pgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:clamp(24px,4vw,44px);align-items:center}
+ .pview{position:relative;min-height:clamp(480px,50vw,640px);border-radius:6px;overflow:hidden;background:radial-gradient(55% 45% at 30% 30%,rgba(138,108,255,.22),transparent 70%),radial-gradient(50% 42% at 72% 70%,rgba(55,198,214,.2),transparent 70%),linear-gradient(#141831,#0b0e1f)}
+ .pview canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;opacity:0;transition:opacity .8s}
+ .pview.ready canvas{opacity:1}
+ .pview .v-off{position:absolute;inset:0;display:none;place-items:center;color:#c9cfe0;padding:24px;text-align:center}.pview.no3d .v-off{display:grid}
+ .pctl{display:flex;align-items:center;gap:14px;margin-top:16px}
+ .pctl span{font-weight:600;font-size:14px;color:#c9cfe0}
+ .pslider{flex:1;accent-color:#146afb;height:44px}
+ .pplay{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;cursor:pointer;display:grid;place-items:center}
+ .pplay svg{width:16px;height:16px;fill:currentColor}.pplay .ic-pause{display:none}.pplay[aria-pressed=true] .ic-pause{display:block}.pplay[aria-pressed=true] .ic-play{display:none}
+ .psteps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+ .pstep{border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:16px 18px;transition:border-color .4s,background .4s}
+ .pstep b{display:block;font:600 19px Saira,sans-serif;color:#fff}
+ .pstep p{margin:4px 0 0;color:#c9cfe0;font-size:15px}
+ .pstep.on{border-color:#146afb;background:rgba(20,106,251,.12)}
+ .pcta{margin-top:20px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
+ .pcta a{background:#146afb;color:#fff;text-decoration:none;font-weight:600;padding:13px 24px;border-radius:999px}
+ .pcta span{color:#c9cfe0}
+ @media(max-width:860px){.pgrid{grid-template-columns:minmax(0,1fr)}.pview{min-height:min(120vw,560px)}}
+ </style>
+ <section id="posture3d">
+  <div class="wrap">
+   <h2><span lang="fr">Du déséquilibre à l’alignement.</span><span lang="en">From imbalance to alignment.</span></h2>
+   <p class="plede"><span lang="fr">Glissez pour voir ce que corrige la posturologie. La ligne relie l’oreille, l’épaule, la hanche, le genou et la cheville.</span><span lang="en">Slide to see what posturology corrects. The line joins the ear, shoulder, hip, knee and ankle.</span></p>
+   <div class="pgrid">
+    <div>
+     <div class="pview" data-posture3d><canvas aria-label="Animation 3D : posture avant et après correction"></canvas><div class="v-off"><span lang="fr">Animation 3D non disponible sur cet appareil.</span><span lang="en">3D animation not available on this device.</span></div></div>
+     <div class="pctl"><span><span lang="fr">Avant</span><span lang="en">Before</span></span><input class="pslider" type="range" min="0" max="100" value="0" aria-label="Avant ou après la correction"><span><span lang="fr">Après</span><span lang="en">After</span></span>
+      <button type="button" class="pplay" aria-pressed="true" aria-label="Lecture automatique"><svg class="ic-play" viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg><svg class="ic-pause" viewBox="0 0 16 16"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg></button></div>
+    </div>
+    <div>
+     <ol class="psteps">
+      <li class="pstep" data-from="0.25"><b><span lang="fr">La tête revient au-dessus des épaules</span><span lang="en">The head comes back over the shoulders</span></b><p><span lang="fr">Chaque centimètre vers l’avant charge davantage la nuque.</span><span lang="en">Every centimetre forward loads the neck a little more.</span></p></li>
+      <li class="pstep" data-from="0.55"><b><span lang="fr">Le dos se redresse</span><span lang="en">The back straightens</span></b><p><span lang="fr">Les épaules s’ouvrent, la respiration se libère.</span><span lang="en">The shoulders open and breathing frees up.</span></p></li>
+      <li class="pstep" data-from="0.85"><b><span lang="fr">Le bassin et les genoux se replacent</span><span lang="en">The pelvis and knees settle back</span></b><p><span lang="fr">Le poids retombe sur l’axe : moins de tension dans le bas du dos.</span><span lang="en">Weight falls back on the axis: less tension in the lower back.</span></p></li>
+     </ol>
+     <div class="pcta"><a href="/posturologie/"><span lang="fr">Découvrir la posturologie</span><span lang="en">Discover posturology</span></a><span><span lang="fr">120 $, + taxes</span><span lang="en">$120, + tax</span></span></div>
+    </div>
+   </div>
+   <p style="margin:18px 0 0;font-size:13px;color:#8b92a8"><span lang="fr">Illustration simplifiée, à titre d’exemple. Chaque évaluation est personnelle.</span><span lang="en">Simplified illustration, for example only. Every assessment is personal.</span></p>
+  </div>
+ </section>
