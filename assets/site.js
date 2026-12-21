@@ -193,3 +193,11 @@ document.querySelectorAll('ol.sess').forEach(f => {
   f.addEventListener('touchend', e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 45) go(cur + (dx < 0 ? 1 : -1)); }, { passive: true });
   go(0);
 });
+
+// blog : apparition douce des blocs au défilement
+(() => {
+  if (!document.body.classList.contains('live') || !('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const els = [...document.querySelectorAll('.glass .acard, .live .awide, .live .alayout, .live .final .wrap')];
+  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); setTimeout(() => { e.target.style.transitionDelay = ''; }, 1200); } }), { rootMargin: '0px 0px -8% 0px' });
+  els.forEach((el, i) => { el.classList.add('rv'); el.style.transitionDelay = (el.matches('.acard') ? (i % 3) * 90 : 0) + 'ms'; io.observe(el); });
+})();

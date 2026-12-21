@@ -31,7 +31,7 @@ document.addEventListener('click', function (e) {
 </script>
 """  # Google Analytics, inséré dans chaque page
 TODAY = "2026-12-03"
-ASSET_V = "20261221e"  # changer à chaque modification de site.css / site.js (vide le cache des téléphones)
+ASSET_V = "20261221g"  # changer à chaque modification de site.css / site.js (vide le cache des téléphones)
 
 # url de chaque page, par langue
 URL = {
@@ -575,9 +575,9 @@ def blog_index(lang):
             if fr else "Clear answers on desk pain, posture and sports recovery, by Andrés Romero, Montreal.")
     ld = {"@context": "https://schema.org", "@type": "Blog", "name": "Functional Body Method Blog", "url": SITE + URL["blog"][lang],
           "publisher": {"@id": SITE + "/#business"}}
-    h = head(lang, "blog", title, desc, ld)
+    h = head(lang, "blog", title, desc, ld).replace("<body>", '<body class="live">', 1)
     body = f'''<div class="wrap">
-</div><section class="sband"><div class="wrap">
+</div><div class="livebg" aria-hidden="true"><i></i><i></i><i></i><b></b><b></b></div><section class="lhero"><div class="wrap">
  <nav class="crumbs" aria-label="Fil d’Ariane"><a href="{URL["home"][lang]}">{t["home"]}</a> › Blog</nav>
  <div class="ahead">
   <div class="kicker">Blog</div>
@@ -585,7 +585,7 @@ def blog_index(lang):
   <p class="lede">{"Des réponses claires aux questions que mes clients me posent le plus souvent." if fr else "Clear answers to the questions my clients ask most often."}</p>
  </div>
 </div></section><div class="wrap">
- <div class="acards" style="padding:clamp(40px,5vw,72px) 0 clamp(64px,8vw,120px)">{cards(lang)}</div>
+ <div class="acards glass" style="padding:clamp(8px,2vw,24px) 0 clamp(64px,8vw,120px)">{cards(lang)}</div>
 </div>
 '''
     return h + body + footer(lang)
@@ -728,11 +728,11 @@ def article(lang, key="neck"):
             {"@type": "ListItem", "position": 1, "name": t["home"], "item": SITE + URL["home"][lang]},
             {"@type": "ListItem", "position": 2, "name": "Blog", "item": SITE + URL["blog"][lang]},
             {"@type": "ListItem", "position": 3, "name": a["crumb"], "item": url}]}]}
-    h = head(lang, key, a["seo"], a["desc"], ld)
+    h = head(lang, key, a["seo"], a["desc"], ld).replace("<body>", '<body class="live">', 1)
     toc = "".join(f'<a href="#a{i}">{x}</a>' for i, x in enumerate(a["toc"], 1))
     k, ah, ap, ab = a["aside"]
     body = f'''<div class="wrap">
-</div><section class="sband aband"><div class="wrap">
+</div><div class="livebg" aria-hidden="true"><i></i><i></i><i></i><b></b><b></b></div><section class="lhero aband"><div class="wrap">
  <nav class="crumbs" aria-label="Fil d’Ariane"><a href="{URL["home"][lang]}">{t["home"]}</a> › <a href="{URL["blog"][lang]}">Blog</a> › {a["crumb"]}</nav>
  <div class="ahero">
   <span class="tag">{a["tag"]}</span>
