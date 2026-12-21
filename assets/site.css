@@ -351,3 +351,4 @@ details summary{padding-left:4px}
 .hanim .badge{top:14px;bottom:auto;left:14px}
 @media(max-width:860px){ol.sess.js li::before{display:none}ol.sess.js h3{margin-top:4px}}
 @media(max-width:860px){.hanim .badge{position:static;display:inline-flex;margin-top:12px}}
+.hfig img[src*="sm-ischios"]{object-position:60% 0}

@@ -31,7 +31,7 @@ document.addEventListener('click', function (e) {
 </script>
 """  # Google Analytics, inséré dans chaque page
 TODAY = "2026-12-03"
-ASSET_V = "20261221d"  # changer à chaque modification de site.css / site.js (vide le cache des téléphones)
+ASSET_V = "20261221e"  # changer à chaque modification de site.css / site.js (vide le cache des téléphones)
 
 # url de chaque page, par langue
 URL = {
@@ -231,7 +231,7 @@ def cards(lang):
 # ---------------------------------------------------------------- services
 # photos de séance (variété), par service
 PHOTOS = {
-    "massage": [("/img/sm-ischios.webp", 1400, 933, "Étirement assisté des ischio-jambiers", "Assisted hamstring stretch"),
+    "massage": [("/img/m-hanche.webp", 1100, 733, "Mobilisation de la hanche", "Hip mobilisation"),
                 ("/img/sm-hanche-sourire.webp", 1400, 933, "Mobilisation de la hanche en décubitus latéral", "Side-lying hip mobilisation"),
                 ("/img/s-mollet.webp", 1400, 933, "Massage sportif du mollet", "Sports massage of the calf"),
                 ("/img/sm-hanche.webp", 1400, 933, "Travail profond de la hanche", "Deep hip work"),
@@ -437,8 +437,8 @@ SERVICES = {
                    kicker="Massothérapie sportive à Montréal", h1="Moins de douleur. Plus d’amplitude.",
                    lede="On trouve la cause, puis on la traite en profondeur.",
                    facts=["Reçus RMPQ", "Studio ou domicile", "5,0 ★ Google"],
-                   cta="Réserver une séance", book=BK, img="/img/clinique-v.webp", badge="dès, + taxes",
-                   alt="Andrés Romero, massothérapeute sportif, avec un client sur la table",
+                   cta="Réserver une séance", book=BK, img="/img/sm-ischios.webp", badge="dès, + taxes",
+                   alt="Andrés Romero étire les ischio-jambiers d’un client pendant un massage sportif",
                    tiles_p="Les situations que je traite le plus souvent.",
                    tiles=[dict(spots=[(30, 21)], h="Nuque et épaules", p="Tensions liées au travail assis et au stress."),
                           dict(spots=[(30, 42)], h="Dos et lombaires", p="Raideur au lever, douleur après l’effort."),
@@ -458,8 +458,8 @@ SERVICES = {
                    kicker="Sports massage in Montreal", h1="Less pain. More range.",
                    lede="We find the cause, then treat it in depth.",
                    facts=["RMPQ receipts", "Studio or home", "5.0 ★ Google"],
-                   cta="Book a session", book=BK, img="/img/clinique-v.webp", badge="from, + tax",
-                   alt="Andrés Romero, sports massage therapist, with a client on the table",
+                   cta="Book a session", book=BK, img="/img/sm-ischios.webp", badge="from, + tax",
+                   alt="Andrés Romero stretches a client’s hamstrings during a sports massage",
                    tiles_p="The situations I treat most often.",
                    tiles=[dict(spots=[(30, 21)], h="Neck and shoulders", p="Tension from desk work and stress."),
                           dict(spots=[(30, 42)], h="Back and lower back", p="Morning stiffness, pain after effort."),
