@@ -565,6 +565,16 @@ body.live{background:#090b18}
 .rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
 .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.livebg i,.livebg b{animation:none}.livebg .par{transform:none}.rv{opacity:1;transform:none;transition:none}}
+
+/* mobile : le bouton Réserver visible dès l'ouverture (photo inchangée) */
+@media(max-width:600px){
+ .htext{margin-top:-40vw;display:flex;flex-direction:column}
+ .hero h1 .k{display:inline-block;font-size:11px;letter-spacing:0;text-transform:none;white-space:nowrap;padding:6px 11px;margin-bottom:12px;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+ .hero h1{font-size:clamp(34px,9.8vw,42px)}
+ .hero .cta{order:2;margin-top:16px}
+ .hero .cta .btn.ghost{display:none}
+ .hero .lede{order:3;margin:18px 0 6px;font-size:15px;line-height:1.5}
+}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
