@@ -45,16 +45,32 @@ function setup(root) {
   durs.forEach(d => d.addEventListener('click', () => duration(d)));
   panels.forEach(p => { const ds = [...p.querySelectorAll('.dur')]; if (ds.length) duration(ds.find(d => d.getAttribute('aria-pressed') === 'true') || ds[0]); });
 
+  // posture : de avachie à alignée ; au bout, la posturologie est recommandée
+  const state = { post: 0, onPost: () => {} };
+  const slider = sec.querySelector('.bslider'), reco = sec.querySelector('.zreco'), card = sec.querySelector('.zcard');
+  let recommended = false;
+  if (slider) slider.addEventListener('input', () => {
+    state.post = slider.value / 100; state.onPost();
+    root.style.setProperty('--post', state.post);
+    if (state.post >= .95 && !recommended) {
+      recommended = true; service('posture');
+      sec.querySelector('.zpick')?.setAttribute('hidden', '');
+      names.forEach(n => { n.hidden = true; });
+      if (reco) reco.hidden = false;
+      if (card) { card.classList.remove('reco'); void card.offsetWidth; card.classList.add('reco'); }
+    } else if (state.post < .6 && recommended) { recommended = false; }
+  });
+
   const io = new IntersectionObserver(async es => {
     if (!es[0].isIntersecting) return;
     io.disconnect();
-    try { await start(root, () => sel, f => { onSelect = f; }, show); }
+    try { await start(root, () => sel, f => { onSelect = f; }, show, state); }
     catch (e) { root.classList.add('no3d'); }
   }, { rootMargin: '300px' });
   io.observe(root);
 }
 
-async function start(root, getSel, setOnSelect, show) {
+async function start(root, getSel, setOnSelect, show, state = { post: 1, onPost() {} }) {
   const cv = root.querySelector('canvas');
   const ok = (() => { try { return !!(cv.getContext('webgl2') || cv.getContext('webgl')); } catch { return false; } })();
   if (!ok) throw new Error('no webgl');
@@ -91,8 +107,9 @@ async function start(root, getSel, setOnSelect, show) {
     sheen: .35, sheenColor: new T.Color(0x9fbcff), sheenRoughness: .5,
   });
   const body = new T.Group(); scene.add(body);
+  let grp = null; const tagged = [];
   const add = (geo, k, pos, rot, scl) => {
-    const m = new T.Mesh(geo, mat(k));
+    const m = new T.Mesh(geo, mat(k)); if (grp) tagged.push([m, grp]);
     if (pos) m.position.set(...pos); if (rot) m.rotation.set(...rot); if (scl) m.scale.set(...scl);
     body.add(m); return m;
   };
@@ -111,18 +128,24 @@ async function start(root, getSel, setOnSelect, show) {
   const sph = (rad, k, pos, scl) => add(new T.SphereGeometry(rad, 40, 28), k, pos, null, scl);
 
   // tronc : bassin, taille, cage thoracique, épaules
+  grp = 'upper';
   add(lathe([[0, 0], [.11, .015], [.138, .09], [.14, .2], [.134, .33], [.142, .45], [.165, .6], [.172, .7], [.16, .8], [.11, .9], [.058, .975], [0, 1]], .64),
     'dos', [0, .86, 0], null, [1.16, 1, .66]);
+  grp = 'head';
   limb([[0, 0], [.05, .1], [.048, .6], [.052, .9], [0, 1]], [0, 1.45, -.005], [0, 1.585, .008], 'nuque');      // cou
   sph(.1, 'tete', [0, 1.69, .014], [.84, 1.06, .95]);                                                         // tête
   for (const s of [-1, 1]) {
-    const L = s < 0;
+    const L = s < 0, arm = L ? 'armL' : 'armR';
+    grp = arm;
     sph(.07, L ? 'force' : 'nuque', [.195 * s, 1.42, 0], [1.05, 1, 1]);                                       // deltoïde
+    grp = null;
     sph(.078, L ? 'genou' : 'dos', [.066 * s, .905, -.035], [1, 1, .8]);                                         // fessier
+    grp = arm;
     limb([[0, 0], [.05, .06], [.052, .32], [.044, .78], [.04, .94], [0, 1]], [.205 * s, 1.41, 0], [.247 * s, 1.12, -.012], L ? 'force' : 'coude');
     sph(.04, L ? 'force' : 'coude', [.247 * s, 1.12, -.012]);                                                  // coude
     limb([[0, 0], [.041, .06], [.045, .24], [.034, .8], [.028, .95], [0, 1]], [.247 * s, 1.12, -.012], [.27 * s, .865, .03], L ? 'force' : 'coude');
     sph(.038, L ? 'force' : 'coude', [.273 * s, .825, .036], [.66, 1.35, .9]);                                    // main
+    grp = null;
     limb([[0, 0], [.084, .06], [.088, .22], [.07, .66], [.055, .95], [0, 1]], [.092 * s, .9, 0], [.1 * s, .48, .012], L ? 'genou' : 'cuisse');
     sph(.053, L ? 'genou' : 'cuisse', [.1 * s, .48, .012]);                                                    // genou
     limb([[0, 0], [.05, .05], [.058, .24], [.046, .55], [.032, .88], [0, 1]], [.1 * s, .48, .012], [.1 * s, .075, -.004], L ? 'tibia' : 'recup');
@@ -136,15 +159,29 @@ async function start(root, getSel, setOnSelect, show) {
     const dot = new T.Mesh(sg, new T.MeshBasicMaterial({ color: 0x146afb }));
     const ring = new T.Mesh(rg, new T.MeshBasicMaterial({ color: 0x146afb, transparent: true, opacity: .5, side: T.DoubleSide, depthWrite: false }));
     const hit = new T.Mesh(hg, new T.MeshBasicMaterial({ visible: false })); hit.userData.i = i;
-    g.add(dot, ring, hit); body.add(g); return { dot, ring, hit };
+    g.add(dot, ring, hit); body.add(g); return { dot, ring, hit, g, at: z.at };
   });
+
+  // articulations pour la posture : tronc (pivot au bassin), tête, épaules
+  const upper = new T.Group(); upper.position.set(0, .9, 0); body.add(upper);
+  const headG = new T.Group(); headG.position.set(0, .55, 0); upper.add(headG);
+  const armL = new T.Group(); armL.position.set(-.205, .51, 0); upper.add(armL);
+  const armR = new T.Group(); armR.position.set(.205, .51, 0); upper.add(armR);
+  body.updateMatrixWorld(true);
+  const G = { upper, head: headG, armL, armR };
+  tagged.forEach(([m, k]) => G[k].attach(m));
+  hot.forEach(o => { const [x, y] = o.at;
+    const t = y >= 1.47 ? headG : (Math.abs(x) > .17 && y > .8) ? (x < 0 ? armL : armR) : y > .95 ? upper : null;
+    if (t) t.attach(o.g); });
+  let post = state.post;
 
   const box = root;
   const fit = () => {
     const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return;
     r.setSize(w, h, false); cam.aspect = w / h;
     const narrow = w / h < .85;
-    cam.position.set(0, narrow ? .98 : 1.0, narrow ? 4.6 : 4.1); cam.lookAt(0, .92, 0);
+    const lift = root.querySelector('.pfix') ? .16 : 0;
+    cam.position.set(0, (narrow ? .98 : 1.0) - lift, narrow ? 4.9 : 4.4); cam.lookAt(0, .92 - lift, 0);
     cam.updateProjectionMatrix();
   };
   new ResizeObserver(fit).observe(box); fit();
@@ -152,6 +189,7 @@ async function start(root, getSel, setOnSelect, show) {
   let rot = -.4, vel = 0, target = null, drag = false, lastX = 0, moved = 0, idle = 0;
   const hint = root.querySelector('.hint');
   const hideHint = () => { if (hint) hint.style.opacity = 0; };
+  state.onPost = () => { target = -Math.PI / 2; idle = 0; hideHint(); };
   setOnSelect((i, user) => { target = -Math.atan2(ZONES[i].at[0], ZONES[i].at[2]); if (user) { idle = 0; hideHint(); } });
   cv.addEventListener('pointerdown', e => { drag = true; lastX = e.clientX; moved = 0; vel = 0; target = null; cv.setPointerCapture(e.pointerId); });
   cv.addEventListener('pointermove', e => {
@@ -180,6 +218,10 @@ async function start(root, getSel, setOnSelect, show) {
       else { vel *= .92; rot += vel; if (!reduce && idle > 5 && Math.abs(vel) < .001) rot += dt * .22; }
     }
     body.rotation.y = rot;
+    post += (state.post - post) * Math.min(1, dt * 6);
+    const bad = 1 - post;
+    upper.rotation.x = .17 * bad; headG.rotation.x = .32 * bad; headG.position.z = .04 * bad;
+    armL.rotation.x = armR.rotation.x = -.14 * bad; armL.rotation.z = -.06 * bad; armR.rotation.z = .06 * bad;
     if (!reduce) body.position.y = Math.sin(t * 1.1) * .006;
     const k = getSel() >= 0 ? zoneOf[ZONES[getSel()].k] : '';
     for (const [name, m] of Object.entries(mats)) {

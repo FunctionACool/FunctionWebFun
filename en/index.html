@@ -491,8 +491,80 @@ header.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 .zgo a{background:var(--blue);color:#fff;text-decoration:none;font-weight:600;padding:13px 24px;border-radius:999px}
 .zgo a.more{background:none;padding:13px 0;color:#c9cfe0;text-decoration:underline;text-underline-offset:3px;font-weight:500}
 .zgo span{color:#fff;font-size:15px}
+
+/* posture : curseur sur la figure 3D et recommandation */
+.viewer .hint{top:14px;bottom:auto}
+.pfix{position:absolute;left:14px;right:14px;bottom:14px;z-index:2;padding:8px 14px 4px;border-radius:14px;background:rgba(12,16,36,.55);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:#fff}
+.pfix b{display:block;font:600 14px Figtree,system-ui,sans-serif}
+.prow{display:flex;align-items:center;gap:12px;font-size:13px;color:#c9cfe0}
+.bslider{flex:1;height:40px;accent-color:#8a6cff;cursor:pointer}
+.zreco{margin:0 0 16px;padding:14px 16px;border-radius:12px;background:linear-gradient(135deg,rgba(20,106,251,.22),rgba(138,108,255,.22));border:1px solid rgba(143,179,255,.45);color:#fff;font-size:15px;line-height:1.45}
+.zreco b{color:#9cc0ff}
+.zcard.reco{animation:reco 1.2s ease}
+@keyframes reco{0%{box-shadow:0 0 0 0 rgba(138,108,255,.7)}100%{box-shadow:0 0 0 18px rgba(138,108,255,0)}}
 @media(max-width:860px){.stage3d{grid-template-columns:minmax(0,1fr)}.viewer{min-height:min(118vw,560px)}}
 @media(max-width:480px){.stab{font-size:13px;padding:8px 4px}}
+
+/* ===== accueil : fond vivant continu, contenu en verre ===== */
+body.live{background:#090b18}
+.livebg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;background:#090b18}
+.livebg .par{position:absolute;inset:-20vh 0;will-change:transform;transform:translate3d(0,calc(var(--sp,0)*-18vh),0)}
+.livebg i{position:absolute;border-radius:50%;will-change:transform;animation:ldrift 32s ease-in-out infinite alternate}
+.livebg i:nth-child(1){width:70vmax;height:70vmax;top:-20vmax;right:-25vmax;background:radial-gradient(circle,rgba(138,108,255,.40),rgba(138,108,255,0) 62%)}
+.livebg i:nth-child(2){width:65vmax;height:65vmax;bottom:-22vmax;left:-25vmax;background:radial-gradient(circle,rgba(55,198,214,.28),rgba(55,198,214,0) 62%);animation-duration:38s;animation-delay:-12s}
+.livebg i:nth-child(3){width:50vmax;height:50vmax;top:30%;left:25%;background:radial-gradient(circle,rgba(20,106,251,.24),rgba(20,106,251,0) 62%);animation-duration:44s;animation-delay:-20s}
+.livebg .tint{position:absolute;inset:0;background:radial-gradient(60% 50% at calc(20% + var(--sp,0)*60%) calc(80% - var(--sp,0)*50%),rgba(138,108,255,.16),transparent 70%);transition:background .2s linear}
+.livebg b{position:absolute;left:-20%;width:150%;height:55%;background:url(/assets/header-waves.svg) center/100% 100% no-repeat;opacity:.3;will-change:transform;animation:lflow 46s ease-in-out infinite alternate}
+.livebg b:nth-of-type(1){bottom:-6%}
+.livebg b:nth-of-type(2){top:-8%;transform:scaleY(-1);opacity:.16;animation-name:lflow2;animation-duration:58s}
+@keyframes ldrift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(-8vmax,6vmax) scale(1.12)}100%{transform:translate(6vmax,-5vmax) scale(.94)}}
+@keyframes lflow{from{transform:translateX(0)}to{transform:translateX(-18%)}}
+@keyframes lflow2{from{transform:scaleY(-1) translateX(-16%)}to{transform:scaleY(-1) translateX(0)}}
+.live main{color:#fff;--line:rgba(255,255,255,.14);--mute:#aab2cc;--wall:rgba(255,255,255,.06)}
+.live main>section:not(.hero){background:transparent!important}
+.live .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:clamp(90px,14vh,180px);background:linear-gradient(180deg,rgba(9,11,24,0),#090b18);z-index:0;pointer-events:none}
+.live .qstrip{border-top:0}
+.live .lede,.live .pnote,.live .pd,.live main p{color:#c9cfe0}
+.live main h1,.live main h2,.live main h3,.live main h4{color:#fff}
+.live .btn.ghost{border-color:rgba(255,255,255,.45);color:#fff}.live .btn.ghost:hover{background:#fff;color:#090b18}
+/* verre commun */
+.live .card,.live .extra>div,.live .fcard,.live .zcard,.live .locs>div,.live #avis .rgrid>figure,.live .ptile,.live .final .wrap{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(16px) saturate(140%);backdrop-filter:blur(16px) saturate(140%);box-shadow:0 24px 60px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.1);border-radius:16px}
+.live .card,.live .fcard{transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s,border-color .45s}
+.live .card:hover,.live .fcard:hover{transform:translateY(-6px);border-color:rgba(143,179,255,.45);box-shadow:0 34px 80px rgba(0,0,0,.4),0 0 50px rgba(138,108,255,.18)}
+.live .card img,.live .fcard img{border-radius:12px 12px 0 0}
+/* 3D */
+.live .viewer{background:radial-gradient(55% 45% at 30% 28%,rgba(138,108,255,.32),transparent 70%),radial-gradient(50% 42% at 74% 76%,rgba(55,198,214,.20),transparent 70%),linear-gradient(160deg,rgba(24,29,62,.85),rgba(10,13,30,.85));border:1px solid rgba(255,255,255,.14);border-radius:18px;box-shadow:0 30px 80px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.1)}
+.live .viewer .hint{background:rgba(12,16,36,.6);color:#c9cfe0;border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.live .zcard{border-radius:18px}
+/* méthode */
+.live .node{box-shadow:0 0 0 6px #0c1028;background:#1b2140}
+.live .fstep:first-child .node{background:#146afb}
+.live .flow::before{background:linear-gradient(90deg,#146afb,rgba(255,255,255,.16))}
+.live .chips span{background:rgba(255,255,255,.1);color:#fff}
+.live .fbody p{color:#c9cfe0}
+.live .ftab{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14);color:#aab2cc}
+.live .ftab b{background:rgba(255,255,255,.1);color:#fff}
+.live .ftab[aria-selected="true"]{border-color:rgba(143,179,255,.6);color:#fff}
+.live .mfoot{border-top-color:rgba(255,255,255,.14)}
+/* tuiles, galerie, avis, infos */
+.live .ptile{color:#fff}.live .ptile .fig{color:#fff}.live .ptile:hover{background:rgba(255,255,255,.12)}
+.live .cbtn{background:rgba(255,255,255,.06);color:#fff;border-color:rgba(255,255,255,.3)}.live .cbtn:hover:not(:disabled){background:#fff;color:#090b18}
+.live .rscore strong,.live .rtag{color:#fff}.live .rscore:hover span{color:#fff}
+.live #avis .rgrid>figure{padding:24px}
+.live .rgrid{gap:16px}
+.live #avis blockquote{color:#e6e9f5}
+.live .ihandle{color:#fff}
+.live details{border-color:rgba(255,255,255,.14)}
+.live .locs>div{border-radius:16px}
+.live .prac div{border-top-color:rgba(255,255,255,.3)}
+.live .hours th,.live .hours td{color:#e6e9f5}
+.live .final .wrap{padding:clamp(28px,4vw,48px);width:calc(100% - 2*max(5vw,20px));max-width:calc(1280px - 2*max(5vw,20px))}
+.live .final .btn.main{background:#146afb;color:#fff}
+.live .sdots button{background:rgba(255,255,255,.25)}
+/* apparition douce */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.livebg i,.livebg b{animation:none}.livebg .par{transform:none}.rv{opacity:1;transform:none;transition:none}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -515,7 +587,8 @@ header.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 ]}
 </script>
 </head>
-<body>
+<body class="live">
+<div class="livebg" aria-hidden="true"><div class="par"><i></i><i></i><i></i><b></b><b></b></div><div class="tint"></div></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
  <symbol id="body" viewBox="0 0 60 100"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="30" cy="9" r="6.5"/><path d="M30 16v38M17 22h26M17 22l-4 20-2 14M43 22l4 20 2 14M23 54h14M24 54l-1 22-1 20M36 54l1 22 1 20"/></g></symbol>
  <symbol id="i-hand" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M8 12V5.5a1.5 1.5 0 0 1 3 0V11m0-6.5a1.5 1.5 0 0 1 3 0V11m0-5a1.5 1.5 0 0 1 3 0V12m0-3a1.5 1.5 0 0 1 3 0v5c0 4-3 7-7 7h-1.5c-2.5 0-4-1.3-5.2-3.3L3.6 14.5A1.5 1.5 0 0 1 6.2 13L8 15"/></symbol>
@@ -595,10 +668,11 @@ header.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
      <canvas aria-label="Silhouette 3D : glissez pour tourner, touchez un point bleu"></canvas>
      <div class="hint"><span lang="fr">Glissez pour tourner, touchez un point bleu</span><span lang="en">Drag to turn, tap a blue dot</span></div>
      <div class="v-off"><span lang="fr">Choisissez votre soin à droite.</span><span lang="en">Choose your treatment on the right.</span></div>
+     <div class="pfix"><b><span lang="fr">Corrigez la posture</span><span lang="en">Fix the posture</span></b><div class="prow"><span><span lang="fr">Avachie</span><span lang="en">Slouched</span></span><input class="bslider" type="range" min="0" max="100" value="0" aria-label="Redresser la posture / Straighten the posture"><span><span lang="fr">Alignée</span><span lang="en">Aligned</span></span></div></div>
     </div>
     <div class="zside">
      <div class="zcard" aria-live="polite">
-      <p class="zlabel"><span class="zpick"><span lang="fr">Touchez un point bleu sur le corps, puis choisissez votre soin.</span><span lang="en">Tap a blue dot on the body, then choose your treatment.</span></span><span class="zname" data-i="0" data-svc="massage" hidden><span lang="fr">Zone : </span><span lang="en">Area: </span><b><span lang="fr">Nuque et épaules</span><span lang="en">Neck and shoulders</span></b></span><span class="zname" data-i="1" data-svc="massage" hidden><span lang="fr">Zone : </span><span lang="en">Area: </span><b><span lang="fr">Dos et lombaires</span><span lang="en">Back and lower back</span></b></span><span class="zname" data-i="2" data-svc="massage" hidden><span lang="fr">Zone : </span><span lang="en">Area: </span><b><span lang="fr">Coude et poignet</span><span lang="en">Elbow and wrist</span></b></span><span class="zname" data-i="3" data-svc="posture" hidden><span lang="fr">Zone : </span><span lang="en">Area: </span><b><span lang="fr">Hanches et genoux</span><span lang="en">Hips and knees</span></b></span><span class="zname" data-i="4" data-svc="massage" hidden><span lang="fr">Zone : </span><span lang="en">Area: </span><b><span lang="fr">Récupération sportive</span><span lang="en">Sports recovery</span></b></span><span class="zname" data-i="5" data-svc="training" hidden><span lang="fr">Zone : </span><span lang="en">Area: </span><b><span lang="fr">Force et performance</span><span lang="en">Strength and performance</span></b></span></p>
+      <p class="zlabel"><span class="zpick"><span lang="fr">Touchez un point bleu sur le corps, puis choisissez votre soin.</span><span lang="en">Tap a blue dot on the body, then choose your treatment.</span></span><span class="zname" data-i="0" data-svc="massage" hidden><span lang="fr">Zone : </span><span lang="en">Area: </span><b><span lang="fr">Nuque et épaules</span><span lang="en">Neck and shoulders</span></b></span><span class="zname" data-i="1" data-svc="massage" hidden><span lang="fr">Zone : </span><span lang="en">Area: </span><b><span lang="fr">Dos et lombaires</span><span lang="en">Back and lower back</span></b></span><span class="zname" data-i="2" data-svc="massage" hidden><span lang="fr">Zone : </span><span lang="en">Area: </span><b><span lang="fr">Coude et poignet</span><span lang="en">Elbow and wrist</span></b></span><span class="zname" data-i="3" data-svc="posture" hidden><span lang="fr">Zone : </span><span lang="en">Area: </span><b><span lang="fr">Hanches et genoux</span><span lang="en">Hips and knees</span></b></span><span class="zname" data-i="4" data-svc="massage" hidden><span lang="fr">Zone : </span><span lang="en">Area: </span><b><span lang="fr">Récupération sportive</span><span lang="en">Sports recovery</span></b></span><span class="zname" data-i="5" data-svc="training" hidden><span lang="fr">Zone : </span><span lang="en">Area: </span><b><span lang="fr">Force et performance</span><span lang="en">Strength and performance</span></b></span></p><p class="zreco" hidden><span lang="fr"><b>Posture corrigée.</b> Pour qu’elle tienne au quotidien, la posturologie est recommandée pour vous.</span><span lang="en"><b>Posture fixed.</b> To make it last day to day, posturology is recommended for you.</span></p>
       <div class="stabs" role="tablist" aria-label="Soins"><button type="button" class="stab" role="tab" data-s="massage" aria-selected="true"><span lang="fr">Massage sportif</span><span lang="en">Sports massage</span></button><button type="button" class="stab" role="tab" data-s="posture" aria-selected="false"><span lang="fr">Posturologie</span><span lang="en">Posturology</span></button><button type="button" class="stab" role="tab" data-s="training" aria-selected="false"><span lang="fr">Entraînement</span><span lang="en">Training</span></button></div>
       <div class="spanel" data-s="massage">
        <h3><span lang="fr">Massothérapie sportive</span><span lang="en">Sports massage</span></h3>
@@ -627,52 +701,7 @@ header.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
    <div class="forwho"><span class="fl"><span lang="fr">Conçu pour</span><span lang="en">Built for</span></span><span class="pill"><span lang="fr">Salles de marché</span><span lang="en">Trading floors</span></span><span class="pill"><span lang="fr">Développeurs</span><span lang="en">Developers</span></span><span class="pill"><span lang="fr">Athlètes d’endurance</span><span lang="en">Endurance athletes</span></span><span class="pill"><span lang="fr">Professionnels pressés</span><span lang="en">Busy professionals</span></span></div>
   </div>
  </section>
- <style>
- #posture3d{padding:clamp(56px,8vw,110px) 0;background:var(--ink);color:#fff}
- #posture3d h2{font:600 clamp(36px,5.5vw,72px)/.98 Saira,sans-serif;letter-spacing:-.03em;margin:0;color:#fff;max-width:14ch}
- #posture3d .plede{color:#c9cfe0;font-size:18px;max-width:40ch;margin:16px 0 0}
- .pgrid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:clamp(24px,4vw,44px);align-items:center}
- .pview{position:relative;min-height:clamp(480px,50vw,640px);border-radius:6px;overflow:hidden;background:radial-gradient(55% 45% at 30% 30%,rgba(138,108,255,.22),transparent 70%),radial-gradient(50% 42% at 72% 70%,rgba(55,198,214,.2),transparent 70%),linear-gradient(#141831,#0b0e1f)}
- .pview canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y;opacity:0;transition:opacity .8s}
- .pview.ready canvas{opacity:1}
- .pview .v-off{position:absolute;inset:0;display:none;place-items:center;color:#c9cfe0;padding:24px;text-align:center}.pview.no3d .v-off{display:grid}
- .pctl{display:flex;align-items:center;gap:14px;margin-top:16px}
- .pctl span{font-weight:600;font-size:14px;color:#c9cfe0}
- .pslider{flex:1;accent-color:#146afb;height:44px}
- .pplay{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:none;color:#fff;cursor:pointer;display:grid;place-items:center}
- .pplay svg{width:16px;height:16px;fill:currentColor}.pplay .ic-pause{display:none}.pplay[aria-pressed=true] .ic-pause{display:block}.pplay[aria-pressed=true] .ic-play{display:none}
- .psteps{list-style:none;margin:0;padding:0;display:grid;gap:12px}
- .pstep{border:1px solid rgba(255,255,255,.14);border-radius:10px;padding:16px 18px;transition:border-color .4s,background .4s}
- .pstep b{display:block;font:600 19px Saira,sans-serif;color:#fff}
- .pstep p{margin:4px 0 0;color:#c9cfe0;font-size:15px}
- .pstep.on{border-color:#146afb;background:rgba(20,106,251,.12)}
- .pcta{margin-top:20px;display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center}
- .pcta a{background:#146afb;color:#fff;text-decoration:none;font-weight:600;padding:13px 24px;border-radius:999px}
- .pcta span{color:#c9cfe0}
- @media(max-width:860px){.pgrid{grid-template-columns:minmax(0,1fr)}.pview{min-height:min(120vw,560px)}}
- </style>
- <section id="posture3d">
-  <div class="wrap">
-   <h2><span lang="fr">Du déséquilibre à l’alignement.</span><span lang="en">From imbalance to alignment.</span></h2>
-   <p class="plede"><span lang="fr">Glissez pour voir ce que corrige la posturologie. La ligne relie l’oreille, l’épaule, la hanche, le genou et la cheville.</span><span lang="en">Slide to see what posturology corrects. The line joins the ear, shoulder, hip, knee and ankle.</span></p>
-   <div class="pgrid">
-    <div>
-     <div class="pview" data-posture3d><canvas aria-label="Animation 3D : posture avant et après correction"></canvas><div class="v-off"><span lang="fr">Animation 3D non disponible sur cet appareil.</span><span lang="en">3D animation not available on this device.</span></div></div>
-     <div class="pctl"><span><span lang="fr">Avant</span><span lang="en">Before</span></span><input class="pslider" type="range" min="0" max="100" value="0" aria-label="Avant ou après la correction"><span><span lang="fr">Après</span><span lang="en">After</span></span>
-      <button type="button" class="pplay" aria-pressed="true" aria-label="Lecture automatique"><svg class="ic-play" viewBox="0 0 16 16"><path d="M4 2l10 6-10 6z"/></svg><svg class="ic-pause" viewBox="0 0 16 16"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg></button></div>
-    </div>
-    <div>
-     <ol class="psteps">
-      <li class="pstep" data-from="0.25"><b><span lang="fr">La tête revient au-dessus des épaules</span><span lang="en">The head comes back over the shoulders</span></b><p><span lang="fr">Chaque centimètre vers l’avant charge davantage la nuque.</span><span lang="en">Every centimetre forward loads the neck a little more.</span></p></li>
-      <li class="pstep" data-from="0.55"><b><span lang="fr">Le dos se redresse</span><span lang="en">The back straightens</span></b><p><span lang="fr">Les épaules s’ouvrent, la respiration se libère.</span><span lang="en">The shoulders open and breathing frees up.</span></p></li>
-      <li class="pstep" data-from="0.85"><b><span lang="fr">Le bassin et les genoux se replacent</span><span lang="en">The pelvis and knees settle back</span></b><p><span lang="fr">Le poids retombe sur l’axe : moins de tension dans le bas du dos.</span><span lang="en">Weight falls back on the axis: less tension in the lower back.</span></p></li>
-     </ol>
-     <div class="pcta"><a href="/en/posturology/"><span lang="fr">Découvrir la posturologie</span><span lang="en">Discover posturology</span></a><span><span lang="fr">120 $, + taxes</span><span lang="en">$120, + tax</span></span></div>
-    </div>
-   </div>
-   <p style="margin:18px 0 0;font-size:13px;color:#8b92a8"><span lang="fr">Illustration simplifiée, à titre d’exemple. Chaque évaluation est personnelle.</span><span lang="en">Simplified illustration, for example only. Every assessment is personal.</span></p>
-  </div>
- </section>
+
 
 
  <section class="dark band" id="services">
@@ -697,7 +726,7 @@ header.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
      </div>
     </article>
     <article class="card">
-     <figure><img src="../img/m-mur.webp" width="1000" height="667" loading="lazy" style="object-position:50% 30%" alt="Évaluation posturale contre le mur"><figcaption class="badge"><b><span lang="fr">120 $</span><span lang="en">$120</span></b><span lang="fr">dès, + taxes</span><span lang="en">from, + tax</span></figcaption></figure>
+     <figure><img src="../img/posturologie-abstrait.webp" width="1200" height="750" loading="lazy" style="object-position:50% 50%" alt="Figure 3D alignée : oreille, épaule, hanche, genou et cheville sur la même ligne"><figcaption class="badge"><b><span lang="fr">120 $</span><span lang="en">$120</span></b><span lang="fr">dès, + taxes</span><span lang="en">from, + tax</span></figcaption></figure>
      <div class="cbody">
       <div class="kicker"><span lang="fr">Posturologie</span><span lang="en">Posturology</span></div>
       <h3><span lang="fr">Trouver la cause</span><span lang="en">Find the cause</span></h3>
@@ -890,8 +919,7 @@ header.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 </footer>
 
 <script src="/assets/site.js?v=20261221g" defer></script>
-<script type="module" src="/assets/body3d.js?v=20261220c"></script>
-<script type="module" src="/assets/posture3d.js?v=20261220b"></script>
+<script type="module" src="/assets/body3d.js?v=20261221b"></script>
 <script>
 // méthode : sur mobile, les 3 étapes deviennent un sélecteur (toucher ou glisser)
 (()=>{const f=document.querySelector('#methode .flow');if(!f)return;const st=[...f.querySelectorAll('.fstep')];if(st.length<2)return;
@@ -920,6 +948,17 @@ const t=document.querySelector('#infos .hours');if(t){const rows=[...t.rows],i=(
  b.onclick=()=>{t.classList.toggle('fold');lab()};t.after(b);
  const s=()=>b.hidden=!mq.matches;mq.addEventListener('change',s);s();}
 })();
+</script>
+<script>
+// accueil : le fond suit le défilement en douceur, les blocs apparaissent au passage
+(()=>{const r=document.documentElement,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;let tg=0,cur=0,raf=0;
+const f=()=>{const m=r.scrollHeight-innerHeight;tg=m>0?scrollY/m:0;if(!raf)raf=requestAnimationFrame(step)};
+const step=()=>{cur+=(tg-cur)*.08;r.style.setProperty('--sp',cur.toFixed(4));if(Math.abs(tg-cur)>.0005)raf=requestAnimationFrame(step);else raf=0};
+if(!rm){addEventListener('scroll',f,{passive:true});f();}
+if(rm||!('IntersectionObserver' in window))return;
+const els=[...document.querySelectorAll('.stage3d,.scar,.extra>div,.fstep,.mission .wrap,.carousel:not(.scar),#avis .rfeat,#avis .rgrid>figure,.igrid,.about,#faq .wrap,.locs>div,.prac>div,.final .wrap')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);setTimeout(()=>{e.target.style.transitionDelay=''},1300)}}),{rootMargin:'0px 0px -8% 0px'});
+els.forEach(el=>{const sib=el.parentElement?[...el.parentElement.children].indexOf(el):0;el.classList.add('rv');el.style.transitionDelay=(Math.min(sib,3)*90)+'ms';io.observe(el)});})();
 </script>
 </body>
 </html>
