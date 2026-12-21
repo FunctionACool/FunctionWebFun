@@ -175,6 +175,25 @@ async function start(root, getSel, setOnSelect, show, state = { post: 1, onPost(
     if (t) t.attach(o.g); });
   let post = state.post;
 
+  // visage : triste quand la posture est avachie, souriant quand elle est alignée
+  const ink = new T.MeshStandardMaterial({ color: 0x1b2140, roughness: .5 });
+  const blush = new T.MeshBasicMaterial({ color: 0xff8fb3, transparent: true, opacity: 0, depthWrite: false });
+  const face = new T.Group(); face.position.set(0, 1.69, .014); body.add(face); body.updateMatrixWorld(true);
+  const eyes = [-1, 1].map(s => { const e = new T.Mesh(new T.SphereGeometry(.0105, 16, 12), ink); e.position.set(.03 * s, .022, .088); e.scale.z = .5; face.add(e); return e; });
+  const brows = [-1, 1].map(s => { const g = new T.Group(); g.position.set(.031 * s, .046, .084); const c = new T.Mesh(new T.CapsuleGeometry(.0035, .018, 4, 8), ink); c.rotation.z = Math.PI / 2; g.add(c); face.add(g); return g; });
+  const cheeks = [-1, 1].map(s => { const c = new T.Mesh(new T.CircleGeometry(.013, 20), blush); c.position.set(.048 * s, -.006, .083); c.rotation.y = .5 * s; face.add(c); return c; });
+  const mouth = new T.Mesh(new T.TorusGeometry(.024, .0048, 10, 28, Math.PI), ink); mouth.position.set(0, -.034, .088); face.add(mouth);
+  headG.attach(face);
+  const drawFace = g => {
+    const b = 1 - g, sign = g < .5 ? 1 : -1, mag = Math.max(.14, Math.abs(1 - 2 * g)) * .8;
+    mouth.scale.set(1, sign * mag, 1); mouth.position.y = -.034 - (sign < 0 ? -.012 * mag : .012 * mag) + .004;
+    eyes.forEach(e => { e.scale.y = 1 - .38 * g; });
+    brows[0].rotation.z = .4 * b; brows[1].rotation.z = -.4 * b;
+    brows.forEach(br => { br.position.y = .046 + .006 * g; });
+    blush.opacity = .55 * Math.max(0, (g - .55) / .45);
+  };
+  drawFace(post);
+
   const box = root;
   const fit = () => {
     const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return;
@@ -189,7 +208,7 @@ async function start(root, getSel, setOnSelect, show, state = { post: 1, onPost(
   let rot = -.4, vel = 0, target = null, drag = false, lastX = 0, moved = 0, idle = 0;
   const hint = root.querySelector('.hint');
   const hideHint = () => { if (hint) hint.style.opacity = 0; };
-  state.onPost = () => { target = -Math.PI / 2; idle = 0; hideHint(); };
+  state.onPost = () => { target = -.62; idle = 0; hideHint(); };
   setOnSelect((i, user) => { target = -Math.atan2(ZONES[i].at[0], ZONES[i].at[2]); if (user) { idle = 0; hideHint(); } });
   cv.addEventListener('pointerdown', e => { drag = true; lastX = e.clientX; moved = 0; vel = 0; target = null; cv.setPointerCapture(e.pointerId); });
   cv.addEventListener('pointermove', e => {
@@ -221,6 +240,7 @@ async function start(root, getSel, setOnSelect, show, state = { post: 1, onPost(
     post += (state.post - post) * Math.min(1, dt * 6);
     const bad = 1 - post;
     upper.rotation.x = .17 * bad; headG.rotation.x = .32 * bad; headG.position.z = .04 * bad;
+    drawFace(post);
     armL.rotation.x = armR.rotation.x = -.14 * bad; armL.rotation.z = -.06 * bad; armR.rotation.z = .06 * bad;
     if (!reduce) body.position.y = Math.sin(t * 1.1) * .006;
     const k = getSel() >= 0 ? zoneOf[ZONES[getSel()].k] : '';
