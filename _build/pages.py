@@ -220,9 +220,9 @@ POSTS = {
 }
 
 
-def cards(lang):
+def cards(lang, limit=None):
     out = ""
-    for p in POSTS[lang]:
+    for p in POSTS[lang][:limit]:
         out += (f'<a class="acard" href="{URL[p["key"]][lang]}"><div class="thumb"><img src="{p["img"]}" alt="" loading="lazy" width="1000" height="667"></div>'
                 f'<div class="ab"><span class="tag">{p["tag"]}</span><h3>{p["title"]}</h3><span class="meta">{T[lang]["read"]} {p["mins"]}</span></div></a>')
     return out
@@ -423,7 +423,7 @@ def service(lang, key, d):
 <section class="band wallband">
  <div class="wrap">
   <div class="head"><h2>{t["read_also"]}</h2><a class="btn ghost" href="{URL["blog"][lang]}">{t["all_posts"]}</a></div>
-  <div class="acards" data-swipe>{cards(lang)}</div>
+  <div class="acards" data-swipe>{cards(lang, 3)}</div>
  </div>
 </section>
 '''
@@ -714,6 +714,29 @@ RECUS = {
 
 ARTICLES = {"neck": ARTICLE, "recus": RECUS}
 
+# ---------------------------------------------------------------- articles en fichiers (_build/articles/*.json)
+# Un fichier par article (FR + EN). Les plus récents s’affichent en premier sur le blog. Voir _build/articles/README.md.
+def _load_articles():
+    import glob, json
+    files = sorted(glob.glob(os.path.join(os.path.dirname(__file__), "articles", "*.json")))
+    items = [json.load(open(f, encoding="utf-8")) for f in files]
+    items.sort(key=lambda d: d["date"])
+    for d in items:
+        k = d["key"]
+        URL[k] = d["url"]
+        ARTICLES[k] = {}
+        for lang in ("fr", "en"):
+            a = dict(d[lang])
+            a.setdefault("role", "thérapeute manuel et coach de performance" if lang == "fr" else "manual therapist and performance coach")
+            a.setdefault("author", ARTICLE[lang]["author"])
+            a.update(img=d["img"], w=d["w"], h=d["h"], date=d["date"], svc=d.get("svc", "massage"))
+            a["aside"] = tuple(a["aside"])
+            ARTICLES[k][lang] = a
+            POSTS[lang].insert(0, dict(key=k, tag=a["tag"], mins=a["mins"], img=d["img"], title=a["title"]))
+
+
+_load_articles()
+
 
 def article(lang, key="neck"):
     t = T[lang]
@@ -721,7 +744,7 @@ def article(lang, key="neck"):
     url = SITE + URL[key][lang]
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "Article", "headline": a["title"], "description": a["desc"], "inLanguage": "fr-CA" if lang == "fr" else "en-CA",
-         "image": SITE + a["img"], "datePublished": TODAY, "dateModified": TODAY, "mainEntityOfPage": url,
+         "image": SITE + a["img"], "datePublished": a.get("date", TODAY), "dateModified": a.get("date", TODAY), "mainEntityOfPage": url,
          "author": {"@type": "Person", "@id": SITE + "/#andres", "name": "Andrés Romero"},
          "publisher": {"@id": SITE + "/#business"}},
         {"@type": "BreadcrumbList", "itemListElement": [
@@ -751,7 +774,7 @@ def article(lang, key="neck"):
    <div class="kicker" style="color:var(--blue2);margin:0">{k}</div>
    <h3>{ah}</h3>
    <p>{ap}</p>
-   <a class="btn main" href="{URL["massage"][lang]}">{ab}</a>
+   <a class="btn main" href="{URL[a.get("svc", "massage")][lang]}">{ab}</a>
   </aside>
  </div>
 </div>

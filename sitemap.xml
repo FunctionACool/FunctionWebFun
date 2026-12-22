@@ -96,4 +96,28 @@
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.functionalbodymethod.com/parcours-postural/"/>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.functionalbodymethod.com/en/postural-program/"/>
   </url>
+  <url>
+    <loc>https://www.functionalbodymethod.com/blog/courbatures-entrainement/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.functionalbodymethod.com/blog/courbatures-entrainement/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.functionalbodymethod.com/en/blog/muscle-soreness-training/"/>
+  </url>
+  <url>
+    <loc>https://www.functionalbodymethod.com/en/blog/muscle-soreness-training/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.functionalbodymethod.com/blog/courbatures-entrainement/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.functionalbodymethod.com/en/blog/muscle-soreness-training/"/>
+  </url>
+  <url>
+    <loc>https://www.functionalbodymethod.com/blog/echauffement-10-minutes/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.functionalbodymethod.com/blog/echauffement-10-minutes/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.functionalbodymethod.com/en/blog/10-minute-warm-up/"/>
+  </url>
+  <url>
+    <loc>https://www.functionalbodymethod.com/en/blog/10-minute-warm-up/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.functionalbodymethod.com/blog/echauffement-10-minutes/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.functionalbodymethod.com/en/blog/10-minute-warm-up/"/>
+  </url>
 </urlset>
