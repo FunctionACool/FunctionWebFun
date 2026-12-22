@@ -138,12 +138,13 @@ function setup(root) {
     if (ans.length === 0) { box.innerHTML = `<p class="dkick"><i class="dpin"></i>${z.n}</p><p class="dcause"><b>${TX.why}</b> ${z.t}</p><h3 class="dq">${TX.since}</h3>${opts(TX.s)}`; return; }
     if (ans.length === 1) { box.innerHTML = `<p class="dkick"><i class="dpin"></i>${z.n} · ${TX.s[ans[0]].toLowerCase()}</p><h3 class="dq">${TX.goal}</h3>${opts(TX.g)}`; return; }
     const [since, goal] = ans;
-    const key = goal === 1 ? 'bil' : goal === 2 ? (since === 0 ? 't60' : 'bil') : (since === 2 ? 'm90' : 'm60');
+    const key = goal === 1 ? 'bil' : goal === 2 ? (since === 2 ? 't90' : 't60') : (since === 2 ? 'm90' : 'm60');
     const why = {
       m60: en ? `We release ${z.la} and work on ${z.c}, where it usually starts.` : `On relâche ${z.la} et on travaille ${z.c}, là où ça commence souvent.`,
       m90: en ? `After months, 90 minutes leave time to treat ${z.la} and the whole chain behind it, including ${z.c}.` : `Après plusieurs mois, 90 minutes laissent le temps de traiter ${z.la} et toute la chaîne qui y mène, dont ${z.c}.`,
       bil: en ? `To fix it for good, we find out why ${z.la} compensates, then correct ${z.c}.` : `Pour régler ça pour de bon, on trouve pourquoi ${z.la} compense, puis on corrige ${z.c}.`,
       t60: en ? `We strengthen ${z.c} so ${z.la} stops taking the load.` : `On renforce ${z.c} pour que ${z.la} arrête d’encaisser.`,
+      t90: en ? `After months, 90 minutes leave time to rebuild ${z.c} step by step, so ${z.la} stops taking the load.` : `Après plusieurs mois, 90 minutes laissent le temps de reconstruire ${z.c} pas à pas, pour que ${z.la} arrête d’encaisser.`,
     }[key];
     result(key, why, `${TX.hi}${en ? 'I have pain ' + z.au : 'j’ai mal ' + z.au} ${TX.since2[since]}. ${en ? 'Goal' : 'Objectif'} : ${TX.g[goal].toLowerCase()}.`);
   }
