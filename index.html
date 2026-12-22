@@ -607,6 +607,35 @@ body.live{background:#090b18}
 .ztag.sel{background:#ff5a6e;border-color:#ff5a6e}
 .viewer.m-post .pfix{border-color:rgba(143,179,255,.5);box-shadow:0 0 0 4px rgba(138,108,255,.15)}
 @media(max-width:860px){.vm{min-height:36px;padding:0 12px;font-size:13px}.ztag{font-size:11px;padding:3px 8px}}
+
+/* mini-évaluation dans la fiche */
+.zcard.diaging>.zlabel,.zcard.diaging>.zreco,.zcard.diaging>.stabs,.zcard.diaging>.spanel,.zcard.diaging>.dperf{display:none!important}
+.diag{display:flex;flex-direction:column;gap:10px;animation:fin .35s ease}
+.diag[hidden]{display:none}
+.dkick{margin:0;display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:#ff8a9a;text-transform:none}
+.dkick:first-letter{text-transform:uppercase}
+.dpin{width:9px;height:9px;border-radius:50%;background:#ff5a6e;box-shadow:0 0 0 3px rgba(255,90,110,.3)}
+.dcause{margin:0;padding:12px 14px;border-radius:12px;background:rgba(55,198,214,.1);border:1px solid rgba(55,198,214,.35);color:#e6f7fa;font-size:15px;line-height:1.45}
+.dcause b{color:#6fe0ec}
+.dq,.dtitle{margin:6px 0 2px;font:600 clamp(22px,2.4vw,28px)/1.1 Saira,sans-serif;color:#fff}
+.dopts{display:grid;gap:8px}
+.dopt{min-height:46px;padding:0 16px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.04);color:#fff;font:600 15px Figtree,system-ui,sans-serif;text-align:left;cursor:pointer;transition:background .2s,border-color .2s}
+.dopt:hover,.dopt:focus-visible{background:rgba(20,106,251,.25);border-color:#146afb}
+.dprice2{margin:0;color:#fff;font-weight:600}
+.dwhy{margin:0;color:#c9cfe0;font-size:15px;line-height:1.5}
+.dacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.dbtn,.dwa{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:600;text-decoration:none}
+.dbtn{background:#146afb;color:#fff}
+.dwa{border:1px solid rgba(255,255,255,.4);color:#fff}
+.dwa::before{content:"";width:16px;height:16px;margin-right:8px;border-radius:50%;background:#25d366}
+.dlinks{display:flex;gap:18px;flex-wrap:wrap}
+.dlink{background:none;border:0;padding:6px 0;color:#c9cfe0;text-decoration:underline;text-underline-offset:3px;font:500 14px Figtree,system-ui,sans-serif;cursor:pointer}
+.dperf{align-self:flex-start;margin-top:14px;padding:8px 0;background:none;border:0;color:#8fb3ff;font:600 14px Figtree,system-ui,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.ctag{position:absolute;left:0;top:0;z-index:4;pointer-events:none;opacity:0;transition:opacity .3s;display:flex;flex-direction:column;gap:2px;padding:8px 14px;border-radius:12px;background:#37c6d6;color:#062a30;font:700 15px/1.15 Figtree,system-ui,sans-serif;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.45),0 0 0 4px rgba(55,198,214,.25)}
+.ctag small{font-size:11px;font-weight:600;letter-spacing:.02em;opacity:.8}
+.ctag.on{opacity:1}
+.ztag.perf{border-color:rgba(143,179,255,.7);background:rgba(20,106,251,.35)}
+@media(max-width:860px){.dq,.dtitle{font-size:22px}.dopt{min-height:42px;font-size:14px}.dcause,.dwhy{font-size:14px}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -961,7 +990,7 @@ body.live{background:#090b18}
 </footer>
 
 <script src="/assets/site.js?v=20261221g" defer></script>
-<script type="module" src="/assets/body3d.js?v=20261221f"></script>
+<script type="module" src="/assets/body3d.js?v=20261222b"></script>
 <script>
 // méthode : sur mobile, les 3 étapes deviennent un sélecteur (toucher ou glisser)
 (()=>{const f=document.querySelector('#methode .flow');if(!f)return;const st=[...f.querySelectorAll('.fstep')];if(st.length<2)return;
