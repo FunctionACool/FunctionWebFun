@@ -28,6 +28,16 @@ dans « À lire aussi » des pages de services (les 3 plus récents) et dans le 
 - Ton : direct, vouvoiement en français, phrases courtes, 600 à 900 mots par langue.
 - Ne jamais réutiliser un sujet ou un slug déjà présent (voir la liste des fichiers et `ARTICLES` dans pages.py).
 
+## SEO local (Montréal / Québec), obligatoire
+
+- `seo` et `desc` contiennent « Montréal » (EN : « Montreal ») et le métier : massothérapeute sportif, entraîneur personnel ou posturologie.
+- Une section `h2` avec un angle local : climat et saisons (hiver, glace, retour du printemps), sports d’ici (hockey, ski, patin,
+  course sur le mont Royal ou le canal de Lachine, vélo, marathon de Montréal), vie de bureau au centre-ville, télétravail.
+- Le dernier paragraphe rappelle les lieux : studio X-Fit sur le boulevard Saint-Laurent, rue St-Urbain (Plateau-Mont-Royal),
+  et à domicile à Montréal, Laval et Blainville. Mentionner le reçu RMPQ quand il s’agit de massothérapie.
+- Le français s’adresse d’abord à une clientèle québécoise : termes d’ici (courriel, fin de semaine), pas d’expressions de France.
+- Rester naturel : pas de bourrage de mots-clés, deux ou trois mentions locales bien placées suffisent.
+
 ## Publier
 
 ```
