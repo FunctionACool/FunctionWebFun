@@ -658,6 +658,34 @@ body.live{background:#090b18}
  .ctrack.scards .cbody .btn{width:100%;justify-content:center}
  .cdurs{gap:6px}.cdur{padding:0 11px;font-size:13px}
 }
+
+/* lignes lumineuses dans les espaces vides */
+#douleurs,#methode,#faq,#infos,.final,#avis{position:relative;overflow:hidden}
+.deco{position:absolute;z-index:0;pointer-events:none;background:url(/assets/deco-lines.svg?v=1) center/contain no-repeat;opacity:.85}
+#douleurs>.wrap,#methode>.wrap,#faq>.wrap,#infos>.wrap,.final>.wrap,#avis .rframe>*:not(.deco){position:relative;z-index:1}
+.d1{top:-4%;right:-12%;width:min(760px,70vw);height:min(560px,52vw)}
+.d2{top:6%;left:-18%;width:min(700px,70vw);height:min(520px,50vw);transform:scaleX(-1)}
+.d3{top:auto;bottom:-4%;left:-10%;width:min(440px,36vw);height:min(290px,24vw)}
+.d4{bottom:-6%;left:-16%;width:min(680px,66vw);height:min(500px,48vw);transform:scale(-1,-1)}
+.d5{inset:-10% -10% auto auto;width:min(720px,70vw);height:min(520px,52vw)}
+@media(max-width:860px){.deco{opacity:.55}.d1{top:-2%;right:-38%;width:72vw;height:46vw}.d2{top:-2%;left:auto;right:-38%;width:72vw;height:46vw;transform:none}.d3{display:none}.d4{left:-38%;bottom:-2%;width:72vw;height:46vw}.d5{top:-4%;right:-38%;width:72vw;height:46vw}.dr{display:none}}
+/* avis : cadre en haut de page */
+#avis{padding:clamp(36px,5vw,72px) 0}
+.rframe{position:relative;overflow:hidden;border-radius:22px;padding:clamp(22px,3.4vw,44px);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 80px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.1)}
+.rframe::before{content:"";position:absolute;inset:0;border-radius:22px;padding:1px;background:linear-gradient(135deg,rgba(20,106,251,.9),rgba(138,108,255,.6) 40%,transparent 65%,rgba(55,198,214,.6));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.dr{top:auto;bottom:-14%;right:-6%;width:40%;height:70%;opacity:.5}
+#avis .rhead{margin-bottom:clamp(20px,3vw,32px);align-items:center}
+#avis h2{font-size:clamp(30px,3.6vw,48px)}
+#avis .rgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+#avis .rgrid>figure{background:rgba(9,11,24,.55);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:20px;margin:0;box-shadow:none}
+#avis .rgrid blockquote{font-size:15px;line-height:1.55;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical;overflow:hidden}
+#avis .rbig{background:linear-gradient(160deg,rgba(20,106,251,.28),rgba(138,108,255,.2))!important;border-color:rgba(143,179,255,.45)!important}
+#avis .rbig blockquote{font:500 18px/1.4 Saira,sans-serif;color:#fff;-webkit-line-clamp:7}
+#avis .rall{margin-top:22px}
+@media(max-width:1100px){#avis .rgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){#avis .rhead{gap:10px}#avis .rscore strong{font-size:34px}#avis .rall{width:100%;justify-content:center}}
+/* moins de vide entre la mission et la galerie */
+@media(max-width:860px){.mission{padding-bottom:56px}.mission+.band{padding-top:48px}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -742,15 +770,23 @@ body.live{background:#090b18}
   </div>
  </section>
 
- <section class="qstrip" aria-label="Avis Google">
-  <div class="wrap">
-   <figure><span class="stars" aria-label="5 étoiles sur 5">★★★★★</span><blockquote>« Je n’ai plus cette douleur lancinante en tapant au clavier. »</blockquote><figcaption>Luis L. · <span lang="fr">Avis Google</span><span lang="en">Google review</span></figcaption></figure>
-   <figure><span class="stars" aria-label="5 étoiles sur 5">★★★★★</span><blockquote>“I could feel the difference even after the first visit.”</blockquote><figcaption>Sam A. · <span lang="fr">Avis Google</span><span lang="en">Google review</span></figcaption></figure>
-   <figure><span class="stars" aria-label="5 étoiles sur 5">★★★★★</span><blockquote>“His deep tissue work keeps my legs fresh, aligned, and injury-free.”</blockquote><figcaption>Benoît G. · <span lang="fr">Avis Google</span><span lang="en">Google review</span></figcaption></figure>
-  </div>
+ <section class="band" id="avis">
+  <div class="wrap"><div class="rframe"><div class="deco dr" aria-hidden="true"></div>
+   <div class="rhead">
+    <h2><span lang="fr">Ce qu’en disent les clients</span><span lang="en">What clients say</span></h2>
+    <a class="rscore" href="https://share.google/nDDtc9L9DSdjVKrZt"><strong>5,0</strong><span class="stars" aria-label="5 étoiles sur 5">★★★★★</span><span><span lang="fr">25 avis Google</span><span lang="en">25 Google reviews</span></span></a>
+   </div>
+   
+   <div class="rgrid"><figure class="rbig"><span class="stars" aria-label="5 étoiles sur 5">★★★★★</span><p class="rtag"><span lang="fr">Préparation Hyrox</span><span lang="en">Hyrox preparation</span></p><blockquote>« Ses compétences en massage thérapeutique combinées à son expertise en coaching sportif font vraiment toute la différence. »</blockquote><figcaption><span lang="fr">Avis Google</span><span lang="en">Google review</span></figcaption></figure>
+    <figure><span class="stars" aria-label="5 étoiles sur 5">★★★★★</span><p class="rtag"><span lang="fr">Douleur chronique, coude et épaule</span><span lang="en">Chronic elbow and shoulder pain</span></p><blockquote>« Je travaille de très longues heures devant l’ordinateur et je suis aussi un grand fan de tennis. […] J’avais essayé des massages réguliers et des étirements, mais ce n’était qu’un soulagement temporaire. […] Je n’ai plus cette douleur lancinante en tapant au clavier ou en faisant un revers au tennis. »</blockquote><figcaption>Luis L.</figcaption></figure>
+    <figure><span class="stars" aria-label="5 étoiles sur 5">★★★★★</span><p class="rtag"><span lang="fr">Épaule gelée</span><span lang="en">Frozen shoulder</span></p><blockquote>“I could feel the difference even after the first visit. What I loved most was that it wasn’t just about short-term relief. […] He truly cared about my long-term success.”</blockquote><figcaption>Sam A.</figcaption></figure>
+    <figure><span class="stars" aria-label="5 étoiles sur 5">★★★★★</span><p class="rtag"><span lang="fr">Course à pied, récupération</span><span lang="en">Running and recovery</span></p><blockquote>“As both my coach and therapist, Andrés is incredible. […] I run a lot, and his deep tissue work keeps my legs fresh, aligned, and injury-free. He pinpoints tight spots instantly.”</blockquote><figcaption>Benoît G.</figcaption></figure>
+   </div>
+   <a class="btn ghost rall" href="https://share.google/nDDtc9L9DSdjVKrZt"><span lang="fr">Lire les 25 avis sur Google</span><span lang="en">Read all 25 reviews on Google</span></a>
+  </div></div>
  </section>
 
- <section class="band pain" id="douleurs">
+ <section class="band pain" id="douleurs"><div class="deco d1" aria-hidden="true"></div>
   <div class="wrap">
    <div class="phead">
     <h2 class="ptitle"><span lang="fr">Où <span class="nw">avez-vous</span><br>mal&nbsp;?</span><span lang="en">Where does<br>it hurt?</span><span class="ppoint" aria-hidden="true"></span></h2>
@@ -864,7 +900,7 @@ body.live{background:#090b18}
   </div>
  </section>
 
- <section class="band" id="methode">
+ <section class="band" id="methode"><div class="deco d2" aria-hidden="true"></div>
   <div class="wrap">
    <div class="phead">
     <h2><span lang="fr">La méthode, en trois temps</span><span lang="en">The method, in three stages</span></h2>
@@ -909,24 +945,6 @@ body.live{background:#090b18}
   </div>
  </section>
 
- <section class="band" id="avis">
-  <div class="wrap">
-   <div class="rhead">
-    <h2><span lang="fr">Ce qu’en disent les clients</span><span lang="en">What clients say</span></h2>
-    <a class="rscore" href="https://share.google/nDDtc9L9DSdjVKrZt"><strong>5,0</strong><span class="stars" aria-label="5 étoiles sur 5">★★★★★</span><span><span lang="fr">25 avis Google</span><span lang="en">25 Google reviews</span></span></a>
-   </div>
-   <figure class="rfeat">
-    <blockquote>« Ses compétences en massage thérapeutique combinées à son expertise en coaching sportif font vraiment toute la différence. »</blockquote>
-    <figcaption><span lang="fr">Avis Google, préparation au Hyrox</span><span lang="en">Google review, Hyrox preparation</span></figcaption>
-   </figure>
-   <div class="rgrid">
-    <figure><span class="stars" aria-label="5 étoiles sur 5">★★★★★</span><p class="rtag"><span lang="fr">Douleur chronique, coude et épaule</span><span lang="en">Chronic elbow and shoulder pain</span></p><blockquote>« Je travaille de très longues heures devant l’ordinateur et je suis aussi un grand fan de tennis. […] J’avais essayé des massages réguliers et des étirements, mais ce n’était qu’un soulagement temporaire. […] Je n’ai plus cette douleur lancinante en tapant au clavier ou en faisant un revers au tennis. »</blockquote><figcaption>Luis L.</figcaption></figure>
-    <figure><span class="stars" aria-label="5 étoiles sur 5">★★★★★</span><p class="rtag"><span lang="fr">Épaule gelée</span><span lang="en">Frozen shoulder</span></p><blockquote>“I could feel the difference even after the first visit. What I loved most was that it wasn’t just about short-term relief. […] He truly cared about my long-term success.”</blockquote><figcaption>Sam A.</figcaption></figure>
-    <figure><span class="stars" aria-label="5 étoiles sur 5">★★★★★</span><p class="rtag"><span lang="fr">Course à pied, récupération</span><span lang="en">Running and recovery</span></p><blockquote>“As both my coach and therapist, Andrés is incredible. […] I run a lot, and his deep tissue work keeps my legs fresh, aligned, and injury-free. He pinpoints tight spots instantly.”</blockquote><figcaption>Benoît G.</figcaption></figure>
-   </div>
-   <a class="btn ghost" href="https://share.google/nDDtc9L9DSdjVKrZt" style="margin-top:40px"><span lang="fr">Lire les 25 avis sur Google</span><span lang="en">Read all 25 reviews on Google</span></a>
-  </div>
- </section>
 
  <section class="band social" id="reseaux">
   <div class="wrap">
@@ -956,7 +974,7 @@ body.live{background:#090b18}
   </div>
  </section>
 
- <section class="band" id="faq" style="padding-bottom:0">
+ <section class="band" id="faq" style="padding-bottom:0"><div class="deco d3" aria-hidden="true"></div>
   <div class="wrap faqw">
    <h2><span lang="fr">Questions fréquentes</span><span lang="en">Common questions</span></h2>
    <div class="faq">
@@ -968,7 +986,7 @@ body.live{background:#090b18}
   </div>
  </section>
 
- <section class="band" id="infos">
+ <section class="band" id="infos"><div class="deco d4" aria-hidden="true"></div>
   <div class="wrap">
    <h2><span lang="fr">Infos pratiques</span><span lang="en">Visiting the studio</span></h2>
    <div class="locs">
@@ -983,7 +1001,7 @@ body.live{background:#090b18}
   </div>
  </section>
 
- <section class="band final">
+ <section class="band final"><div class="deco d5" aria-hidden="true"></div>
   <div class="wrap">
    <div>
     <h2><span lang="fr">Votre première séance commence par une évaluation.</span><span lang="en">Your first session starts with an assessment.</span></h2>
@@ -1045,7 +1063,7 @@ const f=()=>{const m=r.scrollHeight-innerHeight;tg=m>0?scrollY/m:0;if(!raf)raf=r
 const step=()=>{cur+=(tg-cur)*.08;r.style.setProperty('--sp',cur.toFixed(4));if(Math.abs(tg-cur)>.0005)raf=requestAnimationFrame(step);else raf=0};
 if(!rm){addEventListener('scroll',f,{passive:true});f();}
 if(rm||!('IntersectionObserver' in window))return;
-const els=[...document.querySelectorAll('.stage3d,.scar,.extra>div,.fstep,.mission .wrap,.carousel:not(.scar),#avis .rfeat,#avis .rgrid>figure,.igrid,.about,#faq .wrap,.locs>div,.prac>div,.final .wrap')];
+const els=[...document.querySelectorAll('.stage3d,.scar,.extra>div,.fstep,.mission .wrap,.carousel:not(.scar),#avis .rframe,.igrid,.about,#faq .wrap,.locs>div,.prac>div,.final .wrap')];
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);setTimeout(()=>{e.target.style.transitionDelay=''},1300)}}),{rootMargin:'0px 0px -8% 0px'});
 els.forEach(el=>{const sib=el.parentElement?[...el.parentElement.children].indexOf(el):0;el.classList.add('rv');el.style.transitionDelay=(Math.min(sib,3)*90)+'ms';io.observe(el)});})();
 </script>

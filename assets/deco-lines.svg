@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 420">
+<defs><filter id="g1" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="8"/></filter>
+<filter id="g2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.5"/></filter>
+<radialGradient id="f" cx="50%" cy="50%" r="60%"><stop offset=".3" stop-color="#fff"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+<mask id="m"><rect width="640" height="420" fill="url(#f)"/></mask></defs>
+<style>.dot{transform-box:fill-box;transform-origin:center;animation:p 2.6s ease-in-out infinite}@keyframes p{50%{transform:scale(1.6);opacity:.5}}@media (prefers-reduced-motion:reduce){.dot{animation:none}}</style>
+<g mask="url(#m)"><path d="M0,40v40M0,120v40M0,240v40M0,320v40M0,400v40M40,0v40M40,120v40M40,160v40M40,400v40M80,40v40M80,80v40M80,120v40M80,160v40M80,240v40M120,0v40M120,40v40M120,80v40M120,200v40M120,320v40M160,0v40M160,200v40M160,280v40M160,400v40M200,40v40M200,240v40M240,160v40M240,360v40M280,40v40M280,120v40M280,160v40M280,200v40M280,280v40M280,320v40M320,0v40M320,240v40M360,0v40M360,40v40M360,80v40M360,120v40M360,240v40M360,280v40M400,200v40M440,40v40M440,120v40M440,160v40M440,200v40M440,240v40M440,320v40M440,360v40M440,400v40M480,0v40M480,80v40M480,200v40M480,240v40M480,360v40M520,120v40M520,160v40M520,240v40M520,320v40M520,360v40M560,40v40M560,120v40M560,320v40M560,400v40M600,160v40M640,0v40M640,120v40M640,160v40M640,200v40M640,240v40M120,0h40M160,0h40M200,0h40M240,0h40M520,0h40M120,40h40M480,40h40M520,40h40M560,40h40M40,80h40M280,80h40M320,80h40M0,120h40M40,120h40M80,120h40M120,120h40M200,120h40M280,120h40M80,160h40M160,160h40M200,160h40M280,160h40M600,160h40M40,200h40M80,200h40M160,240h40M320,240h40M360,240h40M440,240h40M480,240h40M520,240h40M40,280h40M160,280h40M280,280h40M520,280h40M40,320h40M80,320h40M160,320h40M280,320h40M440,320h40M600,320h40M0,360h40M40,360h40M120,360h40M160,360h40M320,360h40M360,360h40M520,360h40M560,360h40M40,400h40M200,400h40M280,400h40M520,400h40M560,400h40" stroke="#6f86c9" stroke-opacity=".22" stroke-width="1.5" fill="none" stroke-linecap="square"/></g>
+<path d="M0,340 H200 V220 H320 V100 H480 V60 H640" stroke="#146afb" stroke-width="10" fill="none" opacity=".55" filter="url(#g1)"/>
+<path d="M0,340 H200 V220 H320 V100 H480 V60 H640" stroke="#4d8dff" stroke-width="4" fill="none" opacity=".9" filter="url(#g2)"/>
+<path d="M0,340 H200 V220 H320 V100 H480 V60 H640" stroke="#cfe0ff" stroke-width="2" fill="none"/>
+<rect class="dot" x="314" y="94" width="12" height="12" rx="2" fill="#8fb3ff"/>
+<rect x="194" y="214" width="12" height="12" rx="2" fill="none" stroke="#8fb3ff" stroke-width="2"/>
+</svg>
