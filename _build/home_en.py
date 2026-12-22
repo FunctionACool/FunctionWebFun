@@ -16,4 +16,5 @@ for a,b in [('href="/massotherapie-sportive/"','href="/en/sports-massage/"'),('h
     s=s.replace(a,b)
 s=s.replace('aria-label="Photo précédente"','aria-label="Previous photo"').replace('aria-label="Photo suivante"','aria-label="Next photo"').replace('aria-label="Photos du studio"','aria-label="Studio photos"')
 s=s.replace('src="img/','src="../img/').replace('href="img/','href="../img/').replace('"logo-mark','"../logo-mark')
+s=s.replace('alt="Andrés Romero, massothérapeute sportif, mobilise la hanche et le bas du dos d’un client sur la table de traitement au studio X-Fit à Montréal"','alt="Andrés Romero, sports massage therapist, mobilises a client’s hip and lower back on the treatment table at the X-Fit studio in Montreal"')
 os.makedirs('en',exist_ok=True); open('en/index.html','w').write(s); print('en ok')

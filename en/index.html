@@ -40,7 +40,7 @@ document.addEventListener('click', function (e) {
 <link rel="apple-touch-icon" href="../logo-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="../img/hero-seance.webp" fetchpriority="high">
+<link rel="preload" as="image" href="../img/hero-xfit.webp" fetchpriority="high">
 <style>
 /* VOICE: quiet, clinical, assured — a private practice, not a gym. Editorial, unhurried.
    IDEA: the posturologist's plumb line — it drops beside the headline over a full-bleed session photograph.
@@ -113,7 +113,7 @@ a.promo::before{content:"";width:7px;height:7px;border-radius:50%;background:var
 
 /* hero: full-bleed session photograph */
 .hero{position:relative;min-height:min(calc(100svh - 72px),940px);display:flex;flex-direction:column;justify-content:flex-end;background:var(--ink);color:#fff;overflow:hidden;isolation:isolate}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 40%;z-index:-2;animation:drift 14s ease-out both}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:72% 18%;z-index:-2;animation:drift 14s ease-out both}
 .hero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(9,11,24,.92) 0%,rgba(9,11,24,.72) 38%,rgba(9,11,24,.18) 70%,rgba(9,11,24,0) 100%),linear-gradient(0deg,rgba(9,11,24,.7) 0%,rgba(9,11,24,0) 40%)}
 @keyframes drift{from{transform:scale(1.06)}to{transform:scale(1)}}
 /* hero : labyrinthe lumineux animé */
@@ -436,7 +436,7 @@ header.open .burger span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
 }
 /* mobile : accueil plus cinématographique */
 @media(max-width:600px){
-.hero>img:not(.hmaze){aspect-ratio:4/5;object-position:60% 28%;-webkit-mask-image:linear-gradient(#000 55%,transparent 98%);mask-image:linear-gradient(#000 55%,transparent 98%)}
+.hero>img:not(.hmaze){aspect-ratio:4/5;object-position:82% 30%;-webkit-mask-image:linear-gradient(#000 55%,transparent 98%);mask-image:linear-gradient(#000 55%,transparent 98%)}
 .htext{margin-top:-34vw;padding-top:0;z-index:1}
 .hero h1 .k{display:inline-block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:rgba(20,106,251,.16);border:1px solid rgba(90,149,255,.35);color:#cfe0ff;padding:7px 12px;border-radius:999px;margin-bottom:18px}
 .hero h1{font-size:clamp(38px,11vw,48px);line-height:1.02;text-shadow:0 2px 24px rgba(9,11,24,.6)}
@@ -656,7 +656,7 @@ body.live{background:#090b18}
 
 <main id="top">
  <section class="hero">
-  <img src="../img/hero-seance.webp" width="2200" height="1467" fetchpriority="high" alt="Andrés Romero, massothérapeute sportif, mobilise la hanche d’un client sur la table de traitement à Montréal">
+  <img src="../img/hero-xfit.webp" width="2200" height="1467" fetchpriority="high" alt="Andrés Romero, sports massage therapist, mobilises a client’s hip and lower back on the treatment table at the X-Fit studio in Montreal">
   <img class="hmaze" src="/assets/hero-walls.svg" alt="" aria-hidden="true" width="1600" height="900">
   <div class="wrap htext">
    <div class="plumb" aria-hidden="true"><i></i></div>
