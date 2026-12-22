@@ -593,6 +593,20 @@ body.live{background:#090b18}
  .zgo a{padding:12px 20px;white-space:nowrap;flex:none}
  .zgo span{font-size:14px}
 }
+
+/* figure 3D : deux modes explicites, étiquettes des douleurs */
+.vmodes{position:absolute;top:12px;left:12px;z-index:3;display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(12,16,36,.6);border:1px solid rgba(255,255,255,.14);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.vm{display:flex;align-items:center;gap:8px;min-height:38px;padding:0 14px;border:0;border-radius:999px;background:none;color:#c9cfe0;font:600 14px Figtree,system-ui,sans-serif;cursor:pointer;transition:background .25s,color .25s}
+.vm[aria-pressed="true"]{background:#fff;color:#090b18}
+.vm .vdot{width:9px;height:9px;border-radius:50%;background:#ff5a6e;box-shadow:0 0 0 3px rgba(255,90,110,.3)}
+.vm .vline{width:3px;height:14px;border-radius:2px;background:linear-gradient(#ff5a6e,#37c6d6)}
+.viewer .hint{display:none}
+.zlabels{position:absolute;inset:0;z-index:2;pointer-events:none;overflow:hidden}
+.ztag{position:absolute;left:0;top:0;pointer-events:auto;opacity:0;visibility:hidden;transition:opacity .3s;padding:4px 10px;border-radius:999px;border:1px solid rgba(255,140,155,.55);background:rgba(20,12,30,.72);color:#fff;font:600 12px Figtree,system-ui,sans-serif;white-space:nowrap;cursor:pointer;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.ztag.on{opacity:1;visibility:visible}
+.ztag.sel{background:#ff5a6e;border-color:#ff5a6e}
+.viewer.m-post .pfix{border-color:rgba(143,179,255,.5);box-shadow:0 0 0 4px rgba(138,108,255,.15)}
+@media(max-width:860px){.vm{min-height:36px;padding:0 12px;font-size:13px}.ztag{font-size:11px;padding:3px 8px}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -689,18 +703,18 @@ body.live{background:#090b18}
   <div class="wrap">
    <div class="phead">
     <h2 class="ptitle"><span lang="fr">Où <span class="nw">avez-vous</span><br>mal&nbsp;?</span><span lang="en">Where does<br>it hurt?</span><span class="ppoint" aria-hidden="true"></span></h2>
-    <p class="lede"><span lang="fr">Tournez le corps, touchez la zone, choisissez votre soin.</span><span lang="en">Turn the body, tap the area, choose your treatment.</span></p>
+    <p class="lede"><span lang="fr">Touchez une douleur pour voir le soin qui la règle, ou redressez la posture pour voir l’alignement.</span><span lang="en">Tap a pain point to see the treatment that fixes it, or straighten the posture to see the alignment.</span></p>
    </div>
    <div class="stage3d">
     <div class="viewer" data-body3d>
      <canvas aria-label="Silhouette 3D : glissez pour tourner, touchez un point bleu"></canvas>
-     <div class="hint"><span lang="fr">Glissez pour tourner, touchez un point bleu</span><span lang="en">Drag to turn, tap a blue dot</span></div>
+     <div class="vmodes" role="group" aria-label="Mode"><button type="button" class="vm" data-m="pain" aria-pressed="true"><i class="vdot"></i><span lang="fr">Douleurs</span><span lang="en">Pain points</span></button><button type="button" class="vm" data-m="post" aria-pressed="false"><i class="vline"></i><span lang="fr">Posture</span><span lang="en">Posture</span></button></div>
      <div class="v-off"><span lang="fr">Choisissez votre soin à droite.</span><span lang="en">Choose your treatment on the right.</span></div>
      <div class="pfix"><b><span lang="fr">Corrigez la posture</span><span lang="en">Fix the posture</span></b><div class="prow"><span><span lang="fr">Avachie</span><span lang="en">Slouched</span></span><input class="bslider" type="range" min="0" max="100" value="0" aria-label="Redresser la posture / Straighten the posture"><span><span lang="fr">Alignée</span><span lang="en">Aligned</span></span></div></div>
     </div>
     <div class="zside">
      <div class="zcard" aria-live="polite">
-      <p class="zlabel"><span class="zpick"><span lang="fr">Touchez un point bleu sur le corps, puis choisissez votre soin.</span><span lang="en">Tap a blue dot on the body, then choose your treatment.</span></span><span class="zname" data-i="0" data-svc="massage" hidden><span lang="fr">Zone : </span><span lang="en">Area: </span><b><span lang="fr">Nuque et épaules</span><span lang="en">Neck and shoulders</span></b></span><span class="zname" data-i="1" data-svc="massage" hidden><span lang="fr">Zone : </span><span lang="en">Area: </span><b><span lang="fr">Dos et lombaires</span><span lang="en">Back and lower back</span></b></span><span class="zname" data-i="2" data-svc="massage" hidden><span lang="fr">Zone : </span><span lang="en">Area: </span><b><span lang="fr">Coude et poignet</span><span lang="en">Elbow and wrist</span></b></span><span class="zname" data-i="3" data-svc="posture" hidden><span lang="fr">Zone : </span><span lang="en">Area: </span><b><span lang="fr">Hanches et genoux</span><span lang="en">Hips and knees</span></b></span><span class="zname" data-i="4" data-svc="massage" hidden><span lang="fr">Zone : </span><span lang="en">Area: </span><b><span lang="fr">Récupération sportive</span><span lang="en">Sports recovery</span></b></span><span class="zname" data-i="5" data-svc="training" hidden><span lang="fr">Zone : </span><span lang="en">Area: </span><b><span lang="fr">Force et performance</span><span lang="en">Strength and performance</span></b></span></p><p class="zreco" hidden><span lang="fr"><b>Posture corrigée.</b> Pour qu’elle tienne au quotidien, la posturologie est recommandée pour vous.</span><span lang="en"><b>Posture fixed.</b> To make it last day to day, posturology is recommended for you.</span></p>
+      <p class="zlabel"><span class="zpick"><span lang="fr">Touchez un point rouge : c’est là que ça fait mal ? Le soin adapté s’affiche ici.</span><span lang="en">Tap a red dot: is that where it hurts? The right treatment shows up here.</span></span><span class="zname" data-i="0" data-svc="massage" hidden><span lang="fr">Zone : </span><span lang="en">Area: </span><b><span lang="fr">Nuque et épaules</span><span lang="en">Neck and shoulders</span></b></span><span class="zname" data-i="1" data-svc="massage" hidden><span lang="fr">Zone : </span><span lang="en">Area: </span><b><span lang="fr">Dos et lombaires</span><span lang="en">Back and lower back</span></b></span><span class="zname" data-i="2" data-svc="massage" hidden><span lang="fr">Zone : </span><span lang="en">Area: </span><b><span lang="fr">Coude et poignet</span><span lang="en">Elbow and wrist</span></b></span><span class="zname" data-i="3" data-svc="posture" hidden><span lang="fr">Zone : </span><span lang="en">Area: </span><b><span lang="fr">Hanches et genoux</span><span lang="en">Hips and knees</span></b></span><span class="zname" data-i="4" data-svc="massage" hidden><span lang="fr">Zone : </span><span lang="en">Area: </span><b><span lang="fr">Récupération sportive</span><span lang="en">Sports recovery</span></b></span><span class="zname" data-i="5" data-svc="training" hidden><span lang="fr">Zone : </span><span lang="en">Area: </span><b><span lang="fr">Force et performance</span><span lang="en">Strength and performance</span></b></span></p><p class="zreco" hidden><span lang="fr"><b>Posture corrigée.</b> Pour qu’elle tienne au quotidien, la posturologie est recommandée pour vous.</span><span lang="en"><b>Posture fixed.</b> To make it last day to day, posturology is recommended for you.</span></p>
       <div class="stabs" role="tablist" aria-label="Soins"><button type="button" class="stab" role="tab" data-s="massage" aria-selected="true"><span lang="fr">Massage sportif</span><span lang="en">Sports massage</span></button><button type="button" class="stab" role="tab" data-s="posture" aria-selected="false"><span lang="fr">Posturologie</span><span lang="en">Posturology</span></button><button type="button" class="stab" role="tab" data-s="training" aria-selected="false"><span lang="fr">Entraînement</span><span lang="en">Training</span></button></div>
       <div class="spanel" data-s="massage">
        <h3><span lang="fr">Massothérapie sportive</span><span lang="en">Sports massage</span></h3>
@@ -947,7 +961,7 @@ body.live{background:#090b18}
 </footer>
 
 <script src="/assets/site.js?v=20261221g" defer></script>
-<script type="module" src="/assets/body3d.js?v=20261221d"></script>
+<script type="module" src="/assets/body3d.js?v=20261221f"></script>
 <script>
 // méthode : sur mobile, les 3 étapes deviennent un sélecteur (toucher ou glisser)
 (()=>{const f=document.querySelector('#methode .flow');if(!f)return;const st=[...f.querySelectorAll('.fstep')];if(st.length<2)return;

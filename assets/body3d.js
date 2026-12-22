@@ -46,11 +46,18 @@ function setup(root) {
   panels.forEach(p => { const ds = [...p.querySelectorAll('.dur')]; if (ds.length) duration(ds.find(d => d.getAttribute('aria-pressed') === 'true') || ds[0]); });
 
   // posture : de avachie à alignée ; au bout, la posturologie est recommandée
-  const state = { post: 0, onPost: () => {} };
+  const state = { post: 0, mode: 'pain', onPost: () => {}, onMode: () => {} };
+  const modeBtns = [...root.querySelectorAll('.vm[data-m]')];
+  const setMode = m => {
+    if (state.mode === m) return; state.mode = m; root.classList.toggle('m-post', m === 'post');
+    modeBtns.forEach(b => b.setAttribute('aria-pressed', b.dataset.m === m)); state.onMode();
+  };
+  state.setMode = setMode;
+  modeBtns.forEach(b => b.addEventListener('click', () => setMode(b.dataset.m)));
   const slider = sec.querySelector('.bslider'), reco = sec.querySelector('.zreco'), card = sec.querySelector('.zcard');
   let recommended = false;
   if (slider) slider.addEventListener('input', () => {
-    state.post = slider.value / 100; state.onPost();
+    setMode('post'); state.post = slider.value / 100; state.onPost();
     root.style.setProperty('--post', state.post);
     if (state.post >= .95 && !recommended) {
       recommended = true; service('posture');
@@ -194,13 +201,39 @@ async function start(root, getSel, setOnSelect, show, state = { post: 1, onPost(
   };
   drawFace(post);
 
+  // ligne d’alignement oreille, épaule, hanche, genou, cheville (mode posture)
+  const mk = (parent, x, y, z) => { const o = new T.Object3D(); o.position.set(x, y, z); parent.add(o); return o; };
+  const ear = mk(headG, 0, .24, .0), shoulder = mk(upper, 0, .51, 0), hip = mk(body, 0, .9, 0), knee = mk(body, 0, .48, .01), ankle = mk(body, 0, .07, 0);
+  const marks = [ear, shoulder, hip, knee, ankle];
+  const bad3 = new T.Color(0xff5a6e), good3 = new T.Color(0x37c6d6), lineCol = new T.Color();
+  const lineMat = new T.MeshBasicMaterial({ color: 0xff5a6e, transparent: true, opacity: 0, depthTest: false });
+  const markMat = new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0, depthTest: false });
+  const markMeshes = marks.map(() => { const m = new T.Mesh(new T.SphereGeometry(.016, 16, 12), markMat); m.renderOrder = 11; body.add(m); return m; });
+  let tube = null, tubeAt = -1, lineW = 0;
+  const wp = new T.Vector3();
+  const drawLine = () => {
+    const pts = marks.map(m => body.worldToLocal(m.getWorldPosition(wp.clone())));
+    pts.forEach((p, i) => markMeshes[i].position.copy(p));
+    if (tube) { tube.geometry.dispose(); body.remove(tube); }
+    tube = new T.Mesh(new T.TubeGeometry(new T.CatmullRomCurve3(pts), 64, .0065, 8, false), lineMat); tube.renderOrder = 10; body.add(tube);
+  };
+
+  // étiquettes des zones douloureuses (mode douleur)
+  const fr = document.documentElement.lang !== 'en';
+  const LBL = fr ? { nuque: 'Nuque', dos: 'Bas du dos', coude: 'Coude', genou: 'Genou', recup: 'Mollet', force: 'Épaule' }
+                 : { nuque: 'Neck', dos: 'Lower back', coude: 'Elbow', genou: 'Knee', recup: 'Calf', force: 'Shoulder' };
+  const layer = document.createElement('div'); layer.className = 'zlabels'; root.appendChild(layer);
+  const tags = ZONES.map((z, i) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'ztag'; b.textContent = LBL[z.k];
+    b.addEventListener('click', () => show(i, true)); layer.appendChild(b); return b; });
+  const pw = new T.Vector3(), cdir = new T.Vector3(), nrm = new T.Vector3();
+
   const box = root;
   const fit = () => {
     const w = box.clientWidth, h = box.clientHeight; if (!w || !h) return;
     r.setSize(w, h, false); cam.aspect = w / h;
     const narrow = w / h < .85;
-    const lift = root.querySelector('.pfix') ? .16 : 0;
-    cam.position.set(0, (narrow ? .98 : 1.0) - lift, narrow ? 4.9 : 4.4); cam.lookAt(0, .92 - lift, 0);
+    const lift = root.querySelector('.pfix') ? .1 : 0;
+    cam.position.set(0, (narrow ? .98 : 1.0) - lift, narrow ? 5.4 : 4.7); cam.lookAt(0, .9 - lift, 0);
     cam.updateProjectionMatrix();
   };
   new ResizeObserver(fit).observe(box); fit();
@@ -208,8 +241,10 @@ async function start(root, getSel, setOnSelect, show, state = { post: 1, onPost(
   let rot = -.4, vel = 0, target = null, drag = false, lastX = 0, moved = 0, idle = 0;
   const hint = root.querySelector('.hint');
   const hideHint = () => { if (hint) hint.style.opacity = 0; };
-  state.onPost = () => { target = -.62; idle = 0; hideHint(); };
-  setOnSelect((i, user) => { target = -Math.atan2(ZONES[i].at[0], ZONES[i].at[2]); if (user) { idle = 0; hideHint(); } });
+  const PROFILE = -1.38;
+  state.onPost = () => { if (Math.abs(rot - PROFILE) > .05 && target === null) target = PROFILE; idle = 0; hideHint(); };
+  state.onMode = () => { idle = 0; hideHint(); target = state.mode === 'post' ? PROFILE : -.4; };
+  setOnSelect((i, user) => { if (user && state.setMode) state.setMode('pain'); target = -Math.atan2(ZONES[i].at[0], ZONES[i].at[2]); if (user) { idle = 0; hideHint(); } });
   cv.addEventListener('pointerdown', e => { drag = true; lastX = e.clientX; moved = 0; vel = 0; target = null; cv.setPointerCapture(e.pointerId); });
   cv.addEventListener('pointermove', e => {
     if (!drag) return; const dx = e.clientX - lastX; lastX = e.clientX; moved += Math.abs(dx);
@@ -234,20 +269,37 @@ async function start(root, getSel, setOnSelect, show, state = { post: 1, onPost(
     const dt = Math.min(clock.getDelta(), .05), t = clock.elapsedTime; idle += dt;
     if (!drag) {
       if (target !== null) { let d = target - rot; d = Math.atan2(Math.sin(d), Math.cos(d)); rot += d * Math.min(1, dt * 4.5); if (Math.abs(d) < .002) target = null; }
-      else { vel *= .92; rot += vel; if (!reduce && idle > 5 && Math.abs(vel) < .001) rot += dt * .22; }
+      else { vel *= .92; rot += vel; if (!reduce && state.mode !== 'post' && idle > 5 && Math.abs(vel) < .001) rot += dt * .22; }
     }
     body.rotation.y = rot;
     post += (state.post - post) * Math.min(1, dt * 6);
     const bad = 1 - post;
-    upper.rotation.x = .17 * bad; headG.rotation.x = .32 * bad; headG.position.z = .04 * bad;
+    upper.rotation.x = .27 * bad; upper.position.z = -.03 * bad; headG.rotation.x = .46 * bad; headG.position.z = .06 * bad;
     drawFace(post);
-    armL.rotation.x = armR.rotation.x = -.14 * bad; armL.rotation.z = -.06 * bad; armR.rotation.z = .06 * bad;
+    armL.rotation.x = armR.rotation.x = -.24 * bad; armL.rotation.z = -.08 * bad; armR.rotation.z = .08 * bad;
     if (!reduce) body.position.y = Math.sin(t * 1.1) * .006;
     const k = getSel() >= 0 ? zoneOf[ZONES[getSel()].k] : '';
     for (const [name, m] of Object.entries(mats)) {
       const want = name === k ? 1 : 0; m.userData.w = (m.userData.w ?? 0) + (want - (m.userData.w ?? 0)) * Math.min(1, dt * 6);
       const w = m.userData.w; m.color.copy(base).lerp(tint, w * .6); m.emissive.copy(tint).multiplyScalar(w * .14);
     }
+    // les douleurs : rouges quand la posture est avachie, apaisées (turquoise) quand elle est alignée
+    const painCol = bad3.clone().lerp(good3, post);
+    const postMode = state.mode === 'post';
+    lineW += ((postMode ? 1 : 0) - lineW) * Math.min(1, dt * 5);
+    lineCol.copy(bad3).lerp(good3, post); lineMat.color.copy(lineCol); lineMat.opacity = .95 * lineW; markMat.opacity = lineW;
+    if (lineW > .01 && (Math.abs(post - tubeAt) > .002 || !tube)) { body.updateMatrixWorld(true); drawLine(); tubeAt = post; }
+    if (tube) tube.visible = lineW > .01; markMeshes.forEach(m => { m.visible = lineW > .01; });
+    const W = box.clientWidth, H = box.clientHeight; cam.getWorldDirection(cdir);
+    hot.forEach((o, i) => {
+      o.dot.material.color.copy(painCol); o.ring.material.color.copy(painCol);
+      o.g.getWorldPosition(pw); nrm.set(pw.x, 0, pw.z).normalize();
+      const facing = -nrm.dot(cdir) > -.15, show_ = !postMode && facing;
+      const tg = tags[i]; tg.classList.toggle('on', show_); tg.classList.toggle('sel', i === getSel());
+      if (show_) { const v = pw.clone().project(cam), sx = (v.x + 1) / 2 * W, sy = (1 - v.y) / 2 * H - 12, leftSide = i !== 0 && v.x < -.02;
+        tg.style.transform = leftSide ? `translate(${(sx - 14).toFixed(1)}px,${sy.toFixed(1)}px) translateX(-100%)` : `translate(${(sx + 14).toFixed(1)}px,${sy.toFixed(1)}px)`; }
+      o.g.visible = !postMode || lineW < .5;
+    });
     hot.forEach((o, i) => {
       const on = i === getSel(), p = reduce ? .4 : (Math.sin(t * 3 + i * 1.3) * .5 + .5);
       o.dot.scale.setScalar(on ? 1.3 : 1); o.ring.quaternion.copy(cam.quaternion);
