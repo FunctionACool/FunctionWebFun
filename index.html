@@ -14,6 +14,9 @@ document.addEventListener('click', function (e) {
   if (h.indexOf('setmore.com') > -1) gtag('event', 'clic_reservation', {link_url: h});
   else if (h.indexOf('wa.me') > -1) gtag('event', 'clic_whatsapp', {link_url: h});
   else if (h.indexOf('tel:') === 0) gtag('event', 'clic_telephone', {link_url: h});
+  else if (/\.pdf($|\?)/.test(h)) gtag('event', 'telechargement_guide', {link_url: h});
+  else if (h.indexOf('writereview') > -1) gtag('event', 'clic_avis_google', {link_url: h});
+  else if (h.indexOf('mailto:') === 0) gtag('event', 'clic_courriel', {link_url: h});
 });
 </script>
 <meta charset="utf-8">
@@ -1015,7 +1018,7 @@ body.live{background:#090b18}
 <footer>
  <div class="wrap foot">
   <a class="logo" href="#top"><img src="logo-mark-white.png" alt="" width="38" height="34"><span>Functional Body Method®</span></a>
-  <nav aria-label="Pages"><a href="/massotherapie-sportive/"><span lang="fr">Massothérapie sportive</span><span lang="en">Sports massage</span></a><a href="/posturologie/"><span lang="fr">Posturologie</span><span lang="en">Posturology</span></a><a href="/entrainement-personnel/"><span lang="fr">Entraînement personnel</span><span lang="en">Personal training</span></a><a href="/blog/">Blog</a></nav>
+  <nav aria-label="Pages"><a href="/massotherapie-sportive/"><span lang="fr">Massothérapie sportive</span><span lang="en">Sports massage</span></a><a href="/posturologie/"><span lang="fr">Posturologie</span><span lang="en">Posturology</span></a><a href="/entrainement-personnel/"><span lang="fr">Entraînement personnel</span><span lang="en">Personal training</span></a><a href="/blog/">Blog</a><a href="/douleur-travail-bureau/"><span lang="fr">Travail de bureau</span><span lang="en">Desk work</span></a><a href="/coureurs/"><span lang="fr">Coureurs</span><span lang="en">Runners</span></a><a href="/danseurs/"><span lang="fr">Danseurs</span><span lang="en">Dancers</span></a><a href="/entreprises/"><span lang="fr">Entreprises</span><span lang="en">Corporate</span></a><a href="/alliances/"><span lang="fr">Alliances</span><span lang="en">Partnerships</span></a><a href="/guide-dos-bureau/"><span lang="fr">Guide gratuit</span><span lang="en">Free guide</span></a></nav>
   <span>© 2026 Andrés Romero</span>
   <nav aria-label="Réseaux / Social">
    <a href="https://www.instagram.com/functionalbodymethod">Instagram</a>
@@ -1025,7 +1028,7 @@ body.live{background:#090b18}
  </div>
 </footer>
 
-<script src="/assets/site.js?v=20261221g" defer></script>
+<script src="/assets/site.js?v=20261230a" defer></script>
 <script type="module" src="/assets/body3d.js?v=20261222c"></script>
 <script>
 // méthode : sur mobile, les 3 étapes deviennent un sélecteur (toucher ou glisser)

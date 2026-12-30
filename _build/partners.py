@@ -19,6 +19,10 @@ import pages as P  # noqa: E402  (header, footer, GA, SPRITE, BK, WA)
 ROOT = P.ROOT
 VALID = "30 juin 2027"
 
+# Slugs des partenaires qui ont DIT OUI. Une page n’est publiée que si son slug est ici.
+# Exemple : ACTIVE = {"pista", "equilibre"}
+ACTIVE = set()
+
 # slug, nom affiché, code, type ("cafe", "studio", "danse", "clinique", "bureau", "campus", "gym")
 PARTNERS = [
     ("pista", "Café Pista", "PISTA15", "cafe"),
@@ -173,6 +177,12 @@ def page(slug, name, code, kind):
 
 
 if __name__ == "__main__":
+    import shutil
+    n = 0
     for slug, name, code, kind in PARTNERS:
-        P.write(f"/{slug}/", page(slug, name, code, kind))
-    print(len(PARTNERS), "pages partenaires")
+        d = os.path.join(ROOT, slug)
+        if slug in ACTIVE:
+            P.write(f"/{slug}/", page(slug, name, code, kind)); n += 1
+        elif os.path.isfile(os.path.join(d, "index.html")) and len(os.listdir(d)) == 1:
+            shutil.rmtree(d)  # page d’un partenaire pas encore confirmé : retirée
+    print(n, "pages partenaires publiées")

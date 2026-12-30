@@ -14,6 +14,9 @@ document.addEventListener('click', function (e) {
   if (h.indexOf('setmore.com') > -1) gtag('event', 'clic_reservation', {link_url: h});
   else if (h.indexOf('wa.me') > -1) gtag('event', 'clic_whatsapp', {link_url: h});
   else if (h.indexOf('tel:') === 0) gtag('event', 'clic_telephone', {link_url: h});
+  else if (/\.pdf($|\?)/.test(h)) gtag('event', 'telechargement_guide', {link_url: h});
+  else if (h.indexOf('writereview') > -1) gtag('event', 'clic_avis_google', {link_url: h});
+  else if (h.indexOf('mailto:') === 0) gtag('event', 'clic_courriel', {link_url: h});
 });
 </script>
 <meta charset="utf-8">
@@ -37,7 +40,7 @@ document.addEventListener('click', function (e) {
 <link rel="icon" type="image/png" href="/logo-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=20261221g">
+<link rel="stylesheet" href="/assets/site.css?v=20261230a">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "name": "Functional Body Method Blog", "url": "https://www.functionalbodymethod.com/blog/", "publisher": {"@id": "https://www.functionalbodymethod.com/#business"}}</script>
 </head>
 <body class="live">
@@ -102,10 +105,11 @@ document.addEventListener('click', function (e) {
  <div class="wrap fgrid">
   <div><div class="flogo"><img src="/logo-mark-white.png" alt=""><span>Functional Body Method®</span></div><p>Massothérapie sportive, posturologie et entraînement à Montréal.</p></div>
   <div><b>Services</b><a href="/massotherapie-sportive/">Massothérapie sportive</a><a href="/posturologie/">Posturologie</a><a href="/entrainement-personnel/">Entraînement personnel</a></div>
-  <div><b>Ressources</b><a href="/blog/">Blog</a><a href="/#methode">La méthode</a><a href="/#faq">Questions fréquentes</a></div>
-  <div><b>Contact</b><a href="tel:+15142337525">(514) 233-7525</a><a href="https://wa.me/15142337525">WhatsApp</a><a href="https://www.instagram.com/functionalbodymethod">Instagram</a></div>
+  <div><b>Pour qui</b><a href="/douleur-travail-bureau/">Travail de bureau</a><a href="/coureurs/">Coureurs</a><a href="/danseurs/">Danseurs</a><a href="/entreprises/">Entreprises</a><a href="/alliances/">Alliances</a></div>
+  <div><b>Ressources</b><a href="/guide-dos-bureau/">Guide gratuit</a><a href="/blog/">Blog</a><a href="/#methode">La méthode</a><a href="/#faq">Questions fréquentes</a></div>
+  <div><b>Contact</b><a href="tel:+15142337525">(514) 233-7525</a><a href="https://wa.me/15142337525">WhatsApp</a><a href="https://www.instagram.com/functionalbodymethod">Instagram</a><a href="/plateau-mont-royal/">Plateau-Mont-Royal</a><a href="/mile-ex/">Mile-Ex</a><a href="/centre-ville/">Centre-ville</a></div>
  </div>
 </footer>
-<script src="/assets/site.js?v=20261221g" defer></script>
+<script src="/assets/site.js?v=20261230a" defer></script>
 </body>
 </html>

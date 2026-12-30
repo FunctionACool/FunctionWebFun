@@ -14,6 +14,9 @@ document.addEventListener('click', function (e) {
   if (h.indexOf('setmore.com') > -1) gtag('event', 'clic_reservation', {link_url: h});
   else if (h.indexOf('wa.me') > -1) gtag('event', 'clic_whatsapp', {link_url: h});
   else if (h.indexOf('tel:') === 0) gtag('event', 'clic_telephone', {link_url: h});
+  else if (/\.pdf($|\?)/.test(h)) gtag('event', 'telechargement_guide', {link_url: h});
+  else if (h.indexOf('writereview') > -1) gtag('event', 'clic_avis_google', {link_url: h});
+  else if (h.indexOf('mailto:') === 0) gtag('event', 'clic_courriel', {link_url: h});
 });
 </script>
 <meta charset="utf-8">
@@ -37,7 +40,7 @@ document.addEventListener('click', function (e) {
 <link rel="icon" type="image/png" href="/logo-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=20261221g">
+<link rel="stylesheet" href="/assets/site.css?v=20261230a">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "The ideal 10-minute warm-up: mobility, activation, then intensity", "description": "A 3-step warm-up routine, what to avoid right before training and how to adapt it to Montreal winters. By Andrés Romero, personal trainer in Montreal.", "inLanguage": "en-CA", "image": "https://www.functionalbodymethod.com/img/s-fente.webp", "datePublished": "2026-12-22", "dateModified": "2026-12-22", "mainEntityOfPage": "https://www.functionalbodymethod.com/en/blog/10-minute-warm-up/", "author": {"@type": "Person", "@id": "https://www.functionalbodymethod.com/#andres", "name": "Andrés Romero"}, "publisher": {"@id": "https://www.functionalbodymethod.com/#business"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.functionalbodymethod.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.functionalbodymethod.com/en/blog/"}, {"@type": "ListItem", "position": 3, "name": "The ideal 10-minute warm-up", "item": "https://www.functionalbodymethod.com/en/blog/10-minute-warm-up/"}]}]}</script>
 </head>
 <body class="live">
@@ -135,10 +138,11 @@ document.addEventListener('click', function (e) {
  <div class="wrap fgrid">
   <div><div class="flogo"><img src="/logo-mark-white.png" alt=""><span>Functional Body Method®</span></div><p>Sports massage, posturology and training in Montreal.</p></div>
   <div><b>Services</b><a href="/en/sports-massage/">Sports massage</a><a href="/en/posturology/">Posturology</a><a href="/en/personal-training/">Personal training</a></div>
-  <div><b>Resources</b><a href="/en/blog/">Blog</a><a href="/en/#methode">The method</a><a href="/en/#faq">Common questions</a></div>
-  <div><b>Contact</b><a href="tel:+15142337525">(514) 233-7525</a><a href="https://wa.me/15142337525">WhatsApp</a><a href="https://www.instagram.com/functionalbodymethod">Instagram</a></div>
+  <div><b>Who it’s for</b><a href="/en/desk-work-pain/">Desk work</a><a href="/en/runners/">Runners</a><a href="/en/dancers/">Dancers</a><a href="/en/corporate-wellness/">Corporate</a><a href="/en/partnerships/">Partnerships</a></div>
+  <div><b>Resources</b><a href="/en/desk-back-guide/">Free guide</a><a href="/en/blog/">Blog</a><a href="/en/#methode">The method</a><a href="/en/#faq">Common questions</a></div>
+  <div><b>Contact</b><a href="tel:+15142337525">(514) 233-7525</a><a href="https://wa.me/15142337525">WhatsApp</a><a href="https://www.instagram.com/functionalbodymethod">Instagram</a><a href="/en/plateau-mont-royal/">Plateau-Mont-Royal</a><a href="/en/mile-ex/">Mile-Ex</a><a href="/en/downtown/">Downtown</a></div>
  </div>
 </footer>
-<script src="/assets/site.js?v=20261221g" defer></script>
+<script src="/assets/site.js?v=20261230a" defer></script>
 </body>
 </html>

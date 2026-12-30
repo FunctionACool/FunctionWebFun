@@ -27,11 +27,14 @@ document.addEventListener('click', function (e) {
   if (h.indexOf('setmore.com') > -1) gtag('event', 'clic_reservation', {link_url: h});
   else if (h.indexOf('wa.me') > -1) gtag('event', 'clic_whatsapp', {link_url: h});
   else if (h.indexOf('tel:') === 0) gtag('event', 'clic_telephone', {link_url: h});
+  else if (/\\.pdf($|\\?)/.test(h)) gtag('event', 'telechargement_guide', {link_url: h});
+  else if (h.indexOf('writereview') > -1) gtag('event', 'clic_avis_google', {link_url: h});
+  else if (h.indexOf('mailto:') === 0) gtag('event', 'clic_courriel', {link_url: h});
 });
 </script>
 """  # Google Analytics, inséré dans chaque page
-TODAY = "2026-12-03"
-ASSET_V = "20261221g"  # changer à chaque modification de site.css / site.js (vide le cache des téléphones)
+TODAY = "2026-12-30"
+ASSET_V = "20261230a"  # changer à chaque modification de site.css / site.js (vide le cache des téléphones)
 
 # url de chaque page, par langue
 URL = {
@@ -43,6 +46,16 @@ URL = {
     "neck": {"fr": "/blog/douleur-cou-ordinateur/", "en": "/en/blog/neck-pain-computer/"},
     "recus": {"fr": "/blog/recus-massotherapie-assurances/", "en": "/en/blog/massage-receipts-insurance/"},
     "promo": {"fr": "/parcours-postural/", "en": "/en/postural-program/"},
+    "alliances": {"fr": "/alliances/", "en": "/en/partnerships/"},
+    "dancers": {"fr": "/danseurs/", "en": "/en/dancers/"},
+    "desk": {"fr": "/douleur-travail-bureau/", "en": "/en/desk-work-pain/"},
+    "runners": {"fr": "/coureurs/", "en": "/en/runners/"},
+    "corporate": {"fr": "/entreprises/", "en": "/en/corporate-wellness/"},
+    "plateau": {"fr": "/plateau-mont-royal/", "en": "/en/plateau-mont-royal/"},
+    "mileex": {"fr": "/mile-ex/", "en": "/en/mile-ex/"},
+    "downtown": {"fr": "/centre-ville/", "en": "/en/downtown/"},
+    "guide": {"fr": "/guide-dos-bureau/", "en": "/en/desk-back-guide/"},
+    "reviews": {"fr": "/avis/", "en": "/en/reviews/"},
 }
 
 SPRITE = '''<svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -197,8 +210,9 @@ def footer(lang):
  <div class="wrap fgrid">
   <div><div class="flogo"><img src="/logo-mark-white.png" alt=""><span>Functional Body Method®</span></div><p>{t["f_tag"]}</p></div>
   <div><b>{t["services"]}</b><a href="{URL["massage"][lang]}">{t["n_massage"]}</a><a href="{URL["posture"][lang]}">{t["n_posture"]}</a><a href="{URL["training"][lang]}">{t["n_training"]}</a></div>
-  <div><b>{t["f_res"]}</b><a href="{URL["blog"][lang]}">{t["blog"]}</a><a href="{home}#methode">{t["method"]}</a><a href="{home}#faq">{t["faq"]}</a></div>
-  <div><b>{t["contact"]}</b><a href="tel:+15142337525">(514) 233-7525</a><a href="{WA}">WhatsApp</a><a href="https://www.instagram.com/functionalbodymethod">Instagram</a></div>
+  <div><b>{"Pour qui" if lang == "fr" else "Who it’s for"}</b><a href="{URL["desk"][lang]}">{"Travail de bureau" if lang == "fr" else "Desk work"}</a><a href="{URL["runners"][lang]}">{"Coureurs" if lang == "fr" else "Runners"}</a><a href="{URL["dancers"][lang]}">{"Danseurs" if lang == "fr" else "Dancers"}</a><a href="{URL["corporate"][lang]}">{"Entreprises" if lang == "fr" else "Corporate"}</a><a href="{URL["alliances"][lang]}">{"Alliances" if lang == "fr" else "Partnerships"}</a></div>
+  <div><b>{t["f_res"]}</b><a href="{URL["guide"][lang]}">{"Guide gratuit" if lang == "fr" else "Free guide"}</a><a href="{URL["blog"][lang]}">{t["blog"]}</a><a href="{home}#methode">{t["method"]}</a><a href="{home}#faq">{t["faq"]}</a></div>
+  <div><b>{t["contact"]}</b><a href="tel:+15142337525">(514) 233-7525</a><a href="{WA}">WhatsApp</a><a href="https://www.instagram.com/functionalbodymethod">Instagram</a><a href="{URL["plateau"][lang]}">Plateau-Mont-Royal</a><a href="{URL["mileex"][lang]}">Mile-Ex</a><a href="{URL["downtown"][lang]}">{"Centre-ville" if lang == "fr" else "Downtown"}</a></div>
  </div>
 </footer>
 <script src="/assets/site.js?v={ASSET_V}" defer></script>
@@ -789,8 +803,11 @@ def write(path, html):
         f.write(html)
 
 
+NOINDEX = {"reviews"}
+
+
 def sitemap():
-    keys = list(URL)
+    keys = [k for k in URL if k not in NOINDEX]
     rows = []
     for k in keys:
         for lang in ("fr", "en"):

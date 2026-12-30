@@ -14,6 +14,9 @@ document.addEventListener('click', function (e) {
   if (h.indexOf('setmore.com') > -1) gtag('event', 'clic_reservation', {link_url: h});
   else if (h.indexOf('wa.me') > -1) gtag('event', 'clic_whatsapp', {link_url: h});
   else if (h.indexOf('tel:') === 0) gtag('event', 'clic_telephone', {link_url: h});
+  else if (/\.pdf($|\?)/.test(h)) gtag('event', 'telechargement_guide', {link_url: h});
+  else if (h.indexOf('writereview') > -1) gtag('event', 'clic_avis_google', {link_url: h});
+  else if (h.indexOf('mailto:') === 0) gtag('event', 'clic_courriel', {link_url: h});
 });
 </script>
 <meta charset="utf-8">
@@ -37,7 +40,7 @@ document.addEventListener('click', function (e) {
 <link rel="icon" type="image/png" href="/logo-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Saira:wght@400;500;600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=20261221g">
+<link rel="stylesheet" href="/assets/site.css?v=20261230a">
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Personal training", "serviceType": "Personal training", "description": "Personal training in Montreal: calisthenics, Olympic weightlifting and functional strength. In studio: $75 (60 min) or $110 (90 min). $85 at home.", "provider": {"@id": "https://www.functionalbodymethod.com/#business"}, "areaServed": ["Montréal", "Laval", "Blainville"], "offers": [{"@type": "Offer", "name": "In studio", "price": 75, "priceCurrency": "CAD"}, {"@type": "Offer", "name": "At home", "price": 85, "priceCurrency": "CAD"}]}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.functionalbodymethod.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Personal training", "item": "https://www.functionalbodymethod.com/en/personal-training/"}]}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do I need to be fit to start?", "acceptedAnswer": {"@type": "Answer", "text": "No. We start from where you are, whether you are a beginner or preparing for a competition."}}, {"@type": "Question", "name": "Can I combine training and massage therapy?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, that is the strength of the method: we treat what is blocking, then build strength."}}, {"@type": "Question", "name": "Do you offer remote programming?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, digital coaching is available wherever you are."}}, {"@type": "Question", "name": "How much is an at-home session?", "acceptedAnswer": {"@type": "Answer", "text": "$85 + tax, versus $75 + tax in studio."}}]}]}</script>
 </head>
 <body>
@@ -164,10 +167,11 @@ document.addEventListener('click', function (e) {
  <div class="wrap fgrid">
   <div><div class="flogo"><img src="/logo-mark-white.png" alt=""><span>Functional Body Method®</span></div><p>Sports massage, posturology and training in Montreal.</p></div>
   <div><b>Services</b><a href="/en/sports-massage/">Sports massage</a><a href="/en/posturology/">Posturology</a><a href="/en/personal-training/">Personal training</a></div>
-  <div><b>Resources</b><a href="/en/blog/">Blog</a><a href="/en/#methode">The method</a><a href="/en/#faq">Common questions</a></div>
-  <div><b>Contact</b><a href="tel:+15142337525">(514) 233-7525</a><a href="https://wa.me/15142337525">WhatsApp</a><a href="https://www.instagram.com/functionalbodymethod">Instagram</a></div>
+  <div><b>Who it’s for</b><a href="/en/desk-work-pain/">Desk work</a><a href="/en/runners/">Runners</a><a href="/en/dancers/">Dancers</a><a href="/en/corporate-wellness/">Corporate</a><a href="/en/partnerships/">Partnerships</a></div>
+  <div><b>Resources</b><a href="/en/desk-back-guide/">Free guide</a><a href="/en/blog/">Blog</a><a href="/en/#methode">The method</a><a href="/en/#faq">Common questions</a></div>
+  <div><b>Contact</b><a href="tel:+15142337525">(514) 233-7525</a><a href="https://wa.me/15142337525">WhatsApp</a><a href="https://www.instagram.com/functionalbodymethod">Instagram</a><a href="/en/plateau-mont-royal/">Plateau-Mont-Royal</a><a href="/en/mile-ex/">Mile-Ex</a><a href="/en/downtown/">Downtown</a></div>
  </div>
 </footer>
-<script src="/assets/site.js?v=20261221g" defer></script>
+<script src="/assets/site.js?v=20261230a" defer></script>
 </body>
 </html>
