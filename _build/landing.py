@@ -70,6 +70,8 @@ STYLE = """<style>
 .codebox small{display:block;color:var(--mute);font-size:13px;margin-bottom:2px}
 .codebox b{display:block;font:600 clamp(32px,4vw,44px)/1 Saira,sans-serif;letter-spacing:.04em;color:var(--ink)!important;opacity:1!important;visibility:visible!important}
 .codebox button{font:600 14px Figtree,sans-serif;background:var(--blue);color:#fff;border:0;border-radius:999px;padding:9px 16px;cursor:pointer}
+.seo2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}
+.seo2 h3{font-size:21px;font-weight:600;margin-bottom:8px}.seo2 p{margin:0;color:var(--mute);line-height:1.6}.seo2 a{color:var(--blue)}
 .offerg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
 .vtable{width:100%;border-collapse:collapse;font-size:16px}
 .vtable th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:0 0 10px}
@@ -77,7 +79,7 @@ STYLE = """<style>
 .vtable td:not(:first-child),.vtable th:not(:first-child){padding-left:14px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
 .vtable td:last-child{color:var(--blue);font-weight:600}
 .vtable s{color:var(--mute)}
-@media(max-width:860px){.offerg,.ways,.formats,.quote2,.links3,.info,.guide,.revqr{grid-template-columns:minmax(0,1fr)}.revqr img{width:150px;height:150px}}
+@media(max-width:860px){.seo2,.offerg,.ways,.formats,.quote2,.links3,.info,.guide,.revqr{grid-template-columns:minmax(0,1fr)}.revqr img{width:150px;height:150px}}
 </style>"""
 
 L = {
@@ -154,7 +156,8 @@ def page(lang, key, d):
     if d.get("service"):
         graph.append({"@type": "Service", "name": d["service"], "serviceType": d["service"], "description": d["desc"],
                       "provider": {"@id": SITE + "/#business"}, "areaServed": d.get("area", ["Montréal"]),
-                      "audience": {"@type": "Audience", "audienceType": d.get("audience", d["crumb"])}})
+                      "audience": {"@type": "Audience", "audienceType": d.get("audience", d["crumb"])},
+                      **({"offers": d["offers"]} if d.get("offers") else {})})
     ld = {"@context": "https://schema.org", "@graph": graph}
     h = P.head(lang, key, d["title"], d["desc"], ld)
     if d.get("noindex"):
@@ -660,79 +663,6 @@ PAGES["reviews"] = {
                sections=[review_section("en")]),
 }
 
-CODE = "NOUVELAN15"
-END = {"fr": "31 janvier 2027", "en": "January 31, 2027"}
-
-
-def price_rows(lang):
-    fr = lang == "fr"
-    rows = [("Massothérapie sportive, 60 min" if fr else "Sports massage, 60 min", 120),
-            ("Massothérapie sportive, 90 min" if fr else "Sports massage, 90 min", 150),
-            ("Évaluation posturale, 90 min" if fr else "Postural assessment, 90 min", 120),
-            ("Entraînement personnel, 60 min" if fr else "Personal training, 60 min", 75)]
-    def m(v):
-        txt = f"{v:,.2f}".replace(".00", "")
-        return (txt.replace(".", ",") + " $") if fr else ("$" + txt)
-    tr = "".join(f"<tr><td>{a}</td><td><s>{m(v)}</s></td><td><b>{m(round(v * .85, 2))}</b></td></tr>" for a, v in rows)
-    hd = f'<tr><th>{"Séance" if fr else "Session"}</th><th>{"Prix" if fr else "Price"}</th><th>{"Avec le code" if fr else "With the code"}</th></tr>'
-    note = "Tarifs en studio, taxes en sus. Le rabais s’applique aussi à domicile." if fr else "Studio rates, plus tax. The discount also applies to home visits."
-    return f'''<section class="band wallband">
- <div class="wrap">
-  <div class="head"><h2>{"Ce que vous payez" if fr else "What you pay"}</h2><p class="lede">{"15 % de moins sur votre première séance, quel que soit le service." if fr else "15% off your first session, whatever the service."}</p></div>
-  <table class="ptable">{hd}{tr}</table>
-  <p style="margin-top:12px;font-size:14px;color:var(--mute)">{note}</p>
- </div>
-</section>'''
-
-
-def codebox(lang):
-    fr = lang == "fr"
-    return (f'<div class="codebox"><div><small>{"Votre code" if fr else "Your code"}</small><b>{CODE}</b></div>'
-            f'<button type="button" onclick="try{{navigator.clipboard.writeText(\'{CODE}\');this.textContent=\'{"Copié ✓" if fr else "Copied ✓"}\'}}catch(e){{}}">{"Copier" if fr else "Copy"}</button></div>')
-
-
-PAGES["promo"] = {
-    "fr": dict(crumb="Offre du Nouvel An", title="Offre du Nouvel An : 15 % sur votre première séance | Functional Body Method",
-               desc="Nouvel An 2027 : 15 % sur votre première séance de massothérapie sportive, de posturologie ou d’entraînement avec Andrés Romero à Montréal. Code NOUVELAN15, jusqu’au 31 janvier 2027.",
-               kicker="Offre du Nouvel An", h1="2027, l’année où la douleur <em>ne décide plus.</em>",
-               lede="Pour bien commencer l’année : 15 % sur votre première séance, en massothérapie sportive, en posturologie ou en entraînement.",
-               facts=["-15 % première séance", "Jusqu’au 31 janvier 2027", "Reçus RMPQ"], img="/img/hero-seance.webp",
-               alt="Séance de massothérapie sportive au studio", cta="Réserver avec le code",
-               cta2=("WhatsApp", WA + "?text=" + quote(f"Bonjour Andrés, j’aimerais réserver ma première séance avec le code {CODE}.")),
-               wa=f"Bonjour Andrés, j’aimerais réserver ma première séance avec le code {CODE}.",
-               sections=[f'''<section class="band book"><div class="wrap"><div class="head"><h2>Votre code</h2><p class="lede">Inscrivez-le dans le champ « Code promo » en réservant.</p></div>{codebox("fr")}<p style="color:var(--muteD);font-size:14px;margin:8px 0 0">Valable pour les nouveaux clients, sur la première séance, jusqu’au {END["fr"]}. Non cumulable avec les forfaits ni avec un autre code.</p></div></section>''',
-                         price_rows("fr"),
-                         steps("En trois étapes", [("Choisissez un créneau", "En ligne, du lundi au samedi, au studio ou à domicile."),
-                                                   (f"Inscrivez {CODE}", "Dans le champ « Code promo » du formulaire de réservation."),
-                                                   ("Payez 15 % de moins", "Le rabais est appliqué au paiement de votre première séance.")], "fr")],
-               quotes=[Q_BACK, Q_ATH],
-               faq=[("Qui peut profiter de l’offre ?", "Toute personne qui n’a jamais eu de séance avec moi."),
-                    ("Jusqu’à quand ?", "Réservez avec le code jusqu’au 31 janvier 2027. La séance peut avoir lieu un peu plus tard : écrivez-moi."),
-                    ("Est-ce valable à domicile ?", "Oui, le rabais s’applique aussi au tarif à domicile."),
-                    ("Puis-je l’offrir en cadeau ?", "Oui : écrivez-moi sur WhatsApp et je prépare une carte-cadeau avec le rabais."),
-                    ("Les séances sont-elles remboursées ?", "Je remets des reçus RMPQ pour la massothérapie. Vérifiez votre couverture auprès de votre assureur.")]),
-    "en": dict(crumb="New Year offer", title="New Year offer: 15% off your first session | Functional Body Method",
-               desc="New Year 2027: 15% off your first sports massage, posturology or training session with Andrés Romero in Montreal. Code NOUVELAN15, until January 31, 2027.",
-               kicker="New Year offer", h1="2027, the year pain <em>stops calling the shots.</em>",
-               lede="Start the year right: 15% off your first session, in sports massage, posturology or training.",
-               facts=["15% off first session", "Until January 31, 2027", "RMPQ receipts"], img="/img/hero-seance.webp",
-               alt="Sports massage session at the studio", cta="Book with the code",
-               cta2=("WhatsApp", WA + "?text=" + quote(f"Hi Andrés, I’d like to book my first session with the code {CODE}.")),
-               wa=f"Hi Andrés, I’d like to book my first session with the code {CODE}.",
-               sections=[f'''<section class="band book"><div class="wrap"><div class="head"><h2>Your code</h2><p class="lede">Enter it in the “Promo code” field when booking.</p></div>{codebox("en")}<p style="color:var(--muteD);font-size:14px;margin:8px 0 0">Valid for new clients, on the first session, until {END["en"]}. Not combinable with packages or another code.</p></div></section>''',
-                         price_rows("en"),
-                         steps("In three steps", [("Pick a time slot", "Online, Monday to Saturday, at the studio or at home."),
-                                                  (f"Enter {CODE}", "In the “Promo code” field of the booking form."),
-                                                  ("Pay 15% less", "The discount is applied when you pay for your first session.")], "en")],
-               quotes=[Q_BACK, Q_ATH],
-               faq=[("Who can use the offer?", "Anyone who has never had a session with me."),
-                    ("Until when?", "Book with the code until January 31, 2027. The session itself can be a bit later: message me."),
-                    ("Does it apply to home visits?", "Yes, the discount also applies to the home rate."),
-                    ("Can I give it as a gift?", "Yes: message me on WhatsApp and I’ll prepare a gift card with the discount."),
-                    ("Are sessions covered by insurance?", "I provide RMPQ receipts for massage therapy. Check your coverage with your insurer.")]),
-}
-
-
 CODE_NY = "NOUVEL15"
 NY_END = {"fr": "31 janvier 2027", "en": "January 31, 2027"}
 
@@ -768,29 +698,77 @@ def offer_section(lang):
 </section>'''
 
 
+def ny_seo(lang):
+    fr = lang == "fr"
+    U = P.URL
+    if fr:
+        blocks = [("Massage sportif à Montréal pour bien commencer 2027",
+                   f"Les Fêtes laissent des traces : des heures assis en voiture ou en avion, moins de mouvement, plus de stress. Janvier est le bon moment pour une <a href=\"{U['massage']['fr']}\">massothérapie sportive</a> qui relâche en profondeur la nuque, le dos et les hanches, au studio du Plateau-Mont-Royal ou à domicile."),
+                  ("Une douleur récente au dos, au cou ou aux épaules ?",
+                   f"Un torticolis au réveil, un bas du dos qui bloque après avoir pelleté, des épaules qui montent devant l’ordinateur : on commence par une <a href=\"{U['posture']['fr']}\">évaluation posturale</a> pour trouver ce qui compense, puis on traite. Si la douleur relève d’un médecin ou d’un physiothérapeute, je vous le dis et je vous réfère."),
+                  ("Reprendre l’entraînement sans se blesser",
+                   f"Bonne résolution : se remettre en forme. Pour qu’elle tienne plus de trois semaines, on reprend progressivement, avec un <a href=\"{U['training']['fr']}\">entraînement personnel</a> adapté à votre corps. Pas un gym bro : un guide pour votre corps."),
+                  ("Travail de bureau, course, danse",
+                   f"Je traite surtout les douleurs liées au <a href=\"{U['desk']['fr']}\">travail de bureau</a>, à la <a href=\"{U['runners']['fr']}\">course</a> et à la <a href=\"{U['dancers']['fr']}\">danse</a>. Reçus RMPQ pour les assurances.")]
+        h = "Pourquoi réserver en janvier"
+    else:
+        blocks = [("Sports massage in Montreal to start 2027 right",
+                   f"The holidays leave a mark: hours sitting in the car or on a plane, less movement, more stress. January is the right time for a <a href=\"{U['massage']['en']}\">sports massage</a> that releases your neck, back and hips in depth, at the Plateau-Mont-Royal studio or at home."),
+                  ("Recent back, neck or shoulder pain?",
+                   f"A stiff neck when you wake up, a lower back that locks after shovelling snow, shoulders creeping up at the computer: we start with a <a href=\"{U['posture']['en']}\">postural assessment</a> to find what compensates, then we treat it. If the pain is a matter for a doctor or physiotherapist, I’ll tell you and refer you."),
+                  ("Get back to training without getting hurt",
+                   f"New Year’s resolution: get back in shape. To make it last more than three weeks, we restart gradually, with <a href=\"{U['training']['en']}\">personal training</a> adapted to your body. Not a gym bro: a guide for your body."),
+                  ("Desk work, running, dance",
+                   f"I mostly treat pain linked to <a href=\"{U['desk']['en']}\">desk work</a>, <a href=\"{U['runners']['en']}\">running</a> and <a href=\"{U['dancers']['en']}\">dance</a>. RMPQ receipts for insurance.")]
+        h = "Why book in January"
+    items = "".join(f"<div><h3>{a}</h3><p>{b}</p></div>" for a, b in blocks)
+    return f'''<section class="band">
+ <div class="wrap">
+  <div class="head"><h2>{h}</h2></div>
+  <div class="seo2">{items}</div>
+ </div>
+</section>'''
+
+
+def ny_offers(lang):
+    rows = [("Massothérapie sportive 60 min" if lang == "fr" else "Sports massage 60 min", 120),
+            ("Évaluation posturale 90 min" if lang == "fr" else "Postural assessment 90 min", 120),
+            ("Massothérapie sportive 90 min" if lang == "fr" else "Sports massage 90 min", 150),
+            ("Entraînement personnel 60 min" if lang == "fr" else "Personal training 60 min", 75)]
+    return [{"@type": "Offer", "name": f"{a} (-15 %)", "price": f"{round(v * .85, 2):.2f}", "priceCurrency": "CAD",
+             "validFrom": "2026-12-30", "validThrough": "2027-01-31", "url": SITE + P.URL["promo"][lang],
+                          "availability": "https://schema.org/InStock"} for a, v in rows]
+
+
 PAGES["promo"] = {
-    "fr": dict(crumb="Offre du Nouvel An", title="Offre du Nouvel An : 15 % sur votre première séance | Functional Body Method",
-               desc="Nouvelle année, nouveau départ : 15 % sur votre première séance de massothérapie sportive, posturologie ou entraînement avec Andrés Romero à Montréal. Code NOUVEL15, jusqu’au 31 janvier 2027.",
-               kicker="Offre du Nouvel An 2027", h1="Nouvelle année. <em>Nouveau départ pour votre corps.</em>",
-               lede="Commencez 2027 sans cette douleur qui traîne depuis des mois : 15 % sur votre première séance, massage, posturologie ou entraînement.",
+    "fr": dict(crumb="Offre du Nouvel An", title="Promotion massage Montréal : -15 % pour le Nouvel An 2027 | Functional Body Method",
+               desc="Promotion du Nouvel An à Montréal : 15 % sur votre premier massage sportif, évaluation posturale ou entraînement. Douleur au dos, au cou ou aux épaules ? Plateau-Mont-Royal ou à domicile. Code NOUVEL15.",
+               service="Massothérapie sportive à Montréal : promotion du Nouvel An", area=["Montréal", "Plateau-Mont-Royal", "Mile End", "Centre-ville"], audience="Nouveaux clients", offers=ny_offers("fr"),
+               kicker="Promotion massage Montréal · Nouvel An 2027", h1="Nouvelle année. <em>Nouveau départ pour votre corps.</em>",
+               lede="Commencez 2027 sans cette douleur au dos, au cou ou aux épaules : 15 % sur votre première séance de massothérapie sportive, de posturologie ou d’entraînement à Montréal.",
                facts=["-15 % · code NOUVEL15", "Réservez d’ici le 31 janvier 2027", "Nouveaux clients"], img="/img/sm-hanche-sourire.webp",
                alt="Séance de massothérapie sportive au studio", cta="Réserver avec NOUVEL15", cta2=("Voir le code", "#code"),
                wa="Bonjour Andrés, j’aimerais réserver ma première séance avec le code NOUVEL15.",
-               sections=[offer_section("fr")], quotes=[Q_BACK, Q_ATH],
-               faq=[("Qui peut profiter de l’offre ?", "Les nouveaux clients, sur leur première séance : massothérapie sportive, évaluation posturale ou entraînement personnel."),
+               sections=[offer_section("fr"), ny_seo("fr")], quotes=[Q_BACK, Q_ATH],
+               faq=[("Où trouver un bon massage sportif à Montréal en janvier ?", "Chez Functional Body Method, au studio X-Fit Saint-Laurent (3863, boul. Saint-Laurent, Plateau-Mont-Royal), au 6666, rue Saint-Urbain, ou à domicile. 5,0 ★ sur Google et 15 % de rabais sur la première séance jusqu’au 31 janvier 2027."),
+                    ("Un massage aide-t-il pour une douleur récente ?", "Pour une tension ou une raideur récente (torticolis, bas du dos bloqué, épaules tendues), oui, souvent. Pour une blessure aiguë, une chute ou une douleur avec engourdissements, consultez d’abord un médecin : je vous référerai au besoin."),
+                    ("Qui peut profiter de l’offre ?", "Les nouveaux clients, sur leur première séance : massothérapie sportive, évaluation posturale ou entraînement personnel."),
                     ("Jusqu’à quand ?", "Réservez d’ici le 31 janvier 2027. La séance peut avoir lieu jusqu’au 28 février 2027."),
                     ("Est-ce cumulable ?", "Non, l’offre ne se cumule pas avec un autre rabais ou un forfait."),
                     ("Les massages sont-ils remboursés ?", "Je remets des reçus RMPQ pour la massothérapie. Vérifiez votre couverture auprès de votre assureur."),
                     ("Où se passent les séances ?", "Chez X-Fit Saint-Laurent (3863, boul. Saint-Laurent, studio 201), au 6666, rue Saint-Urbain, ou à domicile.")]),
-    "en": dict(crumb="New Year offer", title="New Year offer: 15% off your first session | Functional Body Method",
-               desc="New year, fresh start: 15% off your first sports massage, posturology or training session with Andrés Romero in Montreal. Code NOUVEL15, until January 31, 2027.",
-               kicker="New Year offer 2027", h1="New year. <em>A fresh start for your body.</em>",
-               lede="Start 2027 without the pain that’s been dragging on for months: 15% off your first session, massage, posturology or training.",
+    "en": dict(crumb="New Year offer", title="Massage deal Montreal: 15% off for New Year 2027 | Functional Body Method",
+               desc="New Year massage deal in Montreal: 15% off your first sports massage, postural assessment or training session. Back, neck or shoulder pain? Plateau-Mont-Royal or at home. Code NOUVEL15.",
+               service="Sports massage in Montreal: New Year offer", area=["Montreal", "Plateau-Mont-Royal", "Mile End", "Downtown"], audience="New clients", offers=ny_offers("en"),
+               kicker="Montreal massage deal · New Year 2027", h1="New year. <em>A fresh start for your body.</em>",
+               lede="Start 2027 without that back, neck or shoulder pain: 15% off your first sports massage, posturology or personal training session in Montreal.",
                facts=["15% off · code NOUVEL15", "Book by January 31, 2027", "New clients"], img="/img/sm-hanche-sourire.webp",
                alt="Sports massage session at the studio", cta="Book with NOUVEL15", cta2=("See the code", "#code"),
                wa="Hi Andrés, I’d like to book my first session with the code NOUVEL15.",
-               sections=[offer_section("en")], quotes=[Q_BACK, Q_ATH],
-               faq=[("Who is the offer for?", "New clients, on their first session: sports massage, postural assessment or personal training."),
+               sections=[offer_section("en"), ny_seo("en")], quotes=[Q_BACK, Q_ATH],
+               faq=[("Where can I get a good sports massage in Montreal in January?", "At Functional Body Method, at the X-Fit Saint-Laurent studio (3863 Saint-Laurent Blvd, Plateau-Mont-Royal), at 6666 Saint-Urbain Street, or at home. 5.0 ★ on Google and 15% off the first session until January 31, 2027."),
+                    ("Does massage help with recent pain?", "For recent tension or stiffness (stiff neck, locked lower back, tight shoulders), often yes. For an acute injury, a fall or pain with numbness, see a doctor first: I’ll refer you if needed."),
+                    ("Who is the offer for?", "New clients, on their first session: sports massage, postural assessment or personal training."),
                     ("Until when?", "Book by January 31, 2027. The session can take place until February 28, 2027."),
                     ("Can it be combined?", "No, the offer can’t be combined with another discount or package."),
                     ("Are massages covered by insurance?", "I provide RMPQ receipts for massage therapy. Check your coverage with your insurer."),
