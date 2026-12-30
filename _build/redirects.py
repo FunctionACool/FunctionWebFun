@@ -23,7 +23,7 @@ REDIRECTS = {
     "/ourservices": "/massotherapie-sportive/",
     "/strategic-manual-therapy": "/massotherapie-sportive/",
     "/strategic-personal-training": "/entrainement-personnel/",
-    "/thefunctionalmethod": "/parcours-postural/",
+    "/thefunctionalmethod": "/offre-nouvel-an/",
     "/insidethefunctionalmethod": "/blog/",
     "/insidethefunctionalmethod/posturologie-montral-valuation-et-traitement-fbm": "/posturologie/",
     "/insidethefunctionalmethod/posturologie-montreal": "/posturologie/",

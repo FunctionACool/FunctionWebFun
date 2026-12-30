@@ -45,7 +45,7 @@ URL = {
     "blog": {"fr": "/blog/", "en": "/en/blog/"},
     "neck": {"fr": "/blog/douleur-cou-ordinateur/", "en": "/en/blog/neck-pain-computer/"},
     "recus": {"fr": "/blog/recus-massotherapie-assurances/", "en": "/en/blog/massage-receipts-insurance/"},
-    "promo": {"fr": "/parcours-postural/", "en": "/en/postural-program/"},
+    "promo": {"fr": "/offre-nouvel-an/", "en": "/en/new-year-offer/"},
     "alliances": {"fr": "/alliances/", "en": "/en/partnerships/"},
     "dancers": {"fr": "/danseurs/", "en": "/en/dancers/"},
     "desk": {"fr": "/douleur-travail-bureau/", "en": "/en/desk-work-pain/"},

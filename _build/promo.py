@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+# OBSOLÈTE : le Parcours postural (déc. 2026) est terminé. /parcours-postural/ redirige vers l’offre en cours (voir landing.py). Ne pas relancer.
 """Page de l'offre « Parcours postural » (FR + EN).
 
 Usage, depuis la racine du dépôt :  python3 _build/promo.py

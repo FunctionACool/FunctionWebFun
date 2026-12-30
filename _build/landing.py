@@ -18,7 +18,7 @@ SITE, BK, WA = P.SITE, P.BK, P.WA
 REVIEW = "https://search.google.com/local/writereview?placeid=ChIJl4IOWyelQKIRXbgi0iYUI5A"
 MAPS = "https://www.google.com/maps/search/?api=1&query=Functional%20Body%20Method%20Andr%C3%A9s%20Romero&query_place_id=ChIJl4IOWyelQKIRXbgi0iYUI5A"
 
-with open(os.path.join(P.ROOT, "parcours-postural", "index.html"), encoding="utf-8") as f:
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "icons_extra.svg"), encoding="utf-8") as f:
     _promo = f.read()
 EXTRA = "".join(re.findall(r'<symbol id="i-(?:cal|chat|phone2|desk|gift)".*?</symbol>', _promo, re.S))
 
@@ -56,9 +56,28 @@ STYLE = """<style>
 .ex b{display:block}.ex span{color:var(--mute);font-size:15px}
 .cover{background:var(--ink);color:#fff;border-radius:4px;padding:34px;aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:space-between;max-width:360px;justify-self:center;width:100%}
 .cover small{color:#8fb0ff;font-weight:600}.cover strong{font:500 34px/1.1 Saira,sans-serif}
+.codebox{display:flex;align-items:center;gap:14px 18px;flex-wrap:wrap;margin:6px 0 12px;padding:16px 20px;background:rgba(255,255,255,.06);border:1px dashed #8fb0ff;border-radius:4px;width:max-content;max-width:100%}
+.codebox small{display:block;color:#c9cfe0;font-size:13px;margin-bottom:2px}
+.codebox b{font:600 clamp(30px,3.6vw,42px)/1 Saira,sans-serif;letter-spacing:.04em;color:#fff}
+.codebox button{font:600 14px Figtree,sans-serif;background:var(--blue);color:#fff;border:0;border-radius:999px;padding:9px 16px;cursor:pointer}
+.ptable{width:100%;border-collapse:collapse;font-size:16px;background:#fff;border-radius:4px}
+.ptable th,.ptable td{padding:14px 18px;border-bottom:1px solid var(--line);text-align:left}
+.ptable td:not(:first-child),.ptable th:not(:first-child){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ptable s{color:var(--mute)}.ptable b{color:var(--blue);font-weight:600}
 .revqr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;background:#fff;border-radius:4px;padding:28px}
 .revqr img{width:180px;height:180px}
-@media(max-width:860px){.ways,.formats,.quote2,.links3,.info,.guide,.revqr{grid-template-columns:minmax(0,1fr)}.revqr img{width:150px;height:150px}}
+.codebox{display:flex;align-items:center;gap:14px 18px;flex-wrap:wrap;margin:0 0 12px;padding:18px 22px;background:#fff;border:1px dashed var(--blue);border-radius:4px;width:max-content;max-width:100%;color:var(--ink)}
+.codebox small{display:block;color:var(--mute);font-size:13px;margin-bottom:2px}
+.codebox b{display:block;font:600 clamp(32px,4vw,44px)/1 Saira,sans-serif;letter-spacing:.04em;color:var(--ink)!important;opacity:1!important;visibility:visible!important}
+.codebox button{font:600 14px Figtree,sans-serif;background:var(--blue);color:#fff;border:0;border-radius:999px;padding:9px 16px;cursor:pointer}
+.offerg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.vtable{width:100%;border-collapse:collapse;font-size:16px}
+.vtable th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:0 0 10px}
+.vtable td{padding:14px 0;border-bottom:1px solid var(--line)}
+.vtable td:not(:first-child),.vtable th:not(:first-child){padding-left:14px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.vtable td:last-child{color:var(--blue);font-weight:600}
+.vtable s{color:var(--mute)}
+@media(max-width:860px){.offerg,.ways,.formats,.quote2,.links3,.info,.guide,.revqr{grid-template-columns:minmax(0,1fr)}.revqr img{width:150px;height:150px}}
 </style>"""
 
 L = {
@@ -641,9 +660,153 @@ PAGES["reviews"] = {
                sections=[review_section("en")]),
 }
 
+CODE = "NOUVELAN15"
+END = {"fr": "31 janvier 2027", "en": "January 31, 2027"}
+
+
+def price_rows(lang):
+    fr = lang == "fr"
+    rows = [("Massothérapie sportive, 60 min" if fr else "Sports massage, 60 min", 120),
+            ("Massothérapie sportive, 90 min" if fr else "Sports massage, 90 min", 150),
+            ("Évaluation posturale, 90 min" if fr else "Postural assessment, 90 min", 120),
+            ("Entraînement personnel, 60 min" if fr else "Personal training, 60 min", 75)]
+    def m(v):
+        txt = f"{v:,.2f}".replace(".00", "")
+        return (txt.replace(".", ",") + " $") if fr else ("$" + txt)
+    tr = "".join(f"<tr><td>{a}</td><td><s>{m(v)}</s></td><td><b>{m(round(v * .85, 2))}</b></td></tr>" for a, v in rows)
+    hd = f'<tr><th>{"Séance" if fr else "Session"}</th><th>{"Prix" if fr else "Price"}</th><th>{"Avec le code" if fr else "With the code"}</th></tr>'
+    note = "Tarifs en studio, taxes en sus. Le rabais s’applique aussi à domicile." if fr else "Studio rates, plus tax. The discount also applies to home visits."
+    return f'''<section class="band wallband">
+ <div class="wrap">
+  <div class="head"><h2>{"Ce que vous payez" if fr else "What you pay"}</h2><p class="lede">{"15 % de moins sur votre première séance, quel que soit le service." if fr else "15% off your first session, whatever the service."}</p></div>
+  <table class="ptable">{hd}{tr}</table>
+  <p style="margin-top:12px;font-size:14px;color:var(--mute)">{note}</p>
+ </div>
+</section>'''
+
+
+def codebox(lang):
+    fr = lang == "fr"
+    return (f'<div class="codebox"><div><small>{"Votre code" if fr else "Your code"}</small><b>{CODE}</b></div>'
+            f'<button type="button" onclick="try{{navigator.clipboard.writeText(\'{CODE}\');this.textContent=\'{"Copié ✓" if fr else "Copied ✓"}\'}}catch(e){{}}">{"Copier" if fr else "Copy"}</button></div>')
+
+
+PAGES["promo"] = {
+    "fr": dict(crumb="Offre du Nouvel An", title="Offre du Nouvel An : 15 % sur votre première séance | Functional Body Method",
+               desc="Nouvel An 2027 : 15 % sur votre première séance de massothérapie sportive, de posturologie ou d’entraînement avec Andrés Romero à Montréal. Code NOUVELAN15, jusqu’au 31 janvier 2027.",
+               kicker="Offre du Nouvel An", h1="2027, l’année où la douleur <em>ne décide plus.</em>",
+               lede="Pour bien commencer l’année : 15 % sur votre première séance, en massothérapie sportive, en posturologie ou en entraînement.",
+               facts=["-15 % première séance", "Jusqu’au 31 janvier 2027", "Reçus RMPQ"], img="/img/hero-seance.webp",
+               alt="Séance de massothérapie sportive au studio", cta="Réserver avec le code",
+               cta2=("WhatsApp", WA + "?text=" + quote(f"Bonjour Andrés, j’aimerais réserver ma première séance avec le code {CODE}.")),
+               wa=f"Bonjour Andrés, j’aimerais réserver ma première séance avec le code {CODE}.",
+               sections=[f'''<section class="band book"><div class="wrap"><div class="head"><h2>Votre code</h2><p class="lede">Inscrivez-le dans le champ « Code promo » en réservant.</p></div>{codebox("fr")}<p style="color:var(--muteD);font-size:14px;margin:8px 0 0">Valable pour les nouveaux clients, sur la première séance, jusqu’au {END["fr"]}. Non cumulable avec les forfaits ni avec un autre code.</p></div></section>''',
+                         price_rows("fr"),
+                         steps("En trois étapes", [("Choisissez un créneau", "En ligne, du lundi au samedi, au studio ou à domicile."),
+                                                   (f"Inscrivez {CODE}", "Dans le champ « Code promo » du formulaire de réservation."),
+                                                   ("Payez 15 % de moins", "Le rabais est appliqué au paiement de votre première séance.")], "fr")],
+               quotes=[Q_BACK, Q_ATH],
+               faq=[("Qui peut profiter de l’offre ?", "Toute personne qui n’a jamais eu de séance avec moi."),
+                    ("Jusqu’à quand ?", "Réservez avec le code jusqu’au 31 janvier 2027. La séance peut avoir lieu un peu plus tard : écrivez-moi."),
+                    ("Est-ce valable à domicile ?", "Oui, le rabais s’applique aussi au tarif à domicile."),
+                    ("Puis-je l’offrir en cadeau ?", "Oui : écrivez-moi sur WhatsApp et je prépare une carte-cadeau avec le rabais."),
+                    ("Les séances sont-elles remboursées ?", "Je remets des reçus RMPQ pour la massothérapie. Vérifiez votre couverture auprès de votre assureur.")]),
+    "en": dict(crumb="New Year offer", title="New Year offer: 15% off your first session | Functional Body Method",
+               desc="New Year 2027: 15% off your first sports massage, posturology or training session with Andrés Romero in Montreal. Code NOUVELAN15, until January 31, 2027.",
+               kicker="New Year offer", h1="2027, the year pain <em>stops calling the shots.</em>",
+               lede="Start the year right: 15% off your first session, in sports massage, posturology or training.",
+               facts=["15% off first session", "Until January 31, 2027", "RMPQ receipts"], img="/img/hero-seance.webp",
+               alt="Sports massage session at the studio", cta="Book with the code",
+               cta2=("WhatsApp", WA + "?text=" + quote(f"Hi Andrés, I’d like to book my first session with the code {CODE}.")),
+               wa=f"Hi Andrés, I’d like to book my first session with the code {CODE}.",
+               sections=[f'''<section class="band book"><div class="wrap"><div class="head"><h2>Your code</h2><p class="lede">Enter it in the “Promo code” field when booking.</p></div>{codebox("en")}<p style="color:var(--muteD);font-size:14px;margin:8px 0 0">Valid for new clients, on the first session, until {END["en"]}. Not combinable with packages or another code.</p></div></section>''',
+                         price_rows("en"),
+                         steps("In three steps", [("Pick a time slot", "Online, Monday to Saturday, at the studio or at home."),
+                                                  (f"Enter {CODE}", "In the “Promo code” field of the booking form."),
+                                                  ("Pay 15% less", "The discount is applied when you pay for your first session.")], "en")],
+               quotes=[Q_BACK, Q_ATH],
+               faq=[("Who can use the offer?", "Anyone who has never had a session with me."),
+                    ("Until when?", "Book with the code until January 31, 2027. The session itself can be a bit later: message me."),
+                    ("Does it apply to home visits?", "Yes, the discount also applies to the home rate."),
+                    ("Can I give it as a gift?", "Yes: message me on WhatsApp and I’ll prepare a gift card with the discount."),
+                    ("Are sessions covered by insurance?", "I provide RMPQ receipts for massage therapy. Check your coverage with your insurer.")]),
+}
+
+
+CODE_NY = "NOUVEL15"
+NY_END = {"fr": "31 janvier 2027", "en": "January 31, 2027"}
+
+
+def offer_section(lang):
+    fr = lang == "fr"
+    rows = [("Massothérapie sportive, 60 min" if fr else "Sports massage, 60 min", 120),
+            ("Évaluation posturale, 90 min" if fr else "Postural assessment, 90 min", 120),
+            ("Massothérapie sportive, 90 min" if fr else "Sports massage, 90 min", 150),
+            ("Entraînement personnel, 60 min" if fr else "Personal training, 60 min", 75)]
+    def m(v):
+        return (f"{v:.2f}".replace(".", ",").replace(",00", "") + " $") if fr else ("$" + f"{v:.2f}".replace(".00", ""))
+    tr = "".join(f"<tr><td>{a}</td><td><s>{m(v)}</s></td><td>{m(round(v * 0.85, 2))}</td></tr>" for a, v in rows)
+    head = ("<tr><th>Séance</th><th>Prix</th><th>Avec NOUVEL15</th></tr>" if fr else "<tr><th>Session</th><th>Price</th><th>With NOUVEL15</th></tr>")
+    return f'''<section class="band wallband" id="code">
+ <div class="wrap offerg">
+  <div>
+   <h2 style="margin-bottom:18px">{"Votre code" if fr else "Your code"}</h2>
+   <div class="codebox"><div><small>{"Code promo" if fr else "Promo code"}</small><b>{CODE_NY}</b></div><button type="button" data-c="{CODE_NY}" onclick="try{{navigator.clipboard.writeText(this.dataset.c);this.textContent=\'{"Copié ✓" if fr else "Copied ✓"}\'}}catch(e){{}}">{"Copier" if fr else "Copy"}</button></div>
+   <p style="font-size:15px;color:var(--mute);max-width:52ch">{"Inscrivez ce code dans le champ « Code promo » en réservant en ligne, ou mentionnez-le sur WhatsApp. Le rabais est appliqué au paiement." if fr else "Enter this code in the “Promo code” field when booking online, or mention it on WhatsApp. The discount is applied at payment."}</p>
+   <ol class="ex" style="margin-top:20px">
+    <li><span><b>{"Choisissez votre séance" if fr else "Pick your session"}</b><span>{"Massage, évaluation posturale ou entraînement." if fr else "Massage, postural assessment or training."}</span></span></li>
+    <li><span><b>{"Inscrivez " if fr else "Enter "}{CODE_NY}</b><span>{"Dans « Code promo » au moment de réserver." if fr else "In “Promo code” when you book."}</span></span></li>
+    <li><span><b>{"Payez 15 % de moins" if fr else "Pay 15% less"}</b><span>{"Sur votre première séance." if fr else "On your first session."}</span></span></li>
+   </ol>
+  </div>
+  <div>
+   <h2 style="margin-bottom:18px">{"Ce que vous économisez" if fr else "What you save"}</h2>
+   <table class="vtable">{head}{tr}</table>
+   <p style="margin-top:12px;font-size:14px;color:var(--mute)">{"Tarifs en studio, taxes en sus. À domicile : 15 % sur le tarif à domicile." if fr else "Studio rates, taxes extra. At home: 15% off the home rate."}</p>
+  </div>
+ </div>
+</section>'''
+
+
+PAGES["promo"] = {
+    "fr": dict(crumb="Offre du Nouvel An", title="Offre du Nouvel An : 15 % sur votre première séance | Functional Body Method",
+               desc="Nouvelle année, nouveau départ : 15 % sur votre première séance de massothérapie sportive, posturologie ou entraînement avec Andrés Romero à Montréal. Code NOUVEL15, jusqu’au 31 janvier 2027.",
+               kicker="Offre du Nouvel An 2027", h1="Nouvelle année. <em>Nouveau départ pour votre corps.</em>",
+               lede="Commencez 2027 sans cette douleur qui traîne depuis des mois : 15 % sur votre première séance, massage, posturologie ou entraînement.",
+               facts=["-15 % · code NOUVEL15", "Réservez d’ici le 31 janvier 2027", "Nouveaux clients"], img="/img/sm-hanche-sourire.webp",
+               alt="Séance de massothérapie sportive au studio", cta="Réserver avec NOUVEL15", cta2=("Voir le code", "#code"),
+               wa="Bonjour Andrés, j’aimerais réserver ma première séance avec le code NOUVEL15.",
+               sections=[offer_section("fr")], quotes=[Q_BACK, Q_ATH],
+               faq=[("Qui peut profiter de l’offre ?", "Les nouveaux clients, sur leur première séance : massothérapie sportive, évaluation posturale ou entraînement personnel."),
+                    ("Jusqu’à quand ?", "Réservez d’ici le 31 janvier 2027. La séance peut avoir lieu jusqu’au 28 février 2027."),
+                    ("Est-ce cumulable ?", "Non, l’offre ne se cumule pas avec un autre rabais ou un forfait."),
+                    ("Les massages sont-ils remboursés ?", "Je remets des reçus RMPQ pour la massothérapie. Vérifiez votre couverture auprès de votre assureur."),
+                    ("Où se passent les séances ?", "Chez X-Fit Saint-Laurent (3863, boul. Saint-Laurent, studio 201), au 6666, rue Saint-Urbain, ou à domicile.")]),
+    "en": dict(crumb="New Year offer", title="New Year offer: 15% off your first session | Functional Body Method",
+               desc="New year, fresh start: 15% off your first sports massage, posturology or training session with Andrés Romero in Montreal. Code NOUVEL15, until January 31, 2027.",
+               kicker="New Year offer 2027", h1="New year. <em>A fresh start for your body.</em>",
+               lede="Start 2027 without the pain that’s been dragging on for months: 15% off your first session, massage, posturology or training.",
+               facts=["15% off · code NOUVEL15", "Book by January 31, 2027", "New clients"], img="/img/sm-hanche-sourire.webp",
+               alt="Sports massage session at the studio", cta="Book with NOUVEL15", cta2=("See the code", "#code"),
+               wa="Hi Andrés, I’d like to book my first session with the code NOUVEL15.",
+               sections=[offer_section("en")], quotes=[Q_BACK, Q_ATH],
+               faq=[("Who is the offer for?", "New clients, on their first session: sports massage, postural assessment or personal training."),
+                    ("Until when?", "Book by January 31, 2027. The session can take place until February 28, 2027."),
+                    ("Can it be combined?", "No, the offer can’t be combined with another discount or package."),
+                    ("Are massages covered by insurance?", "I provide RMPQ receipts for massage therapy. Check your coverage with your insurer."),
+                    ("Where are sessions held?", "At X-Fit Saint-Laurent (3863 Saint-Laurent Blvd, Studio 201), at 6666 Saint-Urbain Street, or at home.")]),
+}
+
 if __name__ == "__main__":
     n = 0
     for key, langs in PAGES.items():
         for lang, d in langs.items():
             P.write(P.URL[key][lang], page(lang, key, d)); n += 1
+    # ancienne promotion (expirée) : redirection vers l’offre en cours
+    for old, lang in (("/parcours-postural/", "fr"), ("/en/postural-program/", "en")):
+        new = P.URL["promo"][lang]
+        P.write(old, f'''<!DOCTYPE html><html lang="{lang}"><head><meta charset="utf-8"><title>Functional Body Method</title>
+<meta name="robots" content="noindex, follow"><link rel="canonical" href="{SITE}{new}">
+<meta http-equiv="refresh" content="0; url={new}"></head><body><p><a href="{new}">{"Voir l’offre en cours" if lang == "fr" else "See the current offer"}</a></p></body></html>
+''')
     print(n, "pages")

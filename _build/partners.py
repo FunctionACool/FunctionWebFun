@@ -57,7 +57,7 @@ WHO = {
     "gym": ("Membres de {n}", "Vous vous entraînez déjà ici. Ajoutez un massage sportif ou une évaluation posturale pour progresser sans douleur."),
 }
 
-with open(os.path.join(ROOT, "parcours-postural", "index.html"), encoding="utf-8") as f:
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "icons_extra.svg"), encoding="utf-8") as f:
     _promo = f.read()
 EXTRA_ICONS = "".join(re.findall(r'<symbol id="i-(?:cal|chat|phone2|desk)".*?</symbol>', _promo, re.S))
 SPRITE = P.SPRITE.replace("</svg>", EXTRA_ICONS + "</svg>", 1) if EXTRA_ICONS else P.SPRITE

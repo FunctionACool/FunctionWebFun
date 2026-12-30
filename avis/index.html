@@ -76,9 +76,28 @@ document.addEventListener('click', function (e) {
 .ex b{display:block}.ex span{color:var(--mute);font-size:15px}
 .cover{background:var(--ink);color:#fff;border-radius:4px;padding:34px;aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:space-between;max-width:360px;justify-self:center;width:100%}
 .cover small{color:#8fb0ff;font-weight:600}.cover strong{font:500 34px/1.1 Saira,sans-serif}
+.codebox{display:flex;align-items:center;gap:14px 18px;flex-wrap:wrap;margin:6px 0 12px;padding:16px 20px;background:rgba(255,255,255,.06);border:1px dashed #8fb0ff;border-radius:4px;width:max-content;max-width:100%}
+.codebox small{display:block;color:#c9cfe0;font-size:13px;margin-bottom:2px}
+.codebox b{font:600 clamp(30px,3.6vw,42px)/1 Saira,sans-serif;letter-spacing:.04em;color:#fff}
+.codebox button{font:600 14px Figtree,sans-serif;background:var(--blue);color:#fff;border:0;border-radius:999px;padding:9px 16px;cursor:pointer}
+.ptable{width:100%;border-collapse:collapse;font-size:16px;background:#fff;border-radius:4px}
+.ptable th,.ptable td{padding:14px 18px;border-bottom:1px solid var(--line);text-align:left}
+.ptable td:not(:first-child),.ptable th:not(:first-child){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.ptable s{color:var(--mute)}.ptable b{color:var(--blue);font-weight:600}
 .revqr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;background:#fff;border-radius:4px;padding:28px}
 .revqr img{width:180px;height:180px}
-@media(max-width:860px){.ways,.formats,.quote2,.links3,.info,.guide,.revqr{grid-template-columns:minmax(0,1fr)}.revqr img{width:150px;height:150px}}
+.codebox{display:flex;align-items:center;gap:14px 18px;flex-wrap:wrap;margin:0 0 12px;padding:18px 22px;background:#fff;border:1px dashed var(--blue);border-radius:4px;width:max-content;max-width:100%;color:var(--ink)}
+.codebox small{display:block;color:var(--mute);font-size:13px;margin-bottom:2px}
+.codebox b{display:block;font:600 clamp(32px,4vw,44px)/1 Saira,sans-serif;letter-spacing:.04em;color:var(--ink)!important;opacity:1!important;visibility:visible!important}
+.codebox button{font:600 14px Figtree,sans-serif;background:var(--blue);color:#fff;border:0;border-radius:999px;padding:9px 16px;cursor:pointer}
+.offerg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.vtable{width:100%;border-collapse:collapse;font-size:16px}
+.vtable th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:0 0 10px}
+.vtable td{padding:14px 0;border-bottom:1px solid var(--line)}
+.vtable td:not(:first-child),.vtable th:not(:first-child){padding-left:14px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.vtable td:last-child{color:var(--blue);font-weight:600}
+.vtable s{color:var(--mute)}
+@media(max-width:860px){.offerg,.ways,.formats,.quote2,.links3,.info,.guide,.revqr{grid-template-columns:minmax(0,1fr)}.revqr img{width:150px;height:150px}}
 </style>
 </head>
 <body>
@@ -103,7 +122,7 @@ document.addEventListener('click', function (e) {
    </div>
    <a href="/#methode">La méthode</a>
    <a href="/blog/">Blog</a>
-   <a class="promo" href="/parcours-postural/">Promotion</a>
+   <a class="promo" href="/offre-nouvel-an/">Promotion</a>
    <a href="/#infos">Contact</a>
    <div class="lang" aria-label="Langue"><a href="/avis/" hreflang="fr" aria-current="page">FR</a><a href="/en/reviews/" hreflang="en">EN</a></div>
   </nav>
@@ -114,7 +133,7 @@ document.addEventListener('click', function (e) {
   <details class="msvc"><summary>Services</summary><a class="sub" href="/massotherapie-sportive/">Massothérapie sportive</a><a class="sub" href="/posturologie/">Posturologie</a><a class="sub" href="/entrainement-personnel/">Entraînement personnel</a></details>
   <a href="/#methode">La méthode</a>
   <a href="/blog/">Blog</a>
-  <a class="promo" href="/parcours-postural/">Promotion</a>
+  <a class="promo" href="/offre-nouvel-an/">Promotion</a>
   <a href="/#infos">Contact</a>
   <div class="lang" aria-label="Langue"><a href="/avis/" hreflang="fr" aria-current="page">FR</a><a href="/en/reviews/" hreflang="en">EN</a></div>
   <a class="btn main" href="https://andresromeromtl.setmore.com/">Réserver</a>
