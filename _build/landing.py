@@ -22,87 +22,38 @@ with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "icons_extra.
     _promo = f.read()
 EXTRA = "".join(re.findall(r'<symbol id="i-(?:cal|chat|phone2|desk|gift)".*?</symbol>', _promo, re.S))
 
-STYLE = """<style>
-.ways{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:16px}
-.way{background:var(--ink2);border:1px solid var(--lineD);border-radius:4px;padding:26px;display:flex;flex-direction:column;gap:10px;text-decoration:none;color:#fff}
-.way.main{background:var(--blue);border-color:var(--blue)}
-.way .ic{width:44px;height:44px;padding:10px;border-radius:50%;background:rgba(255,255,255,.14);color:#fff}
-.way h3{font-size:24px;font-weight:600}.way p{margin:0;color:rgba(255,255,255,.78);font-size:15px;line-height:1.5}
-.way .go{margin-top:auto;padding-top:10px;font-weight:600}
-.book{background:var(--ink);color:#fff}.book .head p{color:var(--muteD)}
-.formats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.formats div{background:#fff;border-radius:4px;padding:24px}
-.formats .ic{width:40px;height:40px;color:var(--blue);margin-bottom:10px}
-.formats h3{font-size:20px;font-weight:600;margin-bottom:6px}.formats p{margin:0;color:var(--mute);font-size:15px;line-height:1.5}
-.quote2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
-.quote2 figure{border-top:1px solid var(--ink);padding-top:22px;margin:0}
-.quote2 blockquote{margin:10px 0 14px;font:400 clamp(19px,1.8vw,23px)/1.4 Saira,sans-serif}
-.quote2 figcaption{color:var(--mute);font-size:15px}
-.links3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.links3 a{display:flex;flex-direction:column;gap:8px;background:var(--wall);border-radius:4px;padding:24px;text-decoration:none;color:var(--ink)}
-.links3 .ic{width:40px;height:40px;color:var(--blue)}
-.links3 h3{font-size:21px;font-weight:600}.links3 p{margin:0;color:var(--mute);font-size:15px;line-height:1.5}
-.links3 .go{margin-top:auto;padding-top:6px;font-weight:600;color:var(--blue)}
-.info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-.info dl{margin:0;display:grid;gap:14px}
-.info dt{font-weight:600}.info dd{margin:2px 0 0;color:var(--mute)}
-.map{display:block;background:var(--wall);border-radius:4px;padding:26px;text-decoration:none;color:var(--ink)}
-.map b{display:block;font:600 22px Saira,sans-serif;margin-bottom:6px}.map span{color:var(--blue);font-weight:600}
-.guide{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:clamp(24px,4vw,56px);align-items:center}
-.ex{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:e}
-.ex li{counter-increment:e;display:grid;grid-template-columns:40px 1fr;gap:14px;background:#fff;border-radius:4px;padding:16px 18px}
-.ex li::before{content:counter(e);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:600 17px Saira,sans-serif;background:var(--ink);color:#fff}
-.ex li:first-child::before{background:var(--blue)}
-.ex b{display:block}.ex span{color:var(--mute);font-size:15px}
-.cover{background:var(--ink);color:#fff;border-radius:4px;padding:34px;aspect-ratio:3/4;display:flex;flex-direction:column;justify-content:space-between;max-width:360px;justify-self:center;width:100%}
-.cover small{color:#8fb0ff;font-weight:600}.cover strong{font:500 34px/1.1 Saira,sans-serif}
-.codebox{display:flex;align-items:center;gap:14px 18px;flex-wrap:wrap;margin:6px 0 12px;padding:16px 20px;background:rgba(255,255,255,.06);border:1px dashed #8fb0ff;border-radius:4px;width:max-content;max-width:100%}
-.codebox small{display:block;color:#c9cfe0;font-size:13px;margin-bottom:2px}
-.codebox b{font:600 clamp(30px,3.6vw,42px)/1 Saira,sans-serif;letter-spacing:.04em;color:#fff}
-.codebox button{font:600 14px Figtree,sans-serif;background:var(--blue);color:#fff;border:0;border-radius:999px;padding:9px 16px;cursor:pointer}
-.ptable{width:100%;border-collapse:collapse;font-size:16px;background:#fff;border-radius:4px}
-.ptable th,.ptable td{padding:14px 18px;border-bottom:1px solid var(--line);text-align:left}
-.ptable td:not(:first-child),.ptable th:not(:first-child){text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.ptable s{color:var(--mute)}.ptable b{color:var(--blue);font-weight:600}
-.revqr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:center;background:#fff;border-radius:4px;padding:28px}
-.revqr img{width:180px;height:180px}
-.codebox{display:flex;align-items:center;gap:14px 18px;flex-wrap:wrap;margin:0 0 12px;padding:18px 22px;background:#fff;border:1px dashed var(--blue);border-radius:4px;width:max-content;max-width:100%;color:var(--ink)}
-.codebox small{display:block;color:var(--mute);font-size:13px;margin-bottom:2px}
-.codebox b{display:block;font:600 clamp(32px,4vw,44px)/1 Saira,sans-serif;letter-spacing:.04em;color:var(--ink)!important;opacity:1!important;visibility:visible!important}
-.codebox button{font:600 14px Figtree,sans-serif;background:var(--blue);color:#fff;border:0;border-radius:999px;padding:9px 16px;cursor:pointer}
-.seo2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px}
-.seo2 h3{font-size:21px;font-weight:600;margin-bottom:8px}.seo2 p{margin:0;color:var(--mute);line-height:1.6}.seo2 a{color:var(--blue)}
-.offerg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
-.vtable{width:100%;border-collapse:collapse;font-size:16px}
-.vtable th{text-align:left;font-size:13px;color:var(--mute);font-weight:600;padding:0 0 10px}
-.vtable td{padding:14px 0;border-bottom:1px solid var(--line)}
-.vtable td:not(:first-child),.vtable th:not(:first-child){padding-left:14px;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.vtable td:last-child{color:var(--blue);font-weight:600}
-.vtable s{color:var(--mute)}
-@media(max-width:860px){.seo2,.offerg,.ways,.formats,.quote2,.links3,.info,.guide,.revqr{grid-template-columns:minmax(0,1fr)}.revqr img{width:150px;height:150px}}
-</style>"""
+LPV = "20261231a"
+STYLE = ""
 
 L = {
     "fr": dict(book="Réserver une séance", ask="Écrire sur WhatsApp", faq="Questions fréquentes", home="Accueil",
-               ways_h="Réservez en une minute", ways_p="Choisissez la façon qui vous convient.",
+               ways_h="Prêt à vous sentir mieux ?", ways_p="Réservez en une minute, en ligne, sur WhatsApp ou par téléphone.",
                w1h="Réserver en ligne", w1p="Choisissez un créneau, du lundi au samedi.", w1g="Voir les disponibilités →",
                w2h="WhatsApp", w2p="Un message, et je vous propose des créneaux.", w2g="Écrire à Andrés →",
                w3h="Appeler", w3p="(514) 233-7525", w3g="Appeler →",
-               svc_h="Les trois services", more="Découvrir →",
+               svc_h="Trois façons de vous aider", svc_p="Soulager d’abord, renforcer ensuite. Ou les deux.", more="Découvrir →",
                m_h="Massothérapie sportive", m_p="Libérer en profondeur ce qui tire. Reçus RMPQ.",
                p_h="Posturologie", p_p="Trouver ce qui compense et pourquoi la douleur revient.",
                t_h="Entraînement personnel", t_p="Renforcer pour que le résultat tienne.",
-               step="Étape", rev="Avis Google"),
+               step="Étape", rev="Avis Google", q_h="Ce qu’en disent mes clients", faq_p="Les réponses aux questions qu’on me pose le plus.",
+               sp_k="Avec qui vous travaillez", sp_h="Un seul thérapeute, <em>du début à la fin.</em>",
+               sp_p="Andrés Romero est massothérapeute sportif, posturologue et entraîneur. Il évalue, traite et vous renforce : pas de relais entre trois professionnels, une seule méthode.",
+               sp_l=["Évaluation posturale à chaque première séance", "Massothérapie sportive en profondeur, reçus RMPQ", "Exercices simples pour que le résultat tienne", "Français, anglais et espagnol"],
+               st=[("5,0 ★", "sur Google"), ("3", "services"), ("2", "studios + domicile")], proof=["<b>5,0</b> sur Google", "Reçus <b>RMPQ</b>", "Plateau-Mont-Royal ou à domicile", "Du lundi au samedi"]),
     "en": dict(book="Book a session", ask="Message on WhatsApp", faq="FAQ", home="Home",
-               ways_h="Book in one minute", ways_p="Pick whatever works for you.",
+               ways_h="Ready to feel better?", ways_p="Book in one minute, online, on WhatsApp or by phone.",
                w1h="Book online", w1p="Pick a time slot, Monday to Saturday.", w1g="See availability →",
                w2h="WhatsApp", w2p="Send a message and I’ll suggest times.", w2g="Message Andrés →",
                w3h="Call", w3p="(514) 233-7525", w3g="Call →",
-               svc_h="The three services", more="Learn more →",
+               svc_h="Three ways to help", svc_p="Relieve first, strengthen next. Or both.", more="Learn more →",
                m_h="Sports massage", m_p="Release what’s pulling, in depth. RMPQ receipts.",
                p_h="Posturology", p_p="Find what compensates and why the pain comes back.",
                t_h="Personal training", t_p="Get stronger so the result lasts.",
-               step="Step", rev="Google review"),
+               step="Step", rev="Google review", q_h="What my clients say", faq_p="Answers to the questions I get most.",
+               sp_k="Who you work with", sp_h="One therapist, <em>from start to finish.</em>",
+               sp_p="Andrés Romero is a sports massage therapist, posturologist and personal trainer. He assesses, treats and strengthens you: no hand-offs between three professionals, one method.",
+               sp_l=["Postural assessment at every first session", "In-depth sports massage, RMPQ receipts", "Simple exercises so the result lasts", "French, English and Spanish"],
+               st=[("5.0 ★", "on Google"), ("3", "services"), ("2", "studios + home")], proof=["<b>5.0</b> on Google", "<b>RMPQ</b> receipts", "Plateau-Mont-Royal or at home", "Monday to Saturday"]),
 }
 
 # Avis Google réels (fiche Functional Body Method : Andrés Romero)
@@ -113,16 +64,32 @@ Q_LONG = "He has endless patience and will encourage you to keep pushing forward
 Q_DESK = "Je n’ai plus cette douleur lancinante en tapant au clavier."
 
 
+
+GLOW = ('<svg class="glow" viewBox="0 0 800 900" preserveAspectRatio="xMaxYMid slice" aria-hidden="true">'
+        '<path d="M820,110 H660 V250 H540 V400 H690 V560 H570 V720 H430"/><circle cx="430" cy="720" r="6"/></svg>')
+
+REVEAL = """<script>(()=>{if(!('IntersectionObserver'in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const els=[...document.querySelectorAll('.lhead,.gcard,.lcard,.lsteps li,.lquotes figure,.lprice,.lsvc a,.lex li,.lsplit figure,.lsplit .txt,.lseo>div,.lcode,.lway,.lfaq details,.linfo>*,.lrev,.lcover')];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});
+els.forEach(el=>{const sib=[...el.parentElement.children].indexOf(el);el.classList.add('rv');el.style.transitionDelay=(Math.min(sib,5)*80)+'ms';io.observe(el)})})();</script>"""
+
+
+def head2(h, p, kick=None):
+    k = f'<div class="kick2">{kick}</div>' if kick else ""
+    pp = f'<p class="lede">{p}</p>' if p else "<div></div>"
+    return f'<div class="lhead">{k}<h2>{h}</h2>{pp}</div>'
+
+
 def ways(lang, wa_text=None):
     t = L[lang]
     wa = WA + (f"?text={quote(wa_text)}" if wa_text else "")
-    return f'''<section class="band book" id="reserver">
+    return f'''<section class="band lfinal" id="reserver">
  <div class="wrap">
-  <div class="head"><h2>{t["ways_h"]}</h2><p class="lede">{t["ways_p"]}</p></div>
-  <div class="ways">
-   <a class="way main" href="{BK}"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg><h3>{t["w1h"]}</h3><p>{t["w1p"]}</p><span class="go">{t["w1g"]}</span></a>
-   <a class="way" href="{wa}"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><h3>{t["w2h"]}</h3><p>{t["w2p"]}</p><span class="go">{t["w2g"]}</span></a>
-   <a class="way" href="tel:+15142337525"><svg class="ic" aria-hidden="true"><use href="#i-phone2"/></svg><h3>{t["w3h"]}</h3><p>{t["w3p"]}</p><span class="go">{t["w3g"]}</span></a>
+  <div class="top"><h2>{t["ways_h"]}</h2><p>{t["ways_p"]}</p></div>
+  <div class="lways">
+   <a class="lway main" href="{BK}"><svg class="ic" aria-hidden="true"><use href="#i-cal"/></svg><h3>{t["w1h"]}</h3><p>{t["w1p"]}</p><span class="go">{t["w1g"]}</span></a>
+   <a class="lway" href="{wa}"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg><h3>{t["w2h"]}</h3><p>{t["w2p"]}</p><span class="go">{t["w2g"]}</span></a>
+   <a class="lway" href="tel:+15142337525"><svg class="ic" aria-hidden="true"><use href="#i-phone2"/></svg><h3>{t["w3h"]}</h3><p>{t["w3p"]}</p><span class="go">{t["w3g"]}</span></a>
   </div>
  </div>
 </section>'''
@@ -131,13 +98,26 @@ def ways(lang, wa_text=None):
 def services(lang):
     t = L[lang]
     U = P.URL
-    return f'''<section class="band wallband">
+    cards = [(U["massage"][lang], "/img/sm-dos.webp", t["m_h"], t["m_p"]), (U["posture"][lang], "/img/m-mur.webp", t["p_h"], t["p_p"]),
+             (U["training"][lang], "/img/t-poulie.webp", t["t_h"], t["t_p"])]
+    cc = "".join(f'<a href="{u}"><img src="{im}" width="1400" height="933" loading="lazy" alt="{esc(h)}"><div><h3>{h}</h3><p>{p}</p><span class="go">{t["more"]}</span></div></a>' for u, im, h, p in cards)
+    return f'<section class="band ldark"><div class="wrap">{head2(t["svc_h"], t["svc_p"])}<div class="lsvc">{cc}</div></div></section>'
+
+
+def split(lang, img, alt):
+    t = L[lang]
+    st = "".join(f"<div><b>{a}</b><span>{b}</span></div>" for a, b in t["st"])
+    li = "".join(f"<li>{x}</li>" for x in t["sp_l"])
+    return f'''<section class="band ldark lsplit">
  <div class="wrap">
-  <div class="head"><h2>{t["svc_h"]}</h2></div>
-  <div class="links3">
-   <a href="{U["massage"][lang]}"><svg class="ic"><use href="#i-hand"/></svg><h3>{t["m_h"]}</h3><p>{t["m_p"]}</p><span class="go">{t["more"]}</span></a>
-   <a href="{U["posture"][lang]}"><svg class="ic"><use href="#i-scan"/></svg><h3>{t["p_h"]}</h3><p>{t["p_p"]}</p><span class="go">{t["more"]}</span></a>
-   <a href="{U["training"][lang]}"><svg class="ic"><use href="#i-dumbbell"/></svg><h3>{t["t_h"]}</h3><p>{t["t_p"]}</p><span class="go">{t["more"]}</span></a>
+  <figure><img src="{img}" width="1000" height="1250" loading="lazy" alt="{esc(alt)}"></figure>
+  <div class="txt">
+   <div class="kick2" style="color:var(--blue2);margin-bottom:18px">{t["sp_k"]}</div>
+   <h2>{t["sp_h"].replace("<em>", '<em style="font-style:normal;color:var(--blue2)">')}</h2>
+   <p class="lede" style="margin-top:20px">{t["sp_p"]}</p>
+   <div class="stats">{st}</div>
+   <ul>{li}</ul>
+   <div class="cta"><a class="btn main" href="{BK}">{t["book"]}</a></div>
   </div>
  </div>
 </section>'''
@@ -150,7 +130,8 @@ def page(lang, key, d):
         {"@type": "ListItem", "position": 1, "name": t["home"], "item": SITE + P.URL["home"][lang]},
         {"@type": "ListItem", "position": 2, "name": d["crumb"], "item": url}]}
     graph = [crumbs, {"@type": "WebPage", "@id": url, "url": url, "name": d["title"], "description": d["desc"],
-                      "inLanguage": "fr-CA" if lang == "fr" else "en-CA", "about": {"@id": SITE + "/#business"}}]
+                      "inLanguage": "fr-CA" if lang == "fr" else "en-CA", "about": {"@id": SITE + "/#business"},
+                      "primaryImageOfPage": SITE + d["img"], "keywords": ", ".join(d.get("kw", []))}]
     if d.get("faq"):
         graph.append({"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in d["faq"]]})
     if d.get("service"):
@@ -158,80 +139,79 @@ def page(lang, key, d):
                       "provider": {"@id": SITE + "/#business"}, "areaServed": d.get("area", ["Montréal"]),
                       "audience": {"@type": "Audience", "audienceType": d.get("audience", d["crumb"])},
                       **({"offers": d["offers"]} if d.get("offers") else {})})
+    graph.extend(d.get("ld_extra", []))
     ld = {"@context": "https://schema.org", "@graph": graph}
     h = P.head(lang, key, d["title"], d["desc"], ld)
     if d.get("noindex"):
         h = h.replace('<meta name="robots" content="index, follow, max-image-preview:large">', '<meta name="robots" content="noindex, follow">')
-    h = h.replace("</head>", STYLE + "\n</head>", 1)
+    h = h.replace(f'{SITE}/img/og-functional-body-method.jpg', SITE + d.get("og", "/img/og-functional-body-method.jpg"))
+    h = h.replace("</head>", f'<link rel="stylesheet" href="/assets/lp.css?v={LPV}">\n<link rel="preload" as="image" href="{d["img"]}">\n</head>', 1)
+    h = h.replace("<body>", '<body class="lp">', 1)
     if EXTRA:
         h = h.replace("</symbol>\n</svg>", "</symbol>" + EXTRA + "\n</svg>", 1)
-    facts = "".join(f"<span>{f}</span>" for f in d.get("facts", []))
-    fig = (f'<figure class="hfig"><img src="{d["img"]}" width="1000" height="1000" alt="{esc(d["alt"])}" fetchpriority="high"></figure>'
-           if d.get("img") else d.get("visual", ""))
+    h1 = d["h1"].replace(" ?", "\u00a0?").replace(" !", "\u00a0!") if lang == "fr" else d["h1"]
+    proof = "".join(f"<span>{x}</span>" for x in d.get("proof", t["proof"]))
+    badge = f'<div class="lbadge{" long" if len(d["badge"][0]) > 4 else ""}" aria-hidden="true"><div><b>{d["badge"][0]}</b><span>{d["badge"][1]}</span></div></div>' if d.get("badge") else ""
     cta2 = d.get("cta2", (t["ask"], WA))
-    body = f'''<section class="sband">
- <div class="wrap">
- <nav class="crumbs" aria-label="Fil d’Ariane"><a href="{P.URL["home"][lang]}">{t["home"]}</a> › {d["crumb"]}</nav>
- <div class="shero">
-  <div>
-   <div class="kicker">{d["kicker"]}</div>
-   <h1>{d["h1"].replace(" ?", "\u00a0?").replace(" !", "\u00a0!") if lang == "fr" else d["h1"]}</h1>
-   <p class="lede">{d["lede"]}</p>
-   <div class="facts">{facts}</div>
-   <div class="cta"><a class="btn main" href="{d.get("cta_href", BK)}">{d.get("cta", t["book"])}</a><a class="btn ghost" href="{cta2[1]}">{cta2[0]}</a></div>
-  </div>
-  {fig}
+    body = f'''<section class="lh">
+ <img class="bg" src="{d["img"]}" width="1400" height="933" fetchpriority="high" alt="{esc(d["alt"])}">
+ <img class="walls" src="/assets/hero-walls.svg" width="1600" height="900" alt="" aria-hidden="true">
+ {GLOW}
+ {badge}
+ <div class="wrap lin">
+  <nav class="crumbs" aria-label="Fil d’Ariane"><a href="{P.URL["home"][lang]}">{t["home"]}</a> › {d["crumb"]}</nav>
+  <div class="kick">{d["kicker"]}</div>
+  <h1>{h1}</h1>
+  <p class="lede">{d["lede"]}</p>
+  <div class="cta"><a class="btn main" href="{d.get("cta_href", BK)}">{d.get("cta", t["book"])}</a><a class="btn ghost" href="{cta2[1]}">{cta2[0]}</a></div>
  </div>
- </div>
+ <div class="wrap" style="width:100%"><div class="proof">{proof}</div></div>
 </section>
 '''
     for sec in d["sections"]:
         body += sec + "\n"
+    if not d.get("no_split"):
+        body += split(lang, d.get("img2", "/img/andres-v.webp"), "Andrés Romero, massothérapeute sportif et posturologue à Montréal" if lang == "fr" else "Andrés Romero, sports massage therapist and posturologist in Montreal") + "\n"
     if d.get("quotes"):
-        qs = "".join(f'<figure><div class="stars" aria-label="5/5">★★★★★</div><blockquote>« {esc(q)} »</blockquote><figcaption>{t["rev"]}</figcaption></figure>' if lang == "fr"
-                     else f'<figure><div class="stars" aria-label="5/5">★★★★★</div><blockquote>“{esc(q)}”</blockquote><figcaption>{t["rev"]}</figcaption></figure>' for q in d["quotes"])
-        body += f'<section class="band"><div class="wrap"><div class="head"><h2>{d.get("quotes_h", "Ils en parlent" if lang == "fr" else "What clients say")}</h2></div><div class="quote2">{qs}</div></div></section>\n'
+        o, c = ("« ", " »") if lang == "fr" else ("“", "”")
+        qs = "".join(f'<figure><div class="stars" aria-label="5/5">★★★★★</div><blockquote>{o}{esc(q)}{c}</blockquote><figcaption>{t["rev"]} · 5,0 ★</figcaption></figure>' for q in d["quotes"])
+        body += f'<section class="band lwall"><div class="wrap">{head2(d.get("quotes_h", t["q_h"]), None)}<div class="lquotes">{qs}</div></div></section>\n'
     if d.get("faq"):
         faqs = "".join(f"<details><summary>{esc(q)}</summary><p>{esc(a)}</p></details>" for q, a in d["faq"])
-        body += f'<section class="band wallband" id="faq-s"><div class="wrap faqw"><h2>{t["faq"]}</h2><div>{faqs}</div></div></section>\n'
-    if not d.get("no_ways"):
-        body += ways(lang, d.get("wa")) + "\n"
+        body += f'<section class="band lpaper lfaq" id="faq-s"><div class="wrap"><div><h2>{t["faq"]}</h2><p class="lede" style="margin-top:16px">{t["faq_p"]}</p></div><div>{faqs}</div></div></section>\n'
     if not d.get("no_services"):
         body += services(lang) + "\n"
-    return h + body + P.footer(lang)
+    if not d.get("no_ways"):
+        body += ways(lang, d.get("wa")) + "\n"
+    foot = re.sub(r'<section class="band final">.*?</section>\s*', '', P.footer(lang), count=1, flags=re.S)
+    return h + body + REVEAL + foot
 
 
-def tiles(h, p, items, wall=True):
-    tl = "".join(f'<div class="tile"><svg class="ic" aria-hidden="true"><use href="#{ic}"/></svg><div><h3>{a}</h3><p>{b}</p></div></div>' for ic, a, b in items)
-    return f'''<section class="band{' wallband' if wall else ''}">
- <div class="wrap">
-  <div class="head"><h2>{h}</h2><p class="lede">{p}</p></div>
-  <div class="tiles objs" data-swipe>{tl}</div>
- </div>
-</section>'''
+def tiles(h, p, items, wall=True, kick=None):
+    tl = "".join(f'<div class="gcard"><svg class="ic" aria-hidden="true"><use href="#{ic}"/></svg><h3>{a}</h3><p>{b}</p></div>' for ic, a, b in items)
+    return f'<section class="band ldark"><div class="wrap">{head2(h, p, kick)}<div class="gcards">{tl}</div></div></section>'
 
 
-def steps(h, items, lang):
-    st = "".join(f'<li><span class="n">{L[lang]["step"]} {i}</span><h3>{a}</h3><p>{b}</p></li>' for i, (a, b) in enumerate(items, 1))
-    return f'<section class="band"><div class="wrap"><div class="head"><h2>{h}</h2></div><ol class="sess">{st}</ol></div></section>'
+def steps(h, items, lang, p=None):
+    st = "".join(f'<li><span class="num">{i}</span><h3>{a}</h3><p>{b}</p></li>' for i, (a, b) in enumerate(items, 1))
+    return f'<section class="band lpaper"><div class="wrap">{head2(h, p)}<ol class="lsteps">{st}</ol></div></section>'
 
 
 def formats(h, p, items):
-    fm = "".join(f'<div><svg class="ic" aria-hidden="true"><use href="#{ic}"/></svg><h3>{a}</h3><p>{b}</p></div>' for ic, a, b in items)
-    return f'<section class="band wallband"><div class="wrap"><div class="head"><h2>{h}</h2><p class="lede">{p}</p></div><div class="formats">{fm}</div></div></section>'
+    fm = "".join(f'<div class="lcard"><span class="n">0{i}</span><svg class="ic" aria-hidden="true"><use href="#{ic}"/></svg><h3>{a}</h3><p>{b}</p></div>' for i, (ic, a, b) in enumerate(items, 1))
+    return f'<section class="band lwall"><div class="wrap">{head2(h, p)}<div class="lcards">{fm}</div></div></section>'
 
 
 def info(h, rows, map_title, map_sub, map_go):
     dl = "".join(f"<div><dt>{a}</dt><dd>{b}</dd></div>" for a, b in rows)
-    return f'''<section class="band">
+    return f'''<section class="band lpaper">
  <div class="wrap">
-  <div class="head"><h2>{h}</h2></div>
-  <div class="info"><dl>{dl}</dl><a class="map" href="{MAPS}"><b>{map_title}</b><p>{map_sub}</p><span>{map_go}</span></a></div>
+  {head2(h, None)}
+  <div class="linfo"><dl>{dl}</dl><a class="lmap" href="{MAPS}"><b>{map_title}</b><p>{map_sub}</p><span>{map_go}</span></a></div>
  </div>
 </section>'''
 
 
-# ------------------------------------------------------------------ contenus
 PAGES = {}
 
 PAGES["alliances"] = {
@@ -598,17 +578,21 @@ def guide_section(lang):
     fr = lang == "fr"
     items = "".join(f"<li><span><b>{a}</b><span>{b}</span></span></li>" for a, b in EX[lang])
     pdf = "/guide/guide-dos-bureau.pdf" if fr else "/guide/desk-back-guide.pdf"
-    return f'''<section class="band wallband" id="guide">
- <div class="wrap guide">
-  <div>
-   <h2 style="margin-bottom:18px">{"Les 5 exercices" if fr else "The 5 exercises"}</h2>
-   <ol class="ex">{items}</ol>
-   <div class="cta" style="margin-top:24px"><a class="btn main" href="{pdf}" download>{"Télécharger le guide (PDF)" if fr else "Download the guide (PDF)"}</a></div>
-   <p style="font-size:14px;color:var(--mute);margin-top:14px">{"Arrêtez un exercice s’il provoque une douleur. Si la douleur persiste, consultez un professionnel." if fr else "Stop any exercise that causes pain. If pain persists, see a professional."}</p>
+    return f'''<section class="band lwall" id="guide">
+ <div class="wrap">
+  {head2("Les 5 exercices du guide" if fr else "The 5 exercises in the guide", "Cinq minutes, sans matériel, à faire une fois le matin et une fois en fin d’après-midi." if fr else "Five minutes, no equipment, once in the morning and once late in the afternoon.")}
+  <div class="lguide">
+   <div>
+    <ol class="lex">{items}</ol>
+    <div class="cta"><a class="btn main" href="{pdf}" download>{"Télécharger le guide gratuit (PDF)" if fr else "Download the free guide (PDF)"}</a><a class="btn ghost" href="{BK}">{"Réserver une évaluation" if fr else "Book an assessment"}</a></div>
+    <p style="font-size:14px;color:var(--mute);margin-top:16px">{"Arrêtez un exercice s’il provoque une douleur. Si la douleur persiste, consultez un professionnel." if fr else "Stop any exercise that causes pain. If pain persists, see a professional."}</p>
+   </div>
+   <a class="lcover" href="{pdf}" download><img src="/img/t-demo.webp" width="1400" height="933" loading="lazy" alt=""><em>PDF</em><small>Functional Body Method</small><strong>{"5 exercices pour le dos et la nuque au bureau" if fr else "5 exercises for your back and neck at the desk"}</strong><span>{"Guide gratuit · 2 pages · 5 minutes par jour" if fr else "Free guide · 2 pages · 5 minutes a day"}</span></a>
   </div>
-  <div class="cover"><small>Functional Body Method</small><strong>{"5 exercices pour le dos et la nuque au bureau" if fr else "5 exercises for your back and neck at the desk"}</strong><span>{"Guide gratuit · 5 minutes par jour" if fr else "Free guide · 5 minutes a day"}</span></div>
  </div>
 </section>'''
+
+
 
 
 PAGES["guide"] = {
@@ -633,15 +617,17 @@ PAGES["guide"] = {
 
 def review_section(lang):
     fr = lang == "fr"
-    return f'''<section class="band">
+    return f'''<section class="band lwall">
  <div class="wrap">
-  <div class="revqr"><img src="/img/qr-avis.png" width="600" height="600" alt="{"Code QR vers la page d’avis Google" if fr else "QR code to the Google review page"}">
-   <div><h2 style="margin-bottom:10px">{"Deux minutes, et ça change tout" if fr else "Two minutes, and it makes a real difference"}</h2>
-   <p class="lede" style="margin:0 0 20px">{"Votre avis aide d’autres personnes qui ont mal à trouver de l’aide près de chez elles." if fr else "Your review helps other people in pain find help near them."}</p>
+  <div class="lrev"><img src="/img/qr-avis.png" width="600" height="600" alt="{"Code QR vers la page d’avis Google" if fr else "QR code to the Google review page"}">
+   <div><h2 style="margin-bottom:12px">{"Deux minutes, et ça change tout" if fr else "Two minutes, and it makes a real difference"}</h2>
+   <p class="lede" style="margin:0 0 24px">{"Votre avis aide d’autres personnes qui ont mal à trouver de l’aide près de chez elles. Scannez le code avec votre téléphone ou cliquez sur le bouton." if fr else "Your review helps other people in pain find help near them. Scan the code with your phone or click the button."}</p>
    <a class="btn main" href="{REVIEW}">{"Laisser un avis sur Google" if fr else "Leave a Google review"}</a></div>
   </div>
  </div>
 </section>'''
+
+
 
 
 PAGES["reviews"] = {
@@ -669,65 +655,57 @@ NY_END = {"fr": "31 janvier 2027", "en": "January 31, 2027"}
 
 def offer_section(lang):
     fr = lang == "fr"
-    rows = [("Massothérapie sportive, 60 min" if fr else "Sports massage, 60 min", 120),
-            ("Évaluation posturale, 90 min" if fr else "Postural assessment, 90 min", 120),
-            ("Massothérapie sportive, 90 min" if fr else "Sports massage, 90 min", 150),
-            ("Entraînement personnel, 60 min" if fr else "Personal training, 60 min", 75)]
+    rows = [("Massothérapie sportive · 60 min" if fr else "Sports massage · 60 min", 120),
+            ("Évaluation posturale · 90 min" if fr else "Postural assessment · 90 min", 120),
+            ("Massothérapie sportive · 90 min" if fr else "Sports massage · 90 min", 150),
+            ("Entraînement personnel · 60 min" if fr else "Personal training · 60 min", 75)]
+
     def m(v):
         return (f"{v:.2f}".replace(".", ",").replace(",00", "") + " $") if fr else ("$" + f"{v:.2f}".replace(".00", ""))
-    tr = "".join(f"<tr><td>{a}</td><td><s>{m(v)}</s></td><td>{m(round(v * 0.85, 2))}</td></tr>" for a, v in rows)
-    head = ("<tr><th>Séance</th><th>Prix</th><th>Avec NEW2027</th></tr>" if fr else "<tr><th>Session</th><th>Price</th><th>With NEW2027</th></tr>")
-    return f'''<section class="band wallband" id="code">
- <div class="wrap offerg">
-  <div>
-   <h2 style="margin-bottom:18px">{"Votre code" if fr else "Your code"}</h2>
-   <div class="codebox"><div><small>{"Code promo" if fr else "Promo code"}</small><b>{CODE_NY}</b></div><button type="button" data-c="{CODE_NY}" onclick="try{{navigator.clipboard.writeText(this.dataset.c);this.textContent=\'{"Copié ✓" if fr else "Copied ✓"}\'}}catch(e){{}}">{"Copier" if fr else "Copy"}</button></div>
-   <p style="font-size:15px;color:var(--mute);max-width:52ch">{"Inscrivez ce code dans le champ « Code promo » en réservant en ligne, ou mentionnez-le sur WhatsApp. Le rabais est appliqué au paiement." if fr else "Enter this code in the “Promo code” field when booking online, or mention it on WhatsApp. The discount is applied at payment."}</p>
-   <ol class="ex" style="margin-top:20px">
-    <li><span><b>{"Choisissez votre séance" if fr else "Pick your session"}</b><span>{"Massage, évaluation posturale ou entraînement." if fr else "Massage, postural assessment or training."}</span></span></li>
-    <li><span><b>{"Inscrivez " if fr else "Enter "}{CODE_NY}</b><span>{"Dans « Code promo » au moment de réserver." if fr else "In “Promo code” when you book."}</span></span></li>
-    <li><span><b>{"Payez 15 % de moins" if fr else "Pay 15% less"}</b><span>{"Sur votre première séance." if fr else "On your first session."}</span></span></li>
-   </ol>
-  </div>
-  <div>
-   <h2 style="margin-bottom:18px">{"Ce que vous économisez" if fr else "What you save"}</h2>
-   <table class="vtable">{head}{tr}</table>
-   <p style="margin-top:12px;font-size:14px;color:var(--mute)">{"Tarifs en studio, taxes en sus. À domicile : 15 % sur le tarif à domicile." if fr else "Studio rates, taxes extra. At home: 15% off the home rate."}</p>
+    save = "Vous économisez" if fr else "You save"
+    cards = "".join(f'<div class="lprice"><h3>{a}</h3><s>{m(v)}</s><b>{m(round(v * 0.85, 2))}</b><small>{save} {m(round(v * 0.15, 2))}</small></div>' for a, v in rows)
+    copied = "Copié ✓" if fr else "Copied ✓"
+    return f'''<section class="band ldark" id="code">
+ <div class="wrap">
+  {head2("15 % de moins sur votre première séance" if fr else "15% off your first session", "Tarifs en studio, taxes en sus. À domicile : 15 % sur le tarif à domicile." if fr else "Studio rates, taxes extra. At home: 15% off the home rate.", "Massage, posturologie ou entraînement" if fr else "Massage, posturology or training")}
+  <div class="lprices">{cards}</div>
+  <div class="lcode">
+   <div><small>{"Votre code promo" if fr else "Your promo code"}</small><div class="c">{CODE_NY}</div>
+   <p>{"Inscrivez-le dans le champ « Code promo » en réservant en ligne, ou mentionnez-le sur WhatsApp. Réservez d’ici le 31 janvier 2027." if fr else "Enter it in the “Code promo” field when booking online, or mention it on WhatsApp. Book by January 31, 2027."}</p></div>
+   <button type="button" onclick="try{{navigator.clipboard.writeText('{CODE_NY}');this.textContent='{copied}'}}catch(e){{}}">{"Copier le code" if fr else "Copy the code"}</button>
   </div>
  </div>
 </section>'''
+
+
 
 
 def ny_seo(lang):
     fr = lang == "fr"
     U = P.URL
     if fr:
-        blocks = [("Massage sportif à Montréal pour bien commencer 2027",
-                   f"Les Fêtes laissent des traces : des heures assis en voiture ou en avion, moins de mouvement, plus de stress. Janvier est le bon moment pour une <a href=\"{U['massage']['fr']}\">massothérapie sportive</a> qui relâche en profondeur la nuque, le dos et les hanches, au studio du Plateau-Mont-Royal ou à domicile."),
+        blocks = [("Massage sportif en promotion à Montréal",
+                   f"Les Fêtes laissent des traces : des heures assis en voiture ou en avion, moins de mouvement, plus de stress. Janvier est le bon moment pour une <a href=\"{U['massage']['fr']}\">massothérapie sportive</a> à prix réduit qui relâche en profondeur la nuque, le dos et les hanches, au studio du Plateau-Mont-Royal ou à domicile."),
                   ("Une douleur récente au dos, au cou ou aux épaules ?",
                    f"Un torticolis au réveil, un bas du dos qui bloque après avoir pelleté, des épaules qui montent devant l’ordinateur : on commence par une <a href=\"{U['posture']['fr']}\">évaluation posturale</a> pour trouver ce qui compense, puis on traite. Si la douleur relève d’un médecin ou d’un physiothérapeute, je vous le dis et je vous réfère."),
-                  ("Reprendre l’entraînement sans se blesser",
-                   f"Bonne résolution : se remettre en forme. Pour qu’elle tienne plus de trois semaines, on reprend progressivement, avec un <a href=\"{U['training']['fr']}\">entraînement personnel</a> adapté à votre corps. Pas un gym bro : un guide pour votre corps."),
-                  ("Travail de bureau, course, danse",
-                   f"Je traite surtout les douleurs liées au <a href=\"{U['desk']['fr']}\">travail de bureau</a>, à la <a href=\"{U['runners']['fr']}\">course</a> et à la <a href=\"{U['dancers']['fr']}\">danse</a>. Reçus RMPQ pour les assurances.")]
-        h = "Pourquoi réserver en janvier"
+                  ("Entraînement personnel du Nouvel An, sans blessure",
+                   f"Bonne résolution : se remettre en forme. Pour qu’elle tienne plus de trois semaines, on reprend progressivement, avec un <a href=\"{U['training']['fr']}\">entraînement personnel</a> adapté à votre corps, lui aussi à 15 % de rabais pour la première séance. Pas un gym bro : un guide pour votre corps."),
+                  ("Bureau, course, danse, entreprises",
+                   f"Je traite surtout les douleurs liées au <a href=\"{U['desk']['fr']}\">travail de bureau</a>, à la <a href=\"{U['runners']['fr']}\">course</a> et à la <a href=\"{U['dancers']['fr']}\">danse</a>. Pour une équipe, voyez l’offre <a href=\"{U['corporate']['fr']}\">entreprises</a>. Reçus RMPQ pour les assurances.")]
+        h, p = "Pourquoi commencer en janvier", "Ce que les gens cherchent en début d’année, et comment je peux aider."
     else:
-        blocks = [("Sports massage in Montreal to start 2027 right",
-                   f"The holidays leave a mark: hours sitting in the car or on a plane, less movement, more stress. January is the right time for a <a href=\"{U['massage']['en']}\">sports massage</a> that releases your neck, back and hips in depth, at the Plateau-Mont-Royal studio or at home."),
+        blocks = [("Discounted sports massage in Montreal",
+                   f"The holidays leave a mark: hours sitting in the car or on a plane, less movement, more stress. January is the right time for a discounted <a href=\"{U['massage']['en']}\">sports massage</a> that releases your neck, back and hips in depth, at the Plateau-Mont-Royal studio or at home."),
                   ("Recent back, neck or shoulder pain?",
                    f"A stiff neck when you wake up, a lower back that locks after shovelling snow, shoulders creeping up at the computer: we start with a <a href=\"{U['posture']['en']}\">postural assessment</a> to find what compensates, then we treat it. If the pain is a matter for a doctor or physiotherapist, I’ll tell you and refer you."),
-                  ("Get back to training without getting hurt",
-                   f"New Year’s resolution: get back in shape. To make it last more than three weeks, we restart gradually, with <a href=\"{U['training']['en']}\">personal training</a> adapted to your body. Not a gym bro: a guide for your body."),
-                  ("Desk work, running, dance",
-                   f"I mostly treat pain linked to <a href=\"{U['desk']['en']}\">desk work</a>, <a href=\"{U['runners']['en']}\">running</a> and <a href=\"{U['dancers']['en']}\">dance</a>. RMPQ receipts for insurance.")]
-        h = "Why book in January"
+                  ("New Year personal training, without injury",
+                   f"New Year’s resolution: get back in shape. To make it last more than three weeks, we restart gradually, with <a href=\"{U['training']['en']}\">personal training</a> adapted to your body, also 15% off for the first session. Not a gym bro: a guide for your body."),
+                  ("Desk work, running, dance, companies",
+                   f"I mostly treat pain linked to <a href=\"{U['desk']['en']}\">desk work</a>, <a href=\"{U['runners']['en']}\">running</a> and <a href=\"{U['dancers']['en']}\">dance</a>. For a team, see the <a href=\"{U['corporate']['en']}\">corporate</a> offer. RMPQ receipts for insurance.")]
+        h, p = "Why start in January", "What people look for at the start of the year, and how I can help."
     items = "".join(f"<div><h3>{a}</h3><p>{b}</p></div>" for a, b in blocks)
-    return f'''<section class="band">
- <div class="wrap">
-  <div class="head"><h2>{h}</h2></div>
-  <div class="seo2">{items}</div>
- </div>
-</section>'''
+    return f'<section class="band lpaper"><div class="wrap">{head2(h, p)}<div class="lseo">{items}</div></div></section>'
+
 
 
 def ny_offers(lang):
@@ -774,6 +752,75 @@ PAGES["promo"] = {
                     ("Are massages covered by insurance?", "I provide RMPQ receipts for massage therapy. Check your coverage with your insurer."),
                     ("Where are sessions held?", "At X-Fit Saint-Laurent (3863 Saint-Laurent Blvd, Studio 201), at 6666 Saint-Urbain Street, or at home.")]),
 }
+
+# ------------------------------------------------------------------ SEO + visuels (surcharge des contenus ci-dessus)
+OVR = {
+    ("alliances", "fr"): dict(
+        title="Partenariat bien-être à Montréal : studios, cafés, cliniques, entreprises | Functional Body Method",
+        desc="Devenez partenaire : alliances avec studios de yoga, pilates et danse, cafés, cliniques et entreprises à Montréal. Offre pour vos membres, ateliers, massages sur place. Sans frais, essai de 3 mois.",
+        kicker="Partenariats et alliances à Montréal", img="/img/hero-seance.webp", img2="/img/andres-v.webp", badge=("0 $", "Sans frais"),
+        kw=["partenariat bien-être Montréal", "alliance studio yoga massothérapeute", "collaboration pilates massothérapie", "partenaire santé entreprise Montréal"]),
+    ("alliances", "en"): dict(
+        title="Wellness partnerships in Montreal: studios, cafés, clinics, companies | Functional Body Method",
+        desc="Become a partner: alliances with yoga, pilates and dance studios, cafés, clinics and companies in Montreal. Member offer, workshops, on-site massage. No cost, 3-month trial.",
+        kicker="Partnerships in Montreal", img="/img/hero-seance.webp", img2="/img/andres-v.webp", badge=("$0", "No cost"),
+        kw=["wellness partnership Montreal", "yoga studio massage therapist partnership", "corporate wellness partner Montreal"]),
+    ("guide", "fr"): dict(
+        title="Guide gratuit PDF : 5 exercices contre le mal de dos et de cou au bureau | Functional Body Method",
+        desc="Téléchargez gratuitement (PDF, sans inscription) 5 exercices simples contre le mal de dos, de cou et d’épaules au bureau ou en télétravail. Par Andrés Romero, massothérapeute sportif et posturologue à Montréal.",
+        kicker="Guide gratuit · PDF sans inscription", img="/img/t-demo.webp", img2="/img/m-portrait.webp", badge=("PDF", "Gratuit"),
+        kw=["guide gratuit mal de dos bureau", "exercices dos bureau PDF", "exercices nuque télétravail", "étirements bureau gratuit"]),
+    ("guide", "en"): dict(
+        title="Free PDF guide: 5 desk exercises for back and neck pain | Functional Body Method",
+        desc="Download for free (PDF, no sign-up) 5 simple exercises for back, neck and shoulder pain at the office or working from home. By Andrés Romero, sports massage therapist and posturologist in Montreal.",
+        kicker="Free guide · PDF, no sign-up", img="/img/t-demo.webp", img2="/img/m-portrait.webp", badge=("PDF", "Free"),
+        kw=["free back pain guide desk", "desk exercises PDF", "neck pain exercises working from home"]),
+    ("promo", "fr"): dict(
+        title="Promotion massage et entraînement Montréal : -15 % Nouvel An 2027 | Functional Body Method",
+        desc="Offre du Nouvel An à Montréal : 15 % de rabais sur votre premier massage sportif, évaluation posturale ou entraînement personnel. Douleur au dos, au cou ou aux épaules ? Code NEW2027, jusqu’au 31 janvier.",
+        img="/img/sm-hanche-sourire.webp", img2="/img/andres-v.webp", badge=("-15 %", "NEW2027"),
+        kw=["promotion massage Montréal", "rabais massothérapie Montréal", "offre Nouvel An entraînement personnel", "massage sportif en promotion", "rabais entraîneur personnel janvier"]),
+    ("promo", "en"): dict(
+        title="Massage & personal training deal Montreal: 15% off, New Year 2027 | Functional Body Method",
+        desc="New Year offer in Montreal: 15% off your first sports massage, postural assessment or personal training session. Back, neck or shoulder pain? Code NEW2027, until January 31.",
+        img="/img/sm-hanche-sourire.webp", img2="/img/andres-v.webp", badge=("15%", "NEW2027"),
+        kw=["massage deal Montreal", "massage discount Montreal", "New Year personal training offer", "sports massage promotion Montreal"]),
+    ("corporate", "fr"): dict(
+        title="Bien-être en entreprise à Montréal : pause posture et massage au bureau | Functional Body Method",
+        desc="Bien-être au travail à Montréal : pause posture de 30 minutes (la première est offerte), massage sur place et tarif préférentiel pour vos employés. Andrés Romero, massothérapeute sportif et posturologue.",
+        img="/img/m-agilite.webp", badge=("30 min", "1re offerte"),
+        kw=["bien-être en entreprise Montréal", "massage en entreprise Montréal", "atelier posture bureau", "santé au travail massothérapie"]),
+    ("corporate", "en"): dict(
+        title="Corporate wellness in Montreal: posture breaks and on-site massage | Functional Body Method",
+        desc="Workplace wellness in Montreal: 30-minute posture breaks (the first is free), on-site massage and a preferred rate for your employees. Andrés Romero, sports massage therapist and posturologist.",
+        img="/img/m-agilite.webp", badge=("30 min", "1st free"),
+        kw=["corporate wellness Montreal", "on-site massage Montreal office", "workplace posture workshop"]),
+    ("dancers", "fr"): dict(img="/img/sm-etirement.webp", img2="/img/s-epaule-v.webp", kw=["massothérapie danseurs Montréal", "massage sportif danse"]),
+    ("dancers", "en"): dict(img="/img/sm-etirement.webp", img2="/img/s-epaule-v.webp", kw=["sports massage dancers Montreal"]),
+    ("desk", "fr"): dict(img="/img/sm-dos.webp", img2="/img/m-portrait.webp", kw=["douleur cou bureau Montréal", "mal de dos télétravail", "massage dos Montréal"]),
+    ("desk", "en"): dict(img="/img/sm-dos.webp", img2="/img/m-portrait.webp", kw=["neck pain desk job Montreal", "back pain working from home"]),
+    ("runners", "fr"): dict(img="/img/s-mollet.webp", img2="/img/s-portrait.webp", kw=["massage coureur Montréal", "massothérapie course à pied"]),
+    ("runners", "en"): dict(img="/img/s-mollet.webp", img2="/img/s-portrait.webp", kw=["sports massage runners Montreal"]),
+    ("plateau", "fr"): dict(img="/img/hero-xfit.webp", img2="/img/clinique-v.webp", kw=["massothérapie Plateau-Mont-Royal", "massage sportif boulevard Saint-Laurent"]),
+    ("plateau", "en"): dict(img="/img/hero-xfit.webp", img2="/img/clinique-v.webp", kw=["massage therapist Plateau Mont-Royal"]),
+    ("mileex", "fr"): dict(img="/img/m-table.webp", img2="/img/s-visage.webp", kw=["massothérapie Mile-Ex", "massage Mile End"]),
+    ("mileex", "en"): dict(img="/img/m-table.webp", img2="/img/s-visage.webp", kw=["massage Mile-Ex Montreal"]),
+    ("downtown", "fr"): dict(img="/img/performance.webp", img2="/img/andres-v.webp", kw=["massage à domicile centre-ville Montréal", "massothérapeute à domicile"]),
+    ("downtown", "en"): dict(img="/img/performance.webp", img2="/img/andres-v.webp", kw=["mobile massage downtown Montreal", "in-home massage Montreal"]),
+    ("reviews", "fr"): dict(img="/img/sm-hanche.webp", badge=("5,0 ★", "Google"), no_split=True),
+    ("reviews", "en"): dict(img="/img/sm-hanche.webp", badge=("5.0 ★", "Google"), no_split=True),
+}
+for (_k, _l), _v in OVR.items():
+    PAGES[_k][_l].update(_v)
+
+# Guide : schéma « livre numérique gratuit » pour les résultats enrichis
+for _l in ("fr", "en"):
+    _pdf = "/guide/guide-dos-bureau.pdf" if _l == "fr" else "/guide/desk-back-guide.pdf"
+    PAGES["guide"][_l]["ld_extra"] = [{"@type": "DigitalDocument", "name": PAGES["guide"][_l]["title"].split(" | ")[0], "url": SITE + _pdf,
+                                        "encodingFormat": "application/pdf", "isAccessibleForFree": True, "inLanguage": "fr-CA" if _l == "fr" else "en-CA",
+                                        "author": {"@type": "Person", "name": "Andrés Romero"}, "publisher": {"@id": SITE + "/#business"},
+                                        "offers": {"@type": "Offer", "price": "0", "priceCurrency": "CAD"}}]
+
 
 if __name__ == "__main__":
     n = 0

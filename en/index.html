@@ -977,7 +977,32 @@ body.live{background:#090b18}
   </div>
  </section>
 
- <section class="band" id="faq" style="padding-bottom:0"><div class="deco d3" aria-hidden="true"></div>
+ <section class="band dark hres" id="ressources">
+ <style>
+ .hres{position:relative;overflow:hidden;isolation:isolate}.hres::before{content:"";position:absolute;inset:0;z-index:-1;background:url(/assets/hero-maze.svg) right center/cover no-repeat;opacity:.5}
+ .hres .hh{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:20px 56px;align-items:end;margin-bottom:clamp(30px,4vw,56px)}.hres .hh h2{margin:0}.hres .hh p{margin:0}
+ .hcards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+ .hcards a{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:380px;padding:28px;border-radius:6px;overflow:hidden;color:#fff;text-decoration:none;isolation:isolate;border:1px solid var(--lineD);transition:transform .35s,border-color .35s,box-shadow .35s}
+ .hcards a:hover{transform:translateY(-6px);border-color:rgba(90,149,255,.75);box-shadow:0 24px 60px -24px rgba(20,106,251,.7)}
+ .hcards img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;transition:transform .8s}.hcards a:hover img{transform:scale(1.06)}
+ .hcards a::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(9,11,24,.97) 0%,rgba(9,11,24,.7) 42%,rgba(9,11,24,.1) 85%)}
+ .hcards .tag{position:absolute;top:20px;left:20px;font-size:13px;font-weight:600;background:var(--blue);padding:6px 11px;border-radius:2px;box-shadow:0 0 20px rgba(20,106,251,.6)}
+ .hcards h3{font-size:clamp(23px,2vw,28px);font-weight:600;margin:0 0 8px}.hcards p{margin:0;color:rgba(255,255,255,.8);font-size:15px;line-height:1.5}.hcards .go{margin-top:14px;font-weight:600;color:var(--blue2)}
+ .hlinks{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;align-items:center}.hlinks span.l{color:var(--muteD);font-size:14px;margin-right:6px}
+ .hlinks a{font-size:14px;color:#fff;text-decoration:none;border:1px solid var(--lineD);border-radius:999px;padding:8px 15px;transition:border-color .25s,background .25s}.hlinks a:hover{border-color:var(--blue2);background:rgba(20,106,251,.18)}
+ @media(max-width:860px){.hres .hh,.hcards{grid-template-columns:minmax(0,1fr)}.hcards a{min-height:300px}}
+ </style>
+ <div class="wrap">
+  <div class="hh"><h2><span lang="fr">Pour bien commencer 2027</span><span lang="en">Start 2027 right</span></h2><p class="lede"><span lang="fr">Une offre pour votre première séance, un guide gratuit et des alliances pour les studios et les entreprises.</span><span lang="en">An offer for your first session, a free guide and partnerships for studios and companies.</span></p></div>
+  <div class="hcards">
+   <a href="/en/new-year-offer/"><img src="/img/sm-hanche-sourire.webp" width="1400" height="933" loading="lazy" alt=""><span class="tag">-15 % · NEW2027</span><h3><span lang="fr">Offre du Nouvel An</span><span lang="en">New Year offer</span></h3><p><span lang="fr">15 % sur votre première séance de massage, posturologie ou entraînement, jusqu’au 31 janvier.</span><span lang="en">15% off your first massage, posturology or training session, until January 31.</span></p><span class="go"><span lang="fr">Voir l’offre →</span><span lang="en">See the offer →</span></span></a>
+   <a href="/en/desk-back-guide/"><img src="/img/t-demo.webp" width="1400" height="933" loading="lazy" alt=""><span class="tag"><span lang="fr">PDF gratuit</span><span lang="en">Free PDF</span></span><h3><span lang="fr">5 exercices pour le dos au bureau</span><span lang="en">5 desk exercises for your back</span></h3><p><span lang="fr">Le guide gratuit, sans inscription, pour la nuque et le dos des gens assis toute la journée.</span><span lang="en">The free guide, no sign-up, for the neck and back of people who sit all day.</span></p><span class="go"><span lang="fr">Télécharger →</span><span lang="en">Download →</span></span></a>
+   <a href="/en/partnerships/"><img src="/img/hero-seance.webp" width="1400" height="933" loading="lazy" alt=""><span class="tag"><span lang="fr">Partenariats</span><span lang="en">Partnerships</span></span><h3><span lang="fr">Alliances et entreprises</span><span lang="en">Partnerships and companies</span></h3><p><span lang="fr">Studios, cafés, cliniques et bureaux : offre pour vos membres, ateliers et pause posture.</span><span lang="en">Studios, cafés, clinics and offices: member offer, workshops and posture breaks.</span></p><span class="go"><span lang="fr">Travailler ensemble →</span><span lang="en">Work together →</span></span></a>
+  </div>
+  <div class="hlinks"><span class="l"><span lang="fr">Pour qui :</span><span lang="en">Who it’s for:</span></span><a href="/en/desk-work-pain/"><span lang="fr">Travail de bureau</span><span lang="en">Desk work</span></a><a href="/en/runners/"><span lang="fr">Coureurs</span><span lang="en">Runners</span></a><a href="/en/dancers/"><span lang="fr">Danseurs</span><span lang="en">Dancers</span></a><a href="/en/corporate-wellness/"><span lang="fr">Entreprises</span><span lang="en">Companies</span></a><a href="/en/plateau-mont-royal/">Plateau-Mont-Royal</a><a href="/en/mile-ex/">Mile-Ex</a><a href="/en/downtown/"><span lang="fr">Centre-ville</span><span lang="en">Downtown</span></a></div>
+ </div>
+</section>
+<section class="band" id="faq" style="padding-bottom:0"><div class="deco d3" aria-hidden="true"></div>
   <div class="wrap faqw">
    <h2><span lang="fr">Questions fréquentes</span><span lang="en">Common questions</span></h2>
    <div class="faq">

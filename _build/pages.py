@@ -33,7 +33,7 @@ document.addEventListener('click', function (e) {
 });
 </script>
 """  # Google Analytics, inséré dans chaque page
-TODAY = "2026-12-30"
+TODAY = "2026-12-31"
 ASSET_V = "20261230a"  # changer à chaque modification de site.css / site.js (vide le cache des téléphones)
 
 # url de chaque page, par langue
