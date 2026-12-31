@@ -663,7 +663,7 @@ PAGES["reviews"] = {
                sections=[review_section("en")]),
 }
 
-CODE_NY = "NOUVEL15"
+CODE_NY = "NEW2027"
 NY_END = {"fr": "31 janvier 2027", "en": "January 31, 2027"}
 
 
@@ -676,7 +676,7 @@ def offer_section(lang):
     def m(v):
         return (f"{v:.2f}".replace(".", ",").replace(",00", "") + " $") if fr else ("$" + f"{v:.2f}".replace(".00", ""))
     tr = "".join(f"<tr><td>{a}</td><td><s>{m(v)}</s></td><td>{m(round(v * 0.85, 2))}</td></tr>" for a, v in rows)
-    head = ("<tr><th>Séance</th><th>Prix</th><th>Avec NOUVEL15</th></tr>" if fr else "<tr><th>Session</th><th>Price</th><th>With NOUVEL15</th></tr>")
+    head = ("<tr><th>Séance</th><th>Prix</th><th>Avec NEW2027</th></tr>" if fr else "<tr><th>Session</th><th>Price</th><th>With NEW2027</th></tr>")
     return f'''<section class="band wallband" id="code">
  <div class="wrap offerg">
   <div>
@@ -742,13 +742,13 @@ def ny_offers(lang):
 
 PAGES["promo"] = {
     "fr": dict(crumb="Offre du Nouvel An", title="Promotion massage Montréal : -15 % pour le Nouvel An 2027 | Functional Body Method",
-               desc="Promotion du Nouvel An à Montréal : 15 % sur votre premier massage sportif, évaluation posturale ou entraînement. Douleur au dos, au cou ou aux épaules ? Plateau-Mont-Royal ou à domicile. Code NOUVEL15.",
+               desc="Promotion du Nouvel An à Montréal : 15 % sur votre premier massage sportif, évaluation posturale ou entraînement. Douleur au dos, au cou ou aux épaules ? Plateau-Mont-Royal ou à domicile. Code NEW2027.",
                service="Massothérapie sportive à Montréal : promotion du Nouvel An", area=["Montréal", "Plateau-Mont-Royal", "Mile End", "Centre-ville"], audience="Nouveaux clients", offers=ny_offers("fr"),
                kicker="Promotion massage Montréal · Nouvel An 2027", h1="Nouvelle année. <em>Nouveau départ pour votre corps.</em>",
                lede="Commencez 2027 sans cette douleur au dos, au cou ou aux épaules : 15 % sur votre première séance de massothérapie sportive, de posturologie ou d’entraînement à Montréal.",
-               facts=["-15 % · code NOUVEL15", "Réservez d’ici le 31 janvier 2027", "Nouveaux clients"], img="/img/sm-hanche-sourire.webp",
-               alt="Séance de massothérapie sportive au studio", cta="Réserver avec NOUVEL15", cta2=("Voir le code", "#code"),
-               wa="Bonjour Andrés, j’aimerais réserver ma première séance avec le code NOUVEL15.",
+               facts=["-15 % · code NEW2027", "Réservez d’ici le 31 janvier 2027", "Nouveaux clients"], img="/img/sm-hanche-sourire.webp",
+               alt="Séance de massothérapie sportive au studio", cta="Réserver avec NEW2027", cta2=("Voir le code", "#code"),
+               wa="Bonjour Andrés, j’aimerais réserver ma première séance avec le code NEW2027.",
                sections=[offer_section("fr"), ny_seo("fr")], quotes=[Q_BACK, Q_ATH],
                faq=[("Où trouver un bon massage sportif à Montréal en janvier ?", "Chez Functional Body Method, au studio X-Fit Saint-Laurent (3863, boul. Saint-Laurent, Plateau-Mont-Royal), au 6666, rue Saint-Urbain, ou à domicile. 5,0 ★ sur Google et 15 % de rabais sur la première séance jusqu’au 31 janvier 2027."),
                     ("Un massage aide-t-il pour une douleur récente ?", "Pour une tension ou une raideur récente (torticolis, bas du dos bloqué, épaules tendues), oui, souvent. Pour une blessure aiguë, une chute ou une douleur avec engourdissements, consultez d’abord un médecin : je vous référerai au besoin."),
@@ -758,13 +758,13 @@ PAGES["promo"] = {
                     ("Les massages sont-ils remboursés ?", "Je remets des reçus RMPQ pour la massothérapie. Vérifiez votre couverture auprès de votre assureur."),
                     ("Où se passent les séances ?", "Chez X-Fit Saint-Laurent (3863, boul. Saint-Laurent, studio 201), au 6666, rue Saint-Urbain, ou à domicile.")]),
     "en": dict(crumb="New Year offer", title="Massage deal Montreal: 15% off for New Year 2027 | Functional Body Method",
-               desc="New Year massage deal in Montreal: 15% off your first sports massage, postural assessment or training session. Back, neck or shoulder pain? Plateau-Mont-Royal or at home. Code NOUVEL15.",
+               desc="New Year massage deal in Montreal: 15% off your first sports massage, postural assessment or training session. Back, neck or shoulder pain? Plateau-Mont-Royal or at home. Code NEW2027.",
                service="Sports massage in Montreal: New Year offer", area=["Montreal", "Plateau-Mont-Royal", "Mile End", "Downtown"], audience="New clients", offers=ny_offers("en"),
                kicker="Montreal massage deal · New Year 2027", h1="New year. <em>A fresh start for your body.</em>",
                lede="Start 2027 without that back, neck or shoulder pain: 15% off your first sports massage, posturology or personal training session in Montreal.",
-               facts=["15% off · code NOUVEL15", "Book by January 31, 2027", "New clients"], img="/img/sm-hanche-sourire.webp",
-               alt="Sports massage session at the studio", cta="Book with NOUVEL15", cta2=("See the code", "#code"),
-               wa="Hi Andrés, I’d like to book my first session with the code NOUVEL15.",
+               facts=["15% off · code NEW2027", "Book by January 31, 2027", "New clients"], img="/img/sm-hanche-sourire.webp",
+               alt="Sports massage session at the studio", cta="Book with NEW2027", cta2=("See the code", "#code"),
+               wa="Hi Andrés, I’d like to book my first session with the code NEW2027.",
                sections=[offer_section("en"), ny_seo("en")], quotes=[Q_BACK, Q_ATH],
                faq=[("Where can I get a good sports massage in Montreal in January?", "At Functional Body Method, at the X-Fit Saint-Laurent studio (3863 Saint-Laurent Blvd, Plateau-Mont-Royal), at 6666 Saint-Urbain Street, or at home. 5.0 ★ on Google and 15% off the first session until January 31, 2027."),
                     ("Does massage help with recent pain?", "For recent tension or stiffness (stiff neck, locked lower back, tight shoulders), often yes. For an acute injury, a fall or pain with numbness, see a doctor first: I’ll refer you if needed."),
