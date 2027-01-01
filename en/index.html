@@ -689,14 +689,23 @@ body.live{background:#090b18}
 @media(max-width:860px){#avis .rhead{gap:10px}#avis .rscore strong{font-size:34px}#avis .rall{width:100%;justify-content:center}}
 /* moins de vide entre la mission et la galerie */
 @media(max-width:860px){.mission{padding-bottom:56px}.mission+.band{padding-top:48px}}
-.hpromo{position:absolute;z-index:4;right:max(64px,calc((100vw - 1280px)/2 + 64px));bottom:clamp(16px,2.6vh,30px);width:clamp(130px,11vw,160px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-align:center;text-decoration:none;color:#fff;background:radial-gradient(circle at 50% 38%,rgba(20,106,251,.98),rgba(20,106,251,.6) 62%,rgba(9,11,24,.45));border:1px solid rgba(143,176,255,.75);box-shadow:0 0 0 10px rgba(20,106,251,.12),0 0 60px rgba(20,106,251,.6);animation:hpromo 3.4s ease-in-out infinite;transition:transform .3s}
-.hpromo:hover{transform:scale(1.06)}
-.hpromo b{display:block;font:600 clamp(34px,3.2vw,48px)/1 Saira,sans-serif}
-.hpromo small{display:block;font-size:12.5px;font-weight:600;letter-spacing:.04em;margin-top:4px}
-.hpromo em{display:inline-block;font-style:normal;font-size:11px;font-weight:600;letter-spacing:.08em;margin-top:6px;padding:3px 8px;border-radius:999px;background:rgba(9,11,24,.35)}
-@keyframes hpromo{0%,100%{box-shadow:0 0 0 10px rgba(20,106,251,.12),0 0 60px rgba(20,106,251,.55)}50%{box-shadow:0 0 0 18px rgba(20,106,251,.06),0 0 90px rgba(20,106,251,.85)}}
-@media(max-width:700px){.hpromo{top:14px;right:14px;bottom:auto;width:108px}.hpromo b{font-size:30px}.hpromo small{font-size:11px}.hpromo em{font-size:9.5px;margin-top:3px}}
-@media(prefers-reduced-motion:reduce){.hpromo{animation:none}}
+.hpromo{position:absolute;z-index:4;right:max(64px,calc((100vw - 1280px)/2 + 64px));bottom:clamp(18px,3vh,34px);width:clamp(122px,9.5vw,140px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;text-decoration:none;color:#f4f1ea;isolation:isolate;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.hpromo::before{content:"";position:absolute;inset:0;border-radius:50%;padding:1px;background:conic-gradient(from var(--hpa,0deg),rgba(143,176,255,0) 0deg,rgba(143,176,255,.95) 60deg,rgba(255,255,255,.9) 90deg,rgba(143,176,255,0) 160deg,rgba(143,176,255,0) 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:hpspin 6s linear infinite}
+.hpromo::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:50%;background:radial-gradient(circle at 50% 35%,rgba(20,106,251,.3),rgba(9,11,24,.82) 70%);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 18px 50px -18px rgba(20,106,251,.55);animation:hpglow 5s ease-in-out infinite}
+.hpromo .ring{position:absolute;inset:0;width:100%;height:100%;animation:hprot 28s linear infinite;overflow:visible}
+.hpromo .ring text{font:600 9.5px/1 Figtree,sans-serif;fill:rgba(244,241,234,.7)}
+.hpromo .core{position:relative;display:grid;place-items:center;gap:2px;text-align:center}
+.hpromo b{font:300 clamp(28px,2.2vw,33px)/1 Saira,sans-serif;letter-spacing:-.02em;background:linear-gradient(110deg,#f4f1ea 35%,#8fb0ff 50%,#f4f1ea 65%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:hpshine 4.5s ease-in-out infinite}
+.hpromo b i{font-style:normal;font-size:.55em;margin-left:2px;vertical-align:.5em}
+.hpromo small{font-size:8.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#8fb0ff}
+.hpromo:hover{transform:translateY(-4px) scale(1.04)}.hpromo:hover .ring{animation-duration:9s}
+@property --hpa{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes hpspin{to{--hpa:360deg}}
+@keyframes hprot{to{transform:rotate(360deg)}}
+@keyframes hpshine{0%,60%{background-position:100% 0}100%{background-position:-50% 0}}
+@keyframes hpglow{0%,100%{box-shadow:inset 0 0 0 1px rgba(255,255,255,.08),0 18px 50px -18px rgba(20,106,251,.45)}50%{box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),0 18px 60px -14px rgba(20,106,251,.75)}}
+@media(max-width:700px){.hpromo{top:14px;right:14px;bottom:auto;width:108px}.hpromo b{font-size:24px}.hpromo small{font-size:7.5px}.hpromo .ring text{font-size:10.5px}}
+@media(prefers-reduced-motion:reduce){.hpromo::before,.hpromo::after,.hpromo .ring,.hpromo b{animation:none}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -762,7 +771,10 @@ body.live{background:#090b18}
  <section class="hero">
   <img src="../img/hero-xfit.webp" width="2200" height="1467" fetchpriority="high" alt="Andrés Romero, sports massage therapist, mobilises a client’s hip and lower back on the treatment table at the X-Fit studio in Montreal">
   <img class="hmaze" src="/assets/hero-walls.svg" alt="" aria-hidden="true" width="1600" height="900">
-  <a class="hpromo" href="/en/new-year-offer/" aria-label="Offre du Nouvel An : 15 % sur la première séance, code NEW2027"><span><b>-15 %</b><small><span lang="fr">Nouvel An</span><span lang="en">New Year</span></small><em>NEW2027</em></span></a>
+  <a class="hpromo" href="/en/new-year-offer/" aria-label="Offre du Nouvel An : 15 % sur la première séance, code NEW2027">
+   <svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="hpc" d="M100,100 m-86,0 a86,86 0 1,1 172,0 a86,86 0 1,1 -172,0"/></defs><text lang="fr"><textPath href="#hpc" textLength="536" lengthAdjust="spacing">OFFRE DU NOUVEL AN · CODE NEW2027 · OFFRE DU NOUVEL AN · </textPath></text><text lang="en"><textPath href="#hpc" textLength="536" lengthAdjust="spacing">NEW YEAR OFFER · CODE NEW2027 · NEW YEAR OFFER · CODE NEW2027 · </textPath></text></svg>
+   <span class="core"><b>−15<i>%</i></b><small><span lang="fr">1re séance</span><span lang="en">1st session</span></small></span>
+  </a>
   <div class="wrap htext">
    <div class="plumb" aria-hidden="true"><i></i></div>
    <h1><span class="k"><span lang="fr">Massothérapie sportive, posturologie et entraînement à Montréal</span><span lang="en">Sports massage, posturology and training in Montreal</span></span><span lang="fr">Retrouvez l’alignement.<br>Puis <span class="nw">dépassez-le.</span></span><span lang="en">Restore your alignment.<br>Then build beyond it.</span></h1>
