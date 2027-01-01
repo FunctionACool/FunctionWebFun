@@ -753,6 +753,222 @@ PAGES["promo"] = {
                     ("Where are sessions held?", "At X-Fit Saint-Laurent (3863 Saint-Laurent Blvd, Studio 201), at 6666 Saint-Urbain Street, or at home.")]),
 }
 
+def textcols(h, p, blocks):
+    items = "".join(f"<div><h3>{a}</h3><p>{b}</p></div>" for a, b in blocks)
+    return f'<section class="band lpaper"><div class="wrap">{head2(h, p)}<div class="lseo">{items}</div></div></section>'
+
+
+def _links(lang):
+    U = P.URL
+    if lang == "fr":
+        return [("Le guide gratuit", f"Cinq exercices de cinq minutes pour le dos et la nuque, en PDF et sans inscription : <a href=\"{U['guide']['fr']}\">téléchargez le guide</a>."),
+                ("Si vous travaillez assis", f"La page <a href=\"{U['desk']['fr']}\">travail de bureau</a> explique pourquoi la douleur monte au fil de la journée et comment on la corrige."),
+                ("Les services", f"<a href=\"{U['massage']['fr']}\">Massothérapie sportive</a>, <a href=\"{U['posture']['fr']}\">posturologie</a> et <a href=\"{U['training']['fr']}\">entraînement personnel</a>, au Plateau-Mont-Royal ou à domicile."),
+                ("L’offre du moment", f"15 % sur votre première séance avec le code NEW2027, jusqu’au 31 janvier : <a href=\"{U['promo']['fr']}\">voir l’offre du Nouvel An</a>.")]
+    return [("The free guide", f"Five five-minute exercises for your back and neck, as a PDF with no sign-up: <a href=\"{U['guide']['en']}\">download the guide</a>."),
+            ("If you work sitting down", f"The <a href=\"{U['desk']['en']}\">desk work</a> page explains why pain builds during the day and how we fix it."),
+            ("The services", f"<a href=\"{U['massage']['en']}\">Sports massage</a>, <a href=\"{U['posture']['en']}\">posturology</a> and <a href=\"{U['training']['en']}\">personal training</a>, in the Plateau-Mont-Royal or at home."),
+            ("Current offer", f"15% off your first session with code NEW2027, until January 31: <a href=\"{U['promo']['en']}\">see the New Year offer</a>.")]
+
+
+PAGES["backpain"] = {
+    "fr": dict(crumb="Mal de dos", title="Mal de dos à Montréal : massothérapie et posturologie pour la douleur lombaire | Functional Body Method",
+               desc="Mal de dos, douleur lombaire, bas du dos bloqué ? À Montréal, Andrés Romero trouve la cause avec une évaluation posturale, traite par massothérapie sportive et vous renforce. Reçus RMPQ, Plateau-Mont-Royal ou à domicile.",
+               service="Massothérapie et posturologie pour le mal de dos", audience="Personnes souffrant de mal de dos", area=["Montréal", "Plateau-Mont-Royal", "Mile End", "Centre-ville"],
+               kw=["mal de dos Montréal", "douleur lombaire massothérapie", "massage bas du dos Montréal", "lumbago massothérapeute", "douleur dos posturologie"],
+               kicker="Mal de dos · douleur lombaire", h1="Un dos qui ne bloque plus. <em>On s’attaque à la cause.</em>",
+               lede="Bas du dos qui tire au réveil, douleur après une journée assis, dos qui « lâche » en soulevant quelque chose : le dos encaisse souvent ce que les hanches et le haut du dos ne font plus. On trouve pourquoi, on traite, puis on renforce.",
+               img="/img/sm-dos.webp", alt="Massothérapie du dos par Andrés Romero", img2="/img/m-portrait.webp",
+               wa="Bonjour Andrés, j’ai mal au dos et j’aimerais réserver une séance.",
+               sections=[
+                   tiles("Les formes de mal de dos que je vois le plus", "Chaque dos est différent, mais certains scénarios reviennent souvent.", [
+                       ("i-heal", "Bas du dos raide", "Raideur le matin ou en se levant de la chaise, qui s’améliore en bougeant."),
+                       ("i-desk", "Douleur de fin de journée", "Le dos fatigue à force d’être assis : la douleur monte au fil des heures."),
+                       ("i-target", "Dos bloqué", "Après un effort, un mouvement brusque ou un déménagement : tout se crispe."),
+                       ("i-run", "Dos du sportif", "Course, musculation ou golf : le dos compense une hanche ou une cheville raide."),
+                       ("i-scan", "Douleur qui revient", "Ça passe, puis ça revient : signe qu’on traite le symptôme, pas la cause."),
+                       ("i-hand", "Tension entre les omoplates", "Le haut du dos se fige devant l’écran et entraîne la nuque.")], kick="Vous reconnaissez-vous ?"),
+                   steps("Comment on traite votre mal de dos", [
+                       ("Évaluation posturale", "On observe votre posture, vos hanches, votre bassin et votre façon de bouger pour trouver ce qui surcharge le dos."),
+                       ("Massothérapie sportive", "On relâche en profondeur les muscles en cause : lombaires, fessiers, psoas, haut du dos."),
+                       ("Renforcement simple", "Deux ou trois exercices ciblés pour que le dos tienne, même après une longue journée.")], "fr",
+                       "La plupart des gens sentent une différence dès la première séance. Pour que ça tienne, on compte souvent deux à quatre séances."),
+                   formats("Quand consulter un médecin d’abord", "La massothérapie aide beaucoup, mais certains signes demandent un avis médical avant tout.", [
+                       ("i-heal", "Engourdissements", "Perte de sensibilité ou faiblesse dans une jambe, ou douleur qui descend sous le genou."),
+                       ("i-target", "Après une chute", "Douleur intense après un accident, une chute ou un choc."),
+                       ("i-scan", "Autres signes", "Fièvre, perte de poids inexpliquée, troubles urinaires ou douleur qui empire la nuit au repos.")]),
+                   textcols("Pour aller plus loin", "Des ressources gratuites et les services liés.", _links("fr"))],
+               quotes=[Q_BACK, Q_ATH],
+               faq=[("La massothérapie aide-t-elle pour le mal de dos ?", "Oui, surtout pour les douleurs musculaires et les tensions : elle relâche les tissus en cause. Combinée à une évaluation posturale et à quelques exercices, elle aide à éviter que la douleur revienne."),
+                    ("Combien de séances pour un mal de dos ?", "Souvent deux à quatre, selon l’ancienneté de la douleur. On fait le point après la première séance."),
+                    ("Faut-il une prescription pour être remboursé ?", "La plupart des assurances remboursent la massothérapie sans prescription, avec un reçu RMPQ. Vérifiez votre contrat."),
+                    ("Dois-je arrêter le sport ?", "Rarement. On adapte l’entraînement pendant qu’on traite, pour que vous restiez actif sans aggraver la douleur."),
+                    ("Venez-vous à domicile ?", "Oui, à Montréal, Laval et Blainville. Sinon, je vous reçois au Plateau-Mont-Royal (3863, boul. Saint-Laurent) ou dans le Mile-Ex.")]),
+    "en": dict(crumb="Back pain", title="Back pain in Montreal: massage therapy and posturology for lower back pain | Functional Body Method",
+               desc="Back pain, lower back pain, locked back? In Montreal, Andrés Romero finds the cause with a postural assessment, treats it with sports massage and strengthens you. RMPQ receipts, Plateau-Mont-Royal or at home.",
+               service="Massage therapy and posturology for back pain", audience="People with back pain", area=["Montreal", "Plateau-Mont-Royal", "Mile End", "Downtown"],
+               kw=["back pain Montreal", "lower back pain massage", "massage therapist back pain Montreal", "back pain posturology"],
+               kicker="Back pain · lower back", h1="A back that stops locking up. <em>We go after the cause.</em>",
+               lede="A lower back that pulls in the morning, pain after a day of sitting, a back that “gives out” when lifting: the back often takes on what the hips and upper back no longer do. We find out why, treat it, then strengthen.",
+               img="/img/sm-dos.webp", alt="Back massage by Andrés Romero", img2="/img/m-portrait.webp",
+               wa="Hi Andrés, I have back pain and I’d like to book a session.",
+               sections=[
+                   tiles("The kinds of back pain I see most", "Every back is different, but some patterns come up often.", [
+                       ("i-heal", "Stiff lower back", "Stiff in the morning or when getting up from a chair, better once you move."),
+                       ("i-desk", "End-of-day pain", "The back tires from sitting: pain builds through the day."),
+                       ("i-target", "Locked back", "After an effort, a sudden move or a move-out day: everything seizes up."),
+                       ("i-run", "The athlete’s back", "Running, lifting or golf: the back compensates for a stiff hip or ankle."),
+                       ("i-scan", "Pain that comes back", "It goes away, then returns: a sign the symptom is treated, not the cause."),
+                       ("i-hand", "Tension between the shoulder blades", "The upper back freezes at the screen and drags the neck along.")], kick="Sound familiar?"),
+                   steps("How we treat your back pain", [
+                       ("Postural assessment", "We look at your posture, hips, pelvis and how you move to find what overloads your back."),
+                       ("Sports massage", "We release the muscles involved in depth: lower back, glutes, psoas, upper back."),
+                       ("Simple strengthening", "Two or three targeted exercises so your back holds up, even after a long day.")], "en",
+                       "Most people feel a difference from the first session. To make it last, it often takes two to four sessions."),
+                   formats("When to see a doctor first", "Massage therapy helps a lot, but some signs need medical advice first.", [
+                       ("i-heal", "Numbness", "Loss of feeling or weakness in a leg, or pain running below the knee."),
+                       ("i-target", "After a fall", "Severe pain after an accident, a fall or an impact."),
+                       ("i-scan", "Other signs", "Fever, unexplained weight loss, bladder problems or pain that worsens at night at rest.")]),
+                   textcols("Go further", "Free resources and related services.", _links("en"))],
+               quotes=[Q_BACK, Q_ATH],
+               faq=[("Does massage therapy help back pain?", "Yes, especially for muscle pain and tension: it releases the tissues involved. Combined with a postural assessment and a few exercises, it helps keep the pain from coming back."),
+                    ("How many sessions for back pain?", "Often two to four, depending on how long you’ve had it. We review after the first session."),
+                    ("Do I need a prescription to be reimbursed?", "Most insurers cover massage therapy without a prescription, with an RMPQ receipt. Check your plan."),
+                    ("Should I stop exercising?", "Rarely. We adapt your training while we treat, so you stay active without making it worse."),
+                    ("Do you do home visits?", "Yes, in Montreal, Laval and Blainville. Otherwise I see you in the Plateau-Mont-Royal (3863 Saint-Laurent Blvd) or in Mile-Ex.")]),
+}
+
+PAGES["neckpain"] = {
+    "fr": dict(crumb="Cou et épaules", title="Douleur au cou et aux épaules à Montréal : massothérapie, torticolis | Functional Body Method",
+               desc="Douleur au cou, torticolis, épaules tendues ou qui montent ? À Montréal, Andrés Romero traite la nuque et les épaules par massothérapie sportive et posturologie. Reçus RMPQ, Plateau-Mont-Royal ou à domicile.",
+               service="Massothérapie pour la douleur au cou et aux épaules", audience="Personnes souffrant de douleur au cou et aux épaules", area=["Montréal", "Plateau-Mont-Royal", "Mile End", "Centre-ville"],
+               kw=["douleur au cou Montréal", "torticolis massothérapie", "massage épaules Montréal", "nuque raide massage", "douleur trapèze"],
+               kicker="Cou · épaules · torticolis", h1="Une nuque libre. <em>Des épaules qui redescendent.</em>",
+               lede="Nuque raide au réveil, épaules qui montent vers les oreilles, trapèzes durs comme de la pierre : ce n’est pas une fatalité. On trouve ce qui tire sur votre cou et on le relâche, pour de bon.",
+               img="/img/s-epaule.webp", alt="Mobilisation de l’épaule pendant une séance", img2="/img/s-epaule-v.webp",
+               wa="Bonjour Andrés, j’ai mal au cou et aux épaules et j’aimerais réserver une séance.",
+               sections=[
+                   tiles("Ce qui tire sur votre cou", "Le cou paie souvent pour le reste du corps.", [
+                       ("i-desk", "La tête qui avance", "Devant l’écran ou le téléphone, la tête pèse de plus en plus sur la nuque."),
+                       ("i-hand", "Les trapèzes crispés", "Le stress et le froid font monter les épaules sans qu’on s’en rende compte."),
+                       ("i-target", "Le torticolis", "Un réveil bloqué, la tête qui ne tourne plus d’un côté."),
+                       ("i-heal", "L’épaule qui compense", "Une épaule raide ou blessée surcharge le cou."),
+                       ("i-scan", "Le haut du dos figé", "Quand le haut du dos ne bouge plus, la nuque travaille à sa place."),
+                       ("i-run", "Le sport", "Natation, escalade, musculation, raquette : les épaules encaissent beaucoup.")], kick="D’où vient la douleur ?"),
+                   steps("Comment on traite le cou et les épaules", [
+                       ("Évaluation", "Posture de la tête et des épaules, mobilité du cou et du haut du dos, ce qui compense."),
+                       ("Massothérapie ciblée", "Trapèzes, élévateurs de l’omoplate, muscles profonds du cou, pectoraux : on relâche en douceur et en profondeur."),
+                       ("Trois gestes par jour", "Des exercices courts pour garder la nuque libre au bureau et à la maison.")], "fr",
+                       "Un torticolis récent se soulage souvent en une ou deux séances. Une tension ancienne demande un peu plus de suivi."),
+                   formats("Quand consulter un médecin d’abord", "Certains signes demandent un avis médical avant la massothérapie.", [
+                       ("i-heal", "Engourdissements", "Fourmillements, faiblesse ou perte de sensibilité dans un bras ou une main."),
+                       ("i-target", "Après un choc", "Douleur au cou après un accident de voiture, une chute ou un coup."),
+                       ("i-scan", "Autres signes", "Forte fièvre avec raideur de la nuque, maux de tête soudains et intenses, vertiges importants.")]),
+                   textcols("Pour aller plus loin", "Des ressources gratuites et les services liés.", _links("fr"))],
+               quotes=[Q_DESK, Q_ATH],
+               faq=[("Que faire pour un torticolis ?", "Bougez doucement dans la limite de la douleur et appliquez de la chaleur. Si ça ne passe pas en deux ou trois jours, une séance de massothérapie aide souvent beaucoup."),
+                    ("Pourquoi j’ai toujours les épaules tendues ?", "Souvent à cause de la posture devant l’écran, du stress et d’un haut du dos qui bouge peu. On relâche les épaules et on corrige ce qui les fait monter."),
+                    ("La douleur au cou peut-elle donner des maux de tête ?", "Oui. Des muscles du cou tendus peuvent provoquer des maux de tête de tension. Voyez aussi la page sur les maux de tête."),
+                    ("Les séances sont-elles remboursées ?", "Je remets des reçus RMPQ pour la massothérapie. Vérifiez votre couverture auprès de votre assureur.")]),
+    "en": dict(crumb="Neck and shoulders", title="Neck and shoulder pain in Montreal: massage therapy, stiff neck | Functional Body Method",
+               desc="Neck pain, stiff neck, tight or raised shoulders? In Montreal, Andrés Romero treats the neck and shoulders with sports massage and posturology. RMPQ receipts, Plateau-Mont-Royal or at home.",
+               service="Massage therapy for neck and shoulder pain", audience="People with neck and shoulder pain", area=["Montreal", "Plateau-Mont-Royal", "Mile End", "Downtown"],
+               kw=["neck pain Montreal", "stiff neck massage", "shoulder massage Montreal", "trapezius pain massage"],
+               kicker="Neck · shoulders · stiff neck", h1="A free neck. <em>Shoulders that come back down.</em>",
+               lede="A stiff neck in the morning, shoulders creeping up to your ears, traps as hard as rock: it doesn’t have to be that way. We find what pulls on your neck and release it, for good.",
+               img="/img/s-epaule.webp", alt="Shoulder mobilisation during a session", img2="/img/s-epaule-v.webp",
+               wa="Hi Andrés, I have neck and shoulder pain and I’d like to book a session.",
+               sections=[
+                   tiles("What pulls on your neck", "The neck often pays for the rest of the body.", [
+                       ("i-desk", "Head drifting forward", "At the screen or phone, the head weighs more and more on the neck."),
+                       ("i-hand", "Tight traps", "Stress and cold raise the shoulders without you noticing."),
+                       ("i-target", "Stiff neck", "Waking up locked, unable to turn your head to one side."),
+                       ("i-heal", "A compensating shoulder", "A stiff or injured shoulder overloads the neck."),
+                       ("i-scan", "A frozen upper back", "When the upper back stops moving, the neck does the work."),
+                       ("i-run", "Sport", "Swimming, climbing, lifting, racquet sports: the shoulders take a lot.")], kick="Where does the pain come from?"),
+                   steps("How we treat the neck and shoulders", [
+                       ("Assessment", "Head and shoulder posture, neck and upper-back mobility, what compensates."),
+                       ("Targeted massage", "Traps, levator scapulae, deep neck muscles, pecs: we release gently and in depth."),
+                       ("Three moves a day", "Short exercises to keep your neck free at the office and at home.")], "en",
+                       "A recent stiff neck often eases in one or two sessions. Long-standing tension needs a bit more follow-up."),
+                   formats("When to see a doctor first", "Some signs need medical advice before massage therapy.", [
+                       ("i-heal", "Numbness", "Tingling, weakness or loss of feeling in an arm or hand."),
+                       ("i-target", "After an impact", "Neck pain after a car accident, a fall or a blow."),
+                       ("i-scan", "Other signs", "High fever with a stiff neck, sudden severe headaches, significant dizziness.")]),
+                   textcols("Go further", "Free resources and related services.", _links("en"))],
+               quotes=[Q_BACK, Q_ATH],
+               faq=[("What should I do for a stiff neck?", "Move gently within the pain and apply heat. If it doesn’t ease in two or three days, a massage session often helps a lot."),
+                    ("Why are my shoulders always tight?", "Often because of screen posture, stress and an upper back that barely moves. We release the shoulders and fix what makes them rise."),
+                    ("Can neck pain cause headaches?", "Yes. Tight neck muscles can cause tension headaches. See the headaches page too."),
+                    ("Are sessions covered by insurance?", "I provide RMPQ receipts for massage therapy. Check your coverage with your insurer.")]),
+}
+
+PAGES["headaches"] = {
+    "fr": dict(crumb="Maux de tête de tension", title="Maux de tête de tension à Montréal : massothérapie de la nuque | Functional Body Method",
+               desc="Maux de tête de tension, céphalée qui part de la nuque, serrement autour de la tête ? À Montréal, Andrés Romero relâche la nuque, les épaules et la mâchoire par massothérapie sportive. Reçus RMPQ.",
+               service="Massothérapie pour les maux de tête de tension", audience="Personnes souffrant de maux de tête de tension", area=["Montréal", "Plateau-Mont-Royal", "Mile End", "Centre-ville"],
+               kw=["maux de tête de tension Montréal", "céphalée de tension massage", "massage nuque mal de tête", "massothérapie migraine tension"],
+               kicker="Maux de tête de tension", h1="Quand le mal de tête <em>part de la nuque.</em>",
+               lede="Un serrement autour de la tête, une douleur qui monte de la nuque vers les tempes en fin de journée : souvent, ce sont des muscles tendus du cou, des épaules et de la mâchoire. On les relâche, et on réduit ce qui les fait se contracter.",
+               img="/img/retablir.webp", alt="Massothérapie de la nuque et des épaules", img2="/img/s-visage.webp",
+               wa="Bonjour Andrés, j’ai des maux de tête de tension et j’aimerais réserver une séance.",
+               sections=[
+                   tiles("Les signes d’un mal de tête de tension", "Différent d’une migraine : plutôt une pression qu’un battement.", [
+                       ("i-target", "Un bandeau qui serre", "Pression des deux côtés de la tête ou sur le front."),
+                       ("i-desk", "En fin de journée", "Ça apparaît après des heures d’écran, de concentration ou de stress."),
+                       ("i-hand", "Nuque et épaules dures", "Les muscles sont tendus et sensibles au toucher."),
+                       ("i-heal", "La mâchoire serrée", "Serrer les dents le jour ou la nuit charge aussi les tempes."),
+                       ("i-scan", "Derrière les yeux", "Une douleur qui irradie de la base du crâne vers l’avant."),
+                       ("i-run", "Pas de nausée", "Contrairement à la migraine, on peut souvent continuer ses activités.")], kick="Vous reconnaissez-vous ?"),
+                   steps("Comment on traite les maux de tête de tension", [
+                       ("Évaluation", "Posture de la tête, tension de la nuque, des épaules et de la mâchoire, habitudes devant l’écran."),
+                       ("Massothérapie douce et ciblée", "Base du crâne, nuque, trapèzes, muscles de la mâchoire : on relâche sans brusquer."),
+                       ("Prévention", "Des pauses et trois exercices simples pour que la tension ne remonte pas.")], "fr",
+                       "Beaucoup de personnes voient leurs maux de tête diminuer en fréquence et en intensité après quelques séances."),
+                   formats("Consultez un médecin sans attendre si…", "Un mal de tête peut parfois signaler autre chose. Dans ces cas, pas de massothérapie avant un avis médical.", [
+                       ("i-target", "Soudain et violent", "Le pire mal de tête de votre vie, apparu d’un coup."),
+                       ("i-heal", "Avec d’autres symptômes", "Fièvre et nuque raide, troubles de la vision, de la parole ou faiblesse d’un côté du corps."),
+                       ("i-scan", "Après un choc ou qui change", "Après un coup à la tête, ou des maux de tête nouveaux qui s’aggravent.")]),
+                   textcols("Pour aller plus loin", "Des ressources gratuites et les services liés.", _links("fr"))],
+               quotes=[Q_DESK, Q_ATH],
+               faq=[("La massothérapie aide-t-elle pour les maux de tête ?", "Pour les maux de tête de tension, souvent oui : relâcher la nuque, les épaules et la mâchoire réduit la pression. Pour les migraines, elle peut aider en complément d’un suivi médical."),
+                    ("Quelle différence entre céphalée de tension et migraine ?", "La céphalée de tension donne plutôt une pression des deux côtés. La migraine est souvent d’un seul côté, pulsatile, avec nausée ou sensibilité à la lumière. En cas de doute, parlez-en à votre médecin."),
+                    ("Combien de séances ?", "On fait le point après la première séance. Souvent deux à quatre séances rapprochées, puis un entretien selon vos besoins."),
+                    ("Les séances sont-elles remboursées ?", "Je remets des reçus RMPQ pour la massothérapie. Vérifiez votre couverture auprès de votre assureur.")]),
+    "en": dict(crumb="Tension headaches", title="Tension headaches in Montreal: neck massage therapy | Functional Body Method",
+               desc="Tension headaches, pain starting at the neck, tightness around the head? In Montreal, Andrés Romero releases the neck, shoulders and jaw with sports massage. RMPQ receipts.",
+               service="Massage therapy for tension headaches", audience="People with tension headaches", area=["Montreal", "Plateau-Mont-Royal", "Mile End", "Downtown"],
+               kw=["tension headache Montreal", "tension headache massage", "neck massage headache", "massage therapy headaches Montreal"],
+               kicker="Tension headaches", h1="When the headache <em>starts at the neck.</em>",
+               lede="A band squeezing your head, pain rising from the neck to the temples late in the day: often it’s tight muscles in the neck, shoulders and jaw. We release them, and reduce what makes them tighten.",
+               img="/img/retablir.webp", alt="Neck and shoulder massage therapy", img2="/img/s-visage.webp",
+               wa="Hi Andrés, I get tension headaches and I’d like to book a session.",
+               sections=[
+                   tiles("Signs of a tension headache", "Different from a migraine: more pressure than throbbing.", [
+                       ("i-target", "A tight band", "Pressure on both sides of the head or across the forehead."),
+                       ("i-desk", "Late in the day", "It shows up after hours of screens, focus or stress."),
+                       ("i-hand", "Hard neck and shoulders", "The muscles are tight and tender to the touch."),
+                       ("i-heal", "A clenched jaw", "Clenching your teeth by day or night also loads the temples."),
+                       ("i-scan", "Behind the eyes", "Pain spreading from the base of the skull toward the front."),
+                       ("i-run", "No nausea", "Unlike a migraine, you can often carry on with your day.")], kick="Sound familiar?"),
+                   steps("How we treat tension headaches", [
+                       ("Assessment", "Head posture, tension in the neck, shoulders and jaw, screen habits."),
+                       ("Gentle, targeted massage", "Base of the skull, neck, traps, jaw muscles: we release without forcing."),
+                       ("Prevention", "Breaks and three simple exercises so the tension doesn’t build back up.")], "en",
+                       "Many people see their headaches drop in frequency and intensity after a few sessions."),
+                   formats("See a doctor right away if…", "A headache can sometimes signal something else. In these cases, no massage therapy before medical advice.", [
+                       ("i-target", "Sudden and severe", "The worst headache of your life, coming on all at once."),
+                       ("i-heal", "With other symptoms", "Fever and a stiff neck, vision or speech problems, or weakness on one side of the body."),
+                       ("i-scan", "After a blow or changing", "After a blow to the head, or new headaches that keep getting worse.")]),
+                   textcols("Go further", "Free resources and related services.", _links("en"))],
+               quotes=[Q_BACK, Q_ATH],
+               faq=[("Does massage therapy help headaches?", "For tension headaches, often yes: releasing the neck, shoulders and jaw reduces the pressure. For migraines, it can help alongside medical care."),
+                    ("What’s the difference between a tension headache and a migraine?", "A tension headache feels like pressure on both sides. A migraine is often one-sided and throbbing, with nausea or light sensitivity. If in doubt, talk to your doctor."),
+                    ("How many sessions?", "We review after the first session. Often two to four sessions close together, then maintenance as needed."),
+                    ("Are sessions covered by insurance?", "I provide RMPQ receipts for massage therapy. Check your coverage with your insurer.")]),
+}
+
+
 # ------------------------------------------------------------------ SEO + visuels (surcharge des contenus ci-dessus)
 OVR = {
     ("alliances", "fr"): dict(

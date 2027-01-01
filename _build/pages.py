@@ -56,6 +56,9 @@ URL = {
     "downtown": {"fr": "/centre-ville/", "en": "/en/downtown/"},
     "guide": {"fr": "/guide-dos-bureau/", "en": "/en/desk-back-guide/"},
     "reviews": {"fr": "/avis/", "en": "/en/reviews/"},
+    "backpain": {"fr": "/mal-de-dos/", "en": "/en/back-pain/"},
+    "neckpain": {"fr": "/douleur-cou-epaules/", "en": "/en/neck-shoulder-pain/"},
+    "headaches": {"fr": "/maux-de-tete-tension/", "en": "/en/tension-headaches/"},
 }
 
 SPRITE = '''<svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -210,7 +213,7 @@ def footer(lang):
  <div class="wrap fgrid">
   <div><div class="flogo"><img src="/logo-mark-white.png" alt=""><span>Functional Body Method®</span></div><p>{t["f_tag"]}</p></div>
   <div><b>{t["services"]}</b><a href="{URL["massage"][lang]}">{t["n_massage"]}</a><a href="{URL["posture"][lang]}">{t["n_posture"]}</a><a href="{URL["training"][lang]}">{t["n_training"]}</a></div>
-  <div><b>{"Pour qui" if lang == "fr" else "Who it’s for"}</b><a href="{URL["desk"][lang]}">{"Travail de bureau" if lang == "fr" else "Desk work"}</a><a href="{URL["runners"][lang]}">{"Coureurs" if lang == "fr" else "Runners"}</a><a href="{URL["dancers"][lang]}">{"Danseurs" if lang == "fr" else "Dancers"}</a><a href="{URL["corporate"][lang]}">{"Entreprises" if lang == "fr" else "Corporate"}</a><a href="{URL["alliances"][lang]}">{"Alliances" if lang == "fr" else "Partnerships"}</a></div>
+  <div><b>{"Pour qui" if lang == "fr" else "Who it’s for"}</b><a href="{URL["backpain"][lang]}">{"Mal de dos" if lang == "fr" else "Back pain"}</a><a href="{URL["neckpain"][lang]}">{"Cou et épaules" if lang == "fr" else "Neck and shoulders"}</a><a href="{URL["headaches"][lang]}">{"Maux de tête" if lang == "fr" else "Headaches"}</a><a href="{URL["desk"][lang]}">{"Travail de bureau" if lang == "fr" else "Desk work"}</a><a href="{URL["runners"][lang]}">{"Coureurs" if lang == "fr" else "Runners"}</a><a href="{URL["dancers"][lang]}">{"Danseurs" if lang == "fr" else "Dancers"}</a><a href="{URL["corporate"][lang]}">{"Entreprises" if lang == "fr" else "Corporate"}</a><a href="{URL["alliances"][lang]}">{"Alliances" if lang == "fr" else "Partnerships"}</a></div>
   <div><b>{t["f_res"]}</b><a href="{URL["promo"][lang]}">{"Promotion du Nouvel An" if lang == "fr" else "New Year offer"}</a><a href="{URL["guide"][lang]}">{"Guide gratuit" if lang == "fr" else "Free guide"}</a><a href="{URL["blog"][lang]}">{t["blog"]}</a><a href="{home}#methode">{t["method"]}</a><a href="{home}#faq">{t["faq"]}</a></div>
   <div><b>{t["contact"]}</b><a href="tel:+15142337525">(514) 233-7525</a><a href="{WA}">WhatsApp</a><a href="https://www.instagram.com/functionalbodymethod">Instagram</a><a href="{URL["plateau"][lang]}">Plateau-Mont-Royal</a><a href="{URL["mileex"][lang]}">Mile-Ex</a><a href="{URL["downtown"][lang]}">{"Centre-ville" if lang == "fr" else "Downtown"}</a></div>
  </div>

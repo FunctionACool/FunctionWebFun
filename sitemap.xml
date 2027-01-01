@@ -205,6 +205,42 @@
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.functionalbodymethod.com/en/desk-back-guide/"/>
   </url>
   <url>
+    <loc>https://www.functionalbodymethod.com/mal-de-dos/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.functionalbodymethod.com/mal-de-dos/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.functionalbodymethod.com/en/back-pain/"/>
+  </url>
+  <url>
+    <loc>https://www.functionalbodymethod.com/en/back-pain/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.functionalbodymethod.com/mal-de-dos/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.functionalbodymethod.com/en/back-pain/"/>
+  </url>
+  <url>
+    <loc>https://www.functionalbodymethod.com/douleur-cou-epaules/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.functionalbodymethod.com/douleur-cou-epaules/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.functionalbodymethod.com/en/neck-shoulder-pain/"/>
+  </url>
+  <url>
+    <loc>https://www.functionalbodymethod.com/en/neck-shoulder-pain/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.functionalbodymethod.com/douleur-cou-epaules/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.functionalbodymethod.com/en/neck-shoulder-pain/"/>
+  </url>
+  <url>
+    <loc>https://www.functionalbodymethod.com/maux-de-tete-tension/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.functionalbodymethod.com/maux-de-tete-tension/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.functionalbodymethod.com/en/tension-headaches/"/>
+  </url>
+  <url>
+    <loc>https://www.functionalbodymethod.com/en/tension-headaches/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.functionalbodymethod.com/maux-de-tete-tension/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.functionalbodymethod.com/en/tension-headaches/"/>
+  </url>
+  <url>
     <loc>https://www.functionalbodymethod.com/blog/courbatures-entrainement/</loc>
     <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.functionalbodymethod.com/blog/courbatures-entrainement/"/>
