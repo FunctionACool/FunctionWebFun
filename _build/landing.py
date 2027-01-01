@@ -155,7 +155,6 @@ def page(lang, key, d):
     cta2 = d.get("cta2", (t["ask"], WA))
     body = f'''<section class="lh">
  <img class="bg" src="{d["img"]}" width="1400" height="933" fetchpriority="high" alt="{esc(d["alt"])}">
- <img class="walls" src="/assets/hero-walls.svg" width="1600" height="900" alt="" aria-hidden="true">
  {GLOW}
  {badge}
  <div class="wrap lin">
