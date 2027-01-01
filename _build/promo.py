@@ -5,6 +5,7 @@
 Usage, depuis la racine du dépôt :  python3 _build/promo.py
 Écrit /parcours-postural/ et /en/postural-program/, puis met à jour le sitemap.
 """
+raise SystemExit("promo.py est obsolète : ne pas relancer (le Parcours postural redirige vers /offre-nouvel-an/).")
 import os
 import sys
 from urllib.parse import quote
