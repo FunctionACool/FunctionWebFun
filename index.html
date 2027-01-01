@@ -715,6 +715,10 @@ body.live{background:#090b18}
 @media(prefers-reduced-motion:reduce){.hnew{animation:none}}
 @media(min-width:701px){.hpromo{bottom:clamp(110px,14vh,150px)}}
 @media(prefers-reduced-motion:reduce){.hpromo::before,.hpromo::after,.hpromo .ring,.hpromo b{animation:none}}
+.hero>video.hvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%;z-index:-2}
+.hero:has(.hvid)::before{background:linear-gradient(90deg,rgba(9,11,24,.88) 0%,rgba(9,11,24,.62) 38%,rgba(9,11,24,.22) 70%,rgba(9,11,24,.12) 100%),linear-gradient(0deg,rgba(9,11,24,.7) 0%,rgba(9,11,24,0) 40%)}
+@media(max-width:860px){.hero>video.hvid{position:relative;inset:auto;z-index:0;height:auto;aspect-ratio:4/3.3;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}}
+@media(max-width:600px){.hero>video.hvid{aspect-ratio:1/1;object-position:62% 45%;-webkit-mask-image:linear-gradient(#000 60%,transparent 98%);mask-image:linear-gradient(#000 60%,transparent 98%)}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -736,6 +740,7 @@ body.live{background:#090b18}
 {"@type":"Question","name":"Par quoi commence la première séance ?","acceptedAnswer":{"@type":"Answer","text":"Par une évaluation de la posture et du mouvement, pour trouver la cause de la douleur avant de traiter ou d’entraîner."}}]}
 ]}
 </script>
+<link rel="preload" as="image" href="/img/hero-video-poster.webp" fetchpriority="high">
 </head>
 <body class="live">
 <div class="livebg" aria-hidden="true"></div>
@@ -778,7 +783,8 @@ body.live{background:#090b18}
 
 <main id="top">
  <section class="hero">
-  <img src="img/hero-xfit.webp" width="2200" height="1467" fetchpriority="high" alt="Andrés Romero, massothérapeute sportif, mobilise la hanche et le bas du dos d’un client sur la table de traitement au studio X-Fit à Montréal">
+  <video class="hvid" autoplay muted loop playsinline preload="auto" poster="/img/hero-video-poster.webp" aria-label="Andrés Romero en séance de massothérapie sportive et de thérapie manuelle à Montréal"><source src="/video/hero-loop.mp4" type="video/mp4"></video>
+  <script>(function(){var v=document.querySelector(".hvid");if(matchMedia("(prefers-reduced-motion:reduce)").matches){v.removeAttribute("autoplay");v.pause()}})();</script>
   <a class="hpromo" href="/offre-nouvel-an/" aria-label="Offre du Nouvel An : 15 % sur la première séance, code NEW2027">
    <svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="hpc" d="M100,100 m-86,0 a86,86 0 1,1 172,0 a86,86 0 1,1 -172,0"/></defs><text lang="fr"><textPath href="#hpc" textLength="536" lengthAdjust="spacing">OFFRE DU NOUVEL AN · CODE NEW2027 · OFFRE DU NOUVEL AN · </textPath></text><text lang="en"><textPath href="#hpc" textLength="536" lengthAdjust="spacing">NEW YEAR OFFER · CODE NEW2027 · NEW YEAR OFFER · CODE NEW2027 · </textPath></text></svg>
    <span class="core"><b>−15<i>%</i></b><small><span lang="fr">1re séance</span><span lang="en">1st session</span></small></span>
