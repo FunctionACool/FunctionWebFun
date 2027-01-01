@@ -41,6 +41,8 @@ dans « À lire aussi » des pages de services (les 3 plus récents) et dans le 
 ## Publier
 
 ```
-python3 _build/pages.py && python3 _build/promo.py && python3 _build/home_en.py
+python3 _build/pages.py && python3 _build/landing.py && python3 _build/home_en.py
+
+(Ne jamais lancer `_build/promo.py` : obsolète, il remplacerait la redirection /parcours-postural/ → /offre-nouvel-an/.)
 git add -A && git commit -m "Blog : …" && git push origin main
 ```
