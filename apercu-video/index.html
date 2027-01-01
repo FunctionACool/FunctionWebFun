@@ -714,7 +714,8 @@ body.live{background:#090b18}
 @media(prefers-reduced-motion:reduce){.hpromo::before,.hpromo::after,.hpromo .ring,.hpromo b{animation:none}}
 .hero>video.hvid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%;z-index:-2}
 .hero:has(.hvid)::before{background:linear-gradient(90deg,rgba(9,11,24,.88) 0%,rgba(9,11,24,.62) 38%,rgba(9,11,24,.22) 70%,rgba(9,11,24,.12) 100%),linear-gradient(0deg,rgba(9,11,24,.7) 0%,rgba(9,11,24,0) 40%)}
-@media(max-width:600px){.hero>video.hvid{position:relative;inset:auto;height:auto;aspect-ratio:4/5;object-position:50% 40%;-webkit-mask-image:linear-gradient(#000 55%,transparent 98%);mask-image:linear-gradient(#000 55%,transparent 98%)}}
+@media(max-width:860px){.hero>video.hvid{position:relative;inset:auto;z-index:0;height:auto;aspect-ratio:4/3.3;-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}}
+@media(max-width:600px){.hero>video.hvid{aspect-ratio:4/5;object-position:50% 40%;-webkit-mask-image:linear-gradient(#000 55%,transparent 98%);mask-image:linear-gradient(#000 55%,transparent 98%)}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
