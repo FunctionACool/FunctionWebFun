@@ -85,16 +85,16 @@
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.functionalbodymethod.com/en/blog/massage-receipts-insurance/"/>
   </url>
   <url>
-    <loc>https://www.functionalbodymethod.com/offre-nouvel-an/</loc>
+    <loc>https://www.functionalbodymethod.com/parcours-postural/</loc>
     <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.functionalbodymethod.com/offre-nouvel-an/"/>
-    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.functionalbodymethod.com/en/new-year-offer/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.functionalbodymethod.com/parcours-postural/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.functionalbodymethod.com/en/postural-program/"/>
   </url>
   <url>
-    <loc>https://www.functionalbodymethod.com/en/new-year-offer/</loc>
+    <loc>https://www.functionalbodymethod.com/en/postural-program/</loc>
     <lastmod>2026-12-31</lastmod>
-    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.functionalbodymethod.com/offre-nouvel-an/"/>
-    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.functionalbodymethod.com/en/new-year-offer/"/>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.functionalbodymethod.com/parcours-postural/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.functionalbodymethod.com/en/postural-program/"/>
   </url>
   <url>
     <loc>https://www.functionalbodymethod.com/alliances/</loc>
@@ -263,5 +263,29 @@
     <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.functionalbodymethod.com/blog/echauffement-10-minutes/"/>
     <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.functionalbodymethod.com/en/blog/10-minute-warm-up/"/>
+  </url>
+  <url>
+    <loc>https://www.functionalbodymethod.com/blog/pelleter-neige-sans-mal-de-dos/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.functionalbodymethod.com/blog/pelleter-neige-sans-mal-de-dos/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.functionalbodymethod.com/en/blog/snow-shoveling-back-pain/"/>
+  </url>
+  <url>
+    <loc>https://www.functionalbodymethod.com/en/blog/snow-shoveling-back-pain/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.functionalbodymethod.com/blog/pelleter-neige-sans-mal-de-dos/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.functionalbodymethod.com/en/blog/snow-shoveling-back-pain/"/>
+  </url>
+  <url>
+    <loc>https://www.functionalbodymethod.com/blog/preparation-ski-jambes/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.functionalbodymethod.com/blog/preparation-ski-jambes/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.functionalbodymethod.com/en/blog/ski-leg-prep/"/>
+  </url>
+  <url>
+    <loc>https://www.functionalbodymethod.com/en/blog/ski-leg-prep/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr-CA" href="https://www.functionalbodymethod.com/blog/preparation-ski-jambes/"/>
+    <xhtml:link rel="alternate" hreflang="en-CA" href="https://www.functionalbodymethod.com/en/blog/ski-leg-prep/"/>
   </url>
 </urlset>
